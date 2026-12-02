@@ -170,7 +170,7 @@ for (const { language, route } of locales) {
     )
     assert.deepEqual(
       verificationTags.map((entry) => entry.content),
-      ['22fdae63d84ef874'],
+      ['22fdae63d84ef874', '7fcfb470fc1c4541'],
     )
     assert.equal(elements(html, 'h1').length, 1, 'Each page needs one main heading')
 

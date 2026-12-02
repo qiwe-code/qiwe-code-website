@@ -80,7 +80,8 @@ export default defineNuxtConfig({
       ],
       meta: [
         { name: 'theme-color', content: '#1263eb' },
-        { name: 'yandex-verification', content: '22fdae63d84ef874' },
+        { key: 'yandex-owner-1', name: 'yandex-verification', content: '22fdae63d84ef874' },
+        { key: 'yandex-owner-2', name: 'yandex-verification', content: '7fcfb470fc1c4541' },
       ],
     },
   },
