@@ -1585,7 +1585,7 @@
             "codes": [
               {
                 "label": "Build the example theme",
-                "text": "git clone https://github.com/qiwe-code/qiwe-code-packages.git\ncd qiwe-code-packages\npython3 tools/package.py iwe-tide"
+                "text": "git clone https://github.com/qiwe-code/qiwe-code-packages.git\ncd qiwe-code-packages\npython3 tools/package.py qiwe-tide"
               }
             ],
             "links": [

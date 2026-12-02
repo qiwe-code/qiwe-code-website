@@ -83,6 +83,9 @@ accepts `auto`, `/`, and `/qiwe-code-website/`. The default follows GitHub Pages
 `deploy` value is true. For the domain cutover, dispatch with `base_path=/` and deploy enabled.
 Verify `site-build.json`, the home page, documentation, download links, and HTTPS on the new address.
 
+The [redirect site](https://github.com/qiwe-code/website-redirect) serves links from the former domain.
+It preserves paths, query strings, and fragments when JavaScript is enabled.
+
 A failed check or upload leaves the current Pages deployment available. Retry failed jobs from
 the original run. When GitHub Releases or editor data have changed, start a fresh run.
 To restore a previous website revision, revert the website change on main and check the deployment.
