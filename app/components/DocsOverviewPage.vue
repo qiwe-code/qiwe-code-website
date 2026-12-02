@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { docsGroups, type DocsGroups } from '~/docs'
-import { messages, docsPath } from '~/i18n'
+import { messages, docsPath, siteURL } from '~/i18n'
 
 const groupIcons = {
   start: 'folder',
@@ -11,7 +11,6 @@ const groupIcons = {
   releases: 'branch',
 } satisfies Record<keyof DocsGroups, string>
 
-const siteURL = 'https://iwe-code.ru/'
 const canonical = computed(() => new URL(docsPath().slice(1), siteURL).href)
 useHead(() => ({
   htmlAttrs: { lang: 'en' },

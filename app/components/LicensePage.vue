@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { license as licenseText } from '../../.data/editor.json'
-import { messages, licensePath, repository } from '~/i18n'
+import { messages, licensePath, repository, siteURL } from '~/i18n'
 
-const siteURL = 'https://iwe-code.ru/'
 const canonical = computed(() => new URL(licensePath.slice(1), siteURL).href)
 useHead(() => ({
   htmlAttrs: { lang: 'en' },

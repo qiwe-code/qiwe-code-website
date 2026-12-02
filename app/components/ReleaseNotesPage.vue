@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { messages, repository } from '~/i18n'
+import { messages, repository, siteURL } from '~/i18n'
 import { categories, publicReleaseNotes, releaseItemLabel, releaseNotesPath } from '~/release-notes'
 
 const route = useRoute()
@@ -22,7 +22,6 @@ const notes = computed(() =>
       .filter((section) => section.items.length > 0),
   })),
 )
-const siteURL = 'https://iwe-code.ru/'
 const canonical = computed(() => new URL(releaseNotesPath(version.value).slice(1), siteURL).href)
 const title = computed(() =>
   version.value

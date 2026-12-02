@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { join } from 'node:path'
 import process from 'node:process'
 
-const repository = 'iwe-code/iwe-code'
+const repository = 'qiwe-code/qiwe-code'
 const api = `https://api.github.com/repos/${repository}`
 const ledger = 'docs/release-notes/releases.json'
 const directory = new URL('../.data/', import.meta.url)

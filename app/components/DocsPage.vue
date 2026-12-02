@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import type { DocsSlug } from '~/docs'
-import { messages, docsPath } from '~/i18n'
+import { messages, docsPath, siteURL } from '~/i18n'
 
 const props = defineProps<{ slug: DocsSlug }>()
 
 const page = computed(() => messages.docs.pages[props.slug])
-const siteURL = 'https://iwe-code.ru/'
 const canonical = computed(() => new URL(docsPath(props.slug).slice(1), siteURL).href)
 useHead(() => ({
   htmlAttrs: { lang: 'en' },

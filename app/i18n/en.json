@@ -348,7 +348,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/workspace.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/workspace.md"
               }
             ]
           }
@@ -436,7 +436,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/workspace.md#text-editing"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/workspace.md#text-editing"
               }
             ]
           }
@@ -496,7 +496,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/git-actions.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/git-actions.md"
               }
             ]
           }
@@ -545,7 +545,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/workspace.md#pipelines"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/workspace.md#pipelines"
               }
             ]
           }
@@ -587,7 +587,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/modules.md#terminal"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/modules.md#terminal"
               }
             ]
           }
@@ -668,7 +668,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/deployment.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/deployment.md"
               }
             ]
           }
@@ -731,7 +731,7 @@
             "links": [
               {
                 "text": "Read the package store guide",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/package-store.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/package-store.md"
               },
               {
                 "text": "Publish a package",
@@ -744,7 +744,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/modules.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/modules.md"
               }
             ]
           }
@@ -975,7 +975,7 @@
             "links": [
               {
                 "text": "Open the example on GitHub",
-                "href": "https://github.com/iwe-code/iwe-code/tree/main/examples/hello-module"
+                "href": "https://github.com/qiwe-code/qiwe-code/tree/main/examples/hello-module"
               }
             ]
           },
@@ -988,7 +988,7 @@
             "links": [
               {
                 "text": "Read the catalog requirements",
-                "href": "https://github.com/iwe-code/iwe-code-store#publish-a-package"
+                "href": "https://github.com/qiwe-code/qiwe-code-store#publish-a-package"
               },
               {
                 "text": "Publish a package",
@@ -1001,7 +1001,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/modules.md#external-modules"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/modules.md#external-modules"
               }
             ]
           }
@@ -1160,7 +1160,7 @@
             "links": [
               {
                 "text": "See options, JSON fields, and behavior in the CLI reference.",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/cli.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/cli.md"
               },
               {
                 "text": "MCP tools for project files, Git, and remote comparison",
@@ -1292,7 +1292,7 @@
             "links": [
               {
                 "text": "Read the MCP documentation",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/mcp.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/mcp.md"
               },
               {
                 "text": "CLI commands for deployments and transfers",
@@ -1394,7 +1394,7 @@
             "links": [
               {
                 "text": "Read the external opening documentation",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/external-opening.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/external-opening.md"
               }
             ]
           }
@@ -1485,7 +1485,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/authentication.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/authentication.md"
               }
             ]
           }
@@ -1525,7 +1525,7 @@
             "links": [
               {
                 "text": "Full reference",
-                "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/updates.md"
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/updates.md"
               }
             ]
           }
@@ -1563,15 +1563,15 @@
             "links": [
               {
                 "text": "Tide theme",
-                "href": "https://github.com/iwe-code/iwe-code-packages/tree/main/packages/iwe-tide"
+                "href": "https://github.com/qiwe-code/qiwe-code-packages/tree/main/packages/iwe-tide"
               },
               {
                 "text": "Counter module",
-                "href": "https://github.com/iwe-code/iwe-code-packages/tree/main/crates/counter"
+                "href": "https://github.com/qiwe-code/qiwe-code-packages/tree/main/crates/counter"
               },
               {
                 "text": "Vue language profile",
-                "href": "https://github.com/iwe-code/iwe-code-packages/tree/main/packages/vue"
+                "href": "https://github.com/qiwe-code/qiwe-code-packages/tree/main/packages/vue"
               }
             ]
           },
@@ -1585,7 +1585,7 @@
             "codes": [
               {
                 "label": "Build the example theme",
-                "text": "git clone https://github.com/iwe-code/iwe-code-packages.git\ncd iwe-code-packages\npython3 tools/package.py iwe-tide"
+                "text": "git clone https://github.com/qiwe-code/qiwe-code-packages.git\ncd qiwe-code-packages\npython3 tools/package.py iwe-tide"
               }
             ],
             "links": [
@@ -1608,7 +1608,7 @@
             "links": [
               {
                 "text": "Store catalog records",
-                "href": "https://github.com/iwe-code/iwe-code-store/tree/main/entries"
+                "href": "https://github.com/qiwe-code/qiwe-code-store/tree/main/entries"
               }
             ]
           },
@@ -1629,11 +1629,11 @@
             "links": [
               {
                 "text": "Read the English author guide",
-                "href": "https://github.com/iwe-code/iwe-code-store/blob/main/docs/author-guide.md"
+                "href": "https://github.com/qiwe-code/qiwe-code-store/blob/main/docs/author-guide.md"
               },
               {
                 "text": "Руководство для авторов на русском",
-                "href": "https://github.com/iwe-code/iwe-code-store/blob/main/docs/author-guide.ru.md"
+                "href": "https://github.com/qiwe-code/qiwe-code-store/blob/main/docs/author-guide.ru.md"
               }
             ]
           }

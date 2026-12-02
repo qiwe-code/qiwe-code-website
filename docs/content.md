@@ -82,7 +82,7 @@ cover projects and editing. Tools covers Git, pipelines, the terminal, and deplo
 group covers installed modules, module development, and the package author guide. Automation covers CLI, MCP, and deep links.
 Release notes stay in the same sidebar.
 
-See the [editor documentation](https://github.com/iwe-code/iwe-code/tree/main/docs) for product references. Add a public page to
+See the [editor documentation](https://github.com/qiwe-code/qiwe-code/tree/main/docs) for product references. Add a public page to
 `app/docs.ts`, the English catalog, and the sitemap. Nuxt prerenders the listed routes.
 
 The page structure and the sidebar live in `app/docs.ts`. All page texts live in the `docs` catalog

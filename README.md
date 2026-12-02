@@ -1,6 +1,6 @@
 # QIWE Code website
 
-This repository builds the public [QIWE Code website](https://iwe-code.ru/) with Nuxt. GitHub Pages
+This repository builds the public [QIWE Code website](https://qiwe-code.ru/) with Nuxt. GitHub Pages
 serves static HTML, images, and browser assets. The editor and the store have independent release
 workflows. The website credits [vamez.ru](https://vamez.ru) in the footer.
 
@@ -31,13 +31,13 @@ npm run test:browser
 ```
 
 `npm run check` runs Prettier, ESLint, and TypeScript checks. Generation writes `.output/public`.
-Set `NUXT_APP_BASE_URL=/iwe-code-website/` before generation and testing to exercise the project
+Set `NUXT_APP_BASE_URL=/qiwe-code-website/` before generation and testing to exercise the project
 site. Use `/` for the custom domain. Keep the same base path for generated-page and browser tests.
 
 ## Editor data
 
-The editor owns its [authored release notes](https://github.com/iwe-code/iwe-code/blob/main/docs/release-notes/releases.json)
-and [product license](https://github.com/iwe-code/iwe-code/blob/main/LICENSE). The sync resolves
+The editor owns its [authored release notes](https://github.com/qiwe-code/qiwe-code/blob/main/docs/release-notes/releases.json)
+and [product license](https://github.com/qiwe-code/qiwe-code/blob/main/LICENSE). The sync resolves
 the editor's main commit once and reads both files from that commit. It also reads the editor's
 published stable GitHub Releases and their asset names, URLs, and sizes.
 
@@ -69,17 +69,17 @@ The timer also catches missed release events. GitHub may delay scheduled runs.
 Use GitHub CLI to refresh the website immediately.
 
 ```sh
-gh workflow run website.yml --repo iwe-code/iwe-code-website --ref main
+gh workflow run website.yml --repo qiwe-code/qiwe-code-website --ref main
 ```
 
 Prepare and test a root-based artifact before switching the custom domain.
 
 ```sh
-gh workflow run website.yml --repo iwe-code/iwe-code-website --ref main -f base_path=/ -f deploy=false
+gh workflow run website.yml --repo qiwe-code/qiwe-code-website --ref main -f base_path=/ -f deploy=false
 ```
 
 Verified artifacts remain available on the workflow run for 14 days. The manual `base_path` input
-accepts `auto`, `/`, and `/iwe-code-website/`. The default follows GitHub Pages. The default
+accepts `auto`, `/`, and `/qiwe-code-website/`. The default follows GitHub Pages. The default
 `deploy` value is true. For the domain cutover, dispatch with `base_path=/` and deploy enabled.
 Verify `site-build.json`, the home page, documentation, download links, and HTTPS on the new address.
 
@@ -91,7 +91,7 @@ To restore a previous website revision, revert the website change on main and ch
 
 Use the [content guide](docs/content.md) for routes, accessibility checks, screenshots, image
 licenses, download behavior, and documentation structure. The public
-[package author page](https://iwe-code.ru/docs/package-authors/) links to both store guides.
+[package author page](https://qiwe-code.ru/docs/package-authors/) links to both store guides.
 
 The source history came from the editor's `website/` directory at commit
 `9f33380a78732fd465d989cc5e28fc0164d0faf6`. The website retains the Apache 2.0 license in

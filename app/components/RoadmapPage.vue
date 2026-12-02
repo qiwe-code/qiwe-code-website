@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { messages, roadmapPath } from '~/i18n'
+import { messages, roadmapPath, siteURL } from '~/i18n'
 
-const siteURL = 'https://iwe-code.ru/'
 const canonical = new URL(roadmapPath.slice(1), siteURL).href
 
 useHead(() => ({

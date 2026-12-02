@@ -56,7 +56,7 @@ test('authors can reach both publication guides from the documentation', async (
   ] as const) {
     await expect(page.getByRole('link', { name })).toHaveAttribute(
       'href',
-      'https://github.com/iwe-code/iwe-code-store/blob/main/docs/' + file,
+      'https://github.com/qiwe-code/qiwe-code-store/blob/main/docs/' + file,
     )
   }
 })

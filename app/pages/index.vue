@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { messages } from '~/i18n'
+import { messages, siteURL } from '~/i18n'
 import { releaseNotesPath } from '~/release-notes'
 
 const base = useRuntimeConfig().app.baseURL
 const release = useRuntimeConfig().public.downloadRelease
-const siteURL = 'https://iwe-code.ru/'
 
 useHead(() => ({
   htmlAttrs: { lang: 'en' },
@@ -81,7 +80,7 @@ useSeoMeta({
                 <SiteIcon name="check" />{{ point }}
               </li>
             </ul>
-            <a class="store-link" href="https://github.com/iwe-code/iwe-code-store#readme"
+            <a class="store-link" href="https://github.com/qiwe-code/qiwe-code-store#readme"
               >{{ messages.local.link }} <SiteIcon name="arrow"
             /></a>
           </ScrollReveal>

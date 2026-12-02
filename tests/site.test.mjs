@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const websiteDirectory = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const outputDirectory = join(websiteDirectory, '.output', 'public')
 const baseURL = `${(process.env.NUXT_APP_BASE_URL || '/').replace(/\/$/, '')}/`
-const siteURL = 'https://iwe-code.ru/'
+const siteURL = 'https://qiwe-code.ru/'
 const localOrigin = 'https://website.invalid'
 const locales = [{ language: 'en', route: '' }]
 
