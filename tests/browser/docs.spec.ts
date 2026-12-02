@@ -60,3 +60,14 @@ test('authors can reach both publication guides from the documentation', async (
     )
   }
 })
+
+test('manual update instructions open the download section', async ({ page, baseURL }) => {
+  await page.goto('./docs/updates/')
+  const section = page.locator('.docs-section').filter({
+    has: page.getByRole('heading', { name: 'If the update check cannot connect' }),
+  })
+  await section.getByRole('link', { name: 'Downloads', exact: true }).click()
+  await expect(page).toHaveURL(new URL('#download', baseURL).href)
+  await expect(page.locator('#download')).toBeInViewport()
+  await expect(page.locator('#download a[href*="/releases/download/"]').first()).toBeVisible()
+})

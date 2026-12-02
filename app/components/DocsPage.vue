@@ -57,14 +57,13 @@ useSeoMeta({
           </template>
         </template>
         <div v-if="section.links?.length" class="docs-links">
-          <template v-for="(link, lIndex) in section.links" :key="lIndex">
-            <NuxtLink v-if="link.page" class="text-link" :to="docsPath(link.page)"
-              >{{ link.text }} <SiteIcon name="arrow"
-            /></NuxtLink>
-            <a v-else class="text-link" :href="link.href"
-              >{{ link.text }} <SiteIcon name="arrow"
-            /></a>
-          </template>
+          <NuxtLink
+            v-for="(link, lIndex) in section.links"
+            :key="lIndex"
+            class="text-link"
+            :to="link.page ? docsPath(link.page) : link.href"
+            >{{ link.text }} <SiteIcon name="arrow"
+          /></NuxtLink>
         </div>
       </section>
     </article>

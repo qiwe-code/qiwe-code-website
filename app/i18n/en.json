@@ -1506,6 +1506,20 @@
             ]
           },
           {
+            "heading": "If the update check cannot connect",
+            "paragraphs": [
+              "If Check for updates reports a connection problem, try again later in Settings → About.",
+              "To update manually, save your work and close the editor. Open Downloads and install the package for your operating system and processor.",
+              "Reopen the editor with the same user account. Your saved workspaces and project folders stay available."
+            ],
+            "links": [
+              {
+                "text": "Downloads",
+                "href": "/#download"
+              }
+            ]
+          },
+          {
             "heading": "Installation requirements",
             "paragraphs": [
               "QIWE Code verifies the package and saves the workspace before installation. Your account needs write access to the installation directory."
