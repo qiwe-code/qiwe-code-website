@@ -39,7 +39,8 @@ site. Use `/` for the custom domain. Keep the same base path for generated-page 
 The editor owns its [authored release notes](https://github.com/qiwe-code/qiwe-code/blob/main/docs/release-notes/releases.json)
 and [product license](https://github.com/qiwe-code/qiwe-code/blob/main/LICENSE). The sync resolves
 the editor's main commit once and reads both files from that commit. It also reads the editor's
-published stable GitHub Releases and their asset names, URLs, and sizes.
+published stable GitHub Releases and their asset names, URLs, and sizes. The sync also requests
+the latest release directly because GitHub can publish it before updating the release list.
 
 The sync writes these inputs to the ignored `.data/editor.json` in one operation. Generation and
 tests use that snapshot. Changes in download counts or unrelated editor commits do not change the

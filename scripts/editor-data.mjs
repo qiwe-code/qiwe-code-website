@@ -19,36 +19,53 @@ async function github(path, accept = 'application/vnd.github+json') {
     },
     signal: AbortSignal.timeout(30_000),
   })
+  if (response.status === 404 && path === 'releases/latest') return null
   if (!response.ok) throw new Error(`GitHub ${path}: HTTP ${response.status}`)
   return response
 }
 
-async function stableReleases() {
-  const releases = []
-  for (let page = 1; ; page++) {
-    const response = await github(`releases?per_page=100&page=${page}`)
-    for (const release of await response.json()) {
-      if (
-        !stableTag.test(release.tag_name) ||
-        release.draft ||
-        release.prerelease ||
-        !release.published_at
-      )
-        continue
-      const assets = release.assets
-        .map(({ name, browser_download_url, size }) => ({ name, browser_download_url, size }))
-        .sort((left, right) => left.name.localeCompare(right.name, 'en'))
-      releases.push({
-        tag_name: release.tag_name,
-        published_at: release.published_at,
-        html_url: release.html_url,
-        assets,
-      })
+export function publishedReleases(history, latest) {
+  const releases = new Map()
+  for (const release of latest ? [...history, latest] : history) {
+    if (
+      !stableTag.test(release.tag_name) ||
+      release.draft ||
+      release.prerelease ||
+      !release.published_at
+    )
+      continue
+    const assets = releases.get(release.tag_name)?.assets || new Map()
+    for (const { name, browser_download_url, size } of release.assets) {
+      if (size > 0 || !assets.has(name)) assets.set(name, { name, browser_download_url, size })
     }
-    if (!response.headers.get('link')?.includes('rel="next"')) break
+    releases.set(release.tag_name, {
+      tag_name: release.tag_name,
+      published_at: release.published_at,
+      html_url: release.html_url,
+      assets,
+    })
   }
-  if (!releases.length) throw new Error('No published stable GitHub release found')
-  return releases.sort((left, right) => left.tag_name.localeCompare(right.tag_name, 'en'))
+  if (!releases.size) throw new Error('No published stable GitHub release found')
+  return Array.from(releases.values(), (release) => ({
+    ...release,
+    assets: [...release.assets.values()].sort((left, right) =>
+      left.name.localeCompare(right.name, 'en'),
+    ),
+  })).sort((left, right) => left.tag_name.localeCompare(right.tag_name, 'en'))
+}
+
+async function stableReleases() {
+  const [latestResponse, firstPage] = await Promise.all([
+    github('releases/latest'),
+    github('releases?per_page=100&page=1'),
+  ])
+  const history = await firstPage.json()
+  let response = firstPage
+  for (let page = 2; response.headers.get('link')?.includes('rel="next"'); page++) {
+    response = await github(`releases?per_page=100&page=${page}`)
+    history.push(...(await response.json()))
+  }
+  return publishedReleases(history, latestResponse && (await latestResponse.json()))
 }
 
 async function sync() {
@@ -78,4 +95,5 @@ async function sync() {
   console.log(`Prepared ${repository}@${revision} and ${releases.length} stable releases`)
 }
 
-if (!process.argv.includes('--if-missing') || !existsSync(snapshot)) await sync()
+if (import.meta.main && (!process.argv.includes('--if-missing') || !existsSync(snapshot)))
+  await sync()
