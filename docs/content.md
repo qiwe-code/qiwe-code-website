@@ -8,7 +8,7 @@ The screenshots come from existing Iced rendering tests with fictional fixture p
 the actual application interface in English. Regenerate the screenshots when the illustrated
 interface changes.
 
-The landing page presents IWE Code as a native code editor and project workspace. The introduction
+The landing page presents QIWE Code as a native code editor and project workspace. The introduction
 and workflow cover local editing, autosave, project organization, and Git review. Six feature cards
 cover editing, spaces, Git, the terminal, pipelines, and deployment. Deployment has no separate
 promotional section. The gallery starts with the editor and follows with project search, Git
@@ -16,13 +16,13 @@ history, file comparison, and editor settings. The workspace section explains op
 gallery shows the current interface with fictional sample data.
 
 `app::tests::render_website_screenshots_when_requested` renders the five website views from
-fictional English fixtures. In the editor checkout, set `IWE_RENDER_DIR` to a new temporary directory and run that rendering
+fictional English fixtures. In the editor checkout, set `QIWE_RENDER_DIR` to a new temporary directory and run that rendering
 target. Convert its PNG outputs to the five `public/images/*-en.webp`
 files with lossless `cwebp` encoding. Keep the current image dimensions and inspect every capture
 before replacing website assets. The rendering target uses fictional data.
 
 The screenshot fixture disables the pipelines and deployment modules. The gallery preserves each
-complete screenshot at every viewport width. Its buttons scroll horizontally on small screens.
+complete screenshot at every viewport width. Its controls wrap across lines on small screens.
 
 All website bitmap images use lossless WebP, including the product icon. Generated-page tests reject
 other bitmap formats in the published files.
@@ -48,6 +48,11 @@ devices without a matching package receive a compatibility note. Detection never
 Selected sections appear once when they enter the viewport. Feature cards and workflow steps appear
 in sequence. The comparison screenshot opens from the center toward both edges. The workspace
 diagram reveals its connection and rows in order. `IntersectionObserver` starts these effects.
+
+The website shares a responsive navigation bar, footer, local font, and light color palette.
+The landing page uses a blue hero, illustrated feature cards, and a three-step interactive workflow.
+The workflow pairs each step with an actual editor view. The mobile menu supports keyboard navigation.
+The decorative folder and keycaps use local WebP assets. The page serves DM Sans locally under the SIL Open Font License.
 
 The gallery fades in and grows to full size as you scroll. On desktop, its frame also tilts forward
 into place. Browsers without CSS scroll timelines use a one-time entrance. The website honors

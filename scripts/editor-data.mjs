@@ -52,7 +52,7 @@ async function stableReleases() {
 }
 
 async function sync() {
-  const local = process.env.IWE_EDITOR_DIR
+  const local = process.env.QIWE_EDITOR_DIR || process.env.IWE_EDITOR_DIR
   const revision = local
     ? execFileSync('git', ['-C', local, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
     : (await (await github('commits/main')).json()).sha

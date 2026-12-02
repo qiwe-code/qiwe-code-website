@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { messages, repository } from '~/i18n'
-import { categories, publicReleaseNotes, releaseNotesPath } from '~/release-notes'
+import { categories, publicReleaseNotes, releaseItemLabel, releaseNotesPath } from '~/release-notes'
 
 const route = useRoute()
 const config = useRuntimeConfig()
@@ -22,7 +22,6 @@ const notes = computed(() =>
       .filter((section) => section.items.length > 0),
   })),
 )
-const base = config.app.baseURL
 const siteURL = 'https://iwe-code.ru/'
 const canonical = computed(() => new URL(releaseNotesPath(version.value).slice(1), siteURL).href)
 const title = computed(() =>
@@ -34,7 +33,7 @@ const heading = computed(() =>
   version.value
     ? version.value === 'unreleased'
       ? messages.releaseNotes.upcoming
-      : `IWE Code ${version.value}`
+      : `QIWE Code ${version.value}`
     : messages.releaseNotes.title,
 )
 function publishedDate(value: string) {
@@ -55,10 +54,7 @@ function tagLabel(tag: string) {
 useHead(() => ({
   htmlAttrs: { lang: 'en' },
   title: title.value,
-  link: [
-    { rel: 'icon', href: `${base}icon.webp`, type: 'image/webp' },
-    { rel: 'canonical', href: canonical.value },
-  ],
+  link: [{ rel: 'canonical', href: canonical.value }],
 }))
 useSeoMeta({
   description: () => messages.releaseNotes.description,
@@ -72,11 +68,11 @@ useSeoMeta({
 <template>
   <DocsLayout :messages="messages" slug="release-notes">
     <article class="release-article">
-      <header class="release-heading">
-        <NuxtLink v-if="version" class="text-link" :to="releaseNotesPath()">{{
-          messages.releaseNotes.allVersions
-        }}</NuxtLink>
-        <p v-else class="release-eyebrow">IWE Code</p>
+      <header class="release-heading docs-lead" :class="{ 'docs-lead--blue': !version }">
+        <NuxtLink v-if="version" class="version-back" :to="releaseNotesPath()">
+          <span aria-hidden="true">←</span>{{ messages.releaseNotes.allVersions }}
+        </NuxtLink>
+        <p v-else class="release-eyebrow">QIWE Code</p>
         <h1>{{ heading }}</h1>
         <p class="section-description">{{ messages.releaseNotes.description }}</p>
       </header>
@@ -101,10 +97,12 @@ useSeoMeta({
               <NuxtLink :to="releaseNotesPath(release.version)">{{
                 release.version === 'unreleased'
                   ? messages.releaseNotes.upcoming
-                  : `IWE Code ${release.version}`
+                  : `QIWE Code ${release.version}`
               }}</NuxtLink>
             </h2>
-            <p class="release-status">{{ messages.releaseNotes.status[release.status] }}</p>
+            <p class="release-status" :data-status="release.status">
+              {{ messages.releaseNotes.status[release.status] }}
+            </p>
             <time v-if="release.publishedAt" :datetime="release.publishedAt">{{
               publishedDate(release.publishedAt)
             }}</time>
@@ -122,7 +120,7 @@ useSeoMeta({
                 messages.releaseNotes.categories[section.category]
               }}</component>
               <ul>
-                <li v-for="item in section.items" :key="item.id">{{ item.text.en }}</li>
+                <li v-for="item in section.items" :key="item.id">{{ releaseItemLabel(item) }}</li>
               </ul>
             </section>
           </div>
@@ -139,116 +137,3 @@ useSeoMeta({
     </article>
   </DocsLayout>
 </template>
-
-<style scoped>
-.release-article {
-  max-width: 700px;
-}
-.release-heading {
-  max-width: 700px;
-}
-.release-heading h1 {
-  font-size: clamp(38px, 6vw, 64px);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1.08;
-  margin: 20px 0 0;
-}
-.release-eyebrow {
-  color: var(--accent);
-  font-size: 12px;
-  margin: 0;
-}
-.version-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  margin-block: 36px 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-.release-list {
-  margin-top: 56px;
-}
-.release-entry {
-  padding-block: 36px 42px;
-  border-top: 1px solid var(--line);
-}
-.entry-heading {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-}
-.entry-heading h2 {
-  font-size: 26px;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  margin: 0;
-}
-.release-status,
-.entry-heading time {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 0;
-}
-.release-status {
-  color: var(--accent);
-}
-.entry-heading time {
-  margin-left: auto;
-}
-.preview-note {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-  max-width: 650px;
-}
-.entry-content {
-  margin-top: 28px;
-  display: grid;
-  gap: 24px;
-}
-.category-title {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 500;
-  margin: 0 0 12px;
-}
-.release-category ul {
-  margin: 0;
-  padding-left: 20px;
-  display: grid;
-  gap: 10px;
-}
-.release-category li {
-  font-size: 15px;
-  line-height: 1.65;
-  padding-left: 5px;
-}
-.release-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 26px;
-  margin-top: 28px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.release-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.release-links svg {
-  width: 13px;
-  height: 13px;
-}
-@media (max-width: 600px) {
-  .release-list {
-    margin-top: 36px;
-  }
-  .entry-heading time {
-    margin-left: 0;
-  }
-}
-</style>

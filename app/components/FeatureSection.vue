@@ -18,88 +18,123 @@ defineProps<{ messages: Messages }>()
         :key="feature.icon"
         as="article"
         class="feature"
-        :delay="(index % 3) * 60"
+        :class="`feature--${feature.icon}`"
+        :delay="(index % 2) * 65"
       >
-        <SiteIcon :name="feature.icon" />
-        <h3>{{ feature.title }}</h3>
-        <p>{{ feature.description }}</p>
+        <div class="feature-copy">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+        </div>
+        <FeatureIllustration :kind="feature.icon" />
       </ScrollReveal>
     </div>
   </section>
 </template>
 
 <style scoped>
+.features {
+  color: #15232d;
+  background: #fff;
+}
 .feature-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 50px;
+  gap: 40px;
+}
+.feature-heading .section-title {
+  font-size: clamp(2.7rem, 5.2vw, 4.85rem);
+  line-height: 0.97;
+  letter-spacing: -0.065em;
+  font-weight: 680;
 }
 .feature-heading .section-description {
-  max-width: 320px;
-  margin: 0 0 4px;
+  color: #44545f;
+  font-size: clamp(1rem, 1.25vw, 1.19rem);
+  line-height: 1.46;
+  max-width: 31ch;
+  margin: 0 0 0.25em;
 }
 .feature-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px;
-  margin-top: 56px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 22px);
+  margin-top: clamp(32px, 4.6vw, 68px);
 }
 .feature {
-  position: relative;
-  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 7;
+  min-height: 350px;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: clamp(24px, 2.5vw, 38px);
+  background: var(--card-surface);
 }
-.feature::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), var(--line-strong) 56%);
-  transform-origin: left;
+.feature--spaces,
+.feature--branch,
+.feature--server {
+  grid-column: span 5;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .feature[data-reveal-state='pending']::before {
-    transform: scaleX(0);
-  }
-  .feature[data-reveal-state='visible']::before {
-    transition: transform var(--duration-reveal) var(--ease-out) var(--reveal-delay);
-  }
+.feature--code {
+  --card-surface: #e5f2ff;
 }
-.feature > svg {
-  color: var(--accent);
-  width: 25px;
-  height: 25px;
-  margin-bottom: 22px;
+.feature--spaces {
+  --card-surface: #e0f5e9;
+}
+.feature--branch {
+  --card-surface: #eeeaff;
+}
+.feature--terminal {
+  --card-surface: #fff2ce;
+}
+.feature--pipeline {
+  --card-surface: #ffeadf;
+}
+.feature--server {
+  --card-surface: #e4f2f2;
+}
+.feature-copy {
+  z-index: 1;
+  padding: clamp(24px, 2.6vw, 40px) clamp(24px, 3vw, 44px) 4px;
 }
 .feature h3 {
-  font-size: 16px;
-  font-weight: 550;
-  margin: 0 0 13px;
+  font-size: clamp(1.65rem, 2.7vw, 2.7rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.052em;
+  margin: 0;
+  text-wrap: balance;
 }
 .feature p {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--muted);
-  margin: 0;
-  max-width: 420px;
+  max-width: 43ch;
+  color: #3b4c56;
+  font-size: clamp(0.96rem, 1.12vw, 1.1rem);
+  line-height: 1.48;
+  margin: 0.72em 0 0;
 }
-@media (max-width: 1000px) {
-  .feature-list {
-    gap: 32px;
-  }
-}
-@media (max-width: 700px) {
+@media (max-width: 790px) {
   .feature-heading {
     display: block;
   }
   .feature-heading .section-description {
-    margin-top: 22px;
-    max-width: 450px;
+    margin-top: 16px;
+    max-width: 41ch;
   }
   .feature-list {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    margin-top: 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .feature {
+    grid-column: span 1;
+    min-height: 320px;
+  }
+}
+@media (max-width: 620px) {
+  .feature-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .feature {
+    min-height: 300px;
   }
 }
 </style>

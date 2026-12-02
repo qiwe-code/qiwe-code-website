@@ -1,17 +1,22 @@
 <script setup lang="ts">
-import { docsGroups } from '~/docs'
+import { docsGroups, type DocsGroups } from '~/docs'
 import { messages, docsPath } from '~/i18n'
 
-const base = useRuntimeConfig().app.baseURL
+const groupIcons = {
+  start: 'folder',
+  workspace: 'spaces',
+  tools: 'terminal',
+  modules: 'code',
+  automation: 'pipeline',
+  releases: 'branch',
+} satisfies Record<keyof DocsGroups, string>
+
 const siteURL = 'https://iwe-code.ru/'
 const canonical = computed(() => new URL(docsPath().slice(1), siteURL).href)
 useHead(() => ({
   htmlAttrs: { lang: 'en' },
   title: messages.docs.metaTitle,
-  link: [
-    { rel: 'icon', href: `${base}icon.webp`, type: 'image/webp' },
-    { rel: 'canonical', href: canonical.value },
-  ],
+  link: [{ rel: 'canonical', href: canonical.value }],
 }))
 useSeoMeta({
   description: () => messages.docs.overview.description,
@@ -23,6 +28,8 @@ useSeoMeta({
 
 const groups = computed(() =>
   docsGroups.map((group) => ({
+    key: group.key,
+    icon: groupIcons[group.key],
     label: messages.docs.groups[group.key],
     items: group.items.map((item) => ({
       item,
@@ -45,13 +52,20 @@ const groups = computed(() =>
 </script>
 
 <template>
-  <DocsLayout :messages="messages">
+  <DocsLayout :messages="messages" slug="overview">
     <article class="docs-article">
-      <h1>{{ messages.docs.overview.title }}</h1>
-      <p class="section-description">{{ messages.docs.overview.description }}</p>
+      <header class="docs-lead docs-lead--blue">
+        <h1>{{ messages.docs.overview.title }}</h1>
+        <p class="section-description">{{ messages.docs.overview.description }}</p>
+      </header>
       <p class="docs-intro">{{ messages.docs.overview.intro }}</p>
-      <section v-for="group in groups" :key="group.label" class="docs-section">
-        <h2>{{ group.label }}</h2>
+      <section v-for="group in groups" :key="group.key" class="docs-section overview-section">
+        <h2 class="overview-heading">
+          <span class="group-icon" :class="`group-icon--${group.key}`"
+            ><SiteIcon :name="group.icon"
+          /></span>
+          {{ group.label }}
+        </h2>
         <div class="overview-grid">
           <NuxtLink
             v-for="item in group.items"
@@ -59,7 +73,7 @@ const groups = computed(() =>
             class="overview-item"
             :to="item.path"
           >
-            <span class="overview-label">{{ item.label }}</span>
+            <span class="overview-label">{{ item.label }}<SiteIcon name="arrow" /></span>
             <span class="overview-text">{{ item.description }}</span>
           </NuxtLink>
         </div>
@@ -67,56 +81,3 @@ const groups = computed(() =>
     </article>
   </DocsLayout>
 </template>
-
-<style scoped>
-.docs-article h1 {
-  font-size: clamp(36px, 5vw, 52px);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-  margin: 0;
-  white-space: pre-line;
-}
-.docs-intro {
-  margin-top: 24px;
-  max-width: 640px;
-  font-size: 15px;
-  line-height: 1.7;
-}
-.docs-section {
-  border-top: 1px solid var(--line);
-  margin-top: 44px;
-  padding-top: 32px;
-}
-.docs-section h2 {
-  font-size: 22px;
-  font-weight: 550;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-.overview-grid {
-  display: grid;
-  gap: 10px;
-  margin-top: 20px;
-}
-.overview-item {
-  display: grid;
-  gap: 4px;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-}
-.overview-item:hover {
-  border-color: var(--line-strong);
-}
-.overview-label {
-  font-size: 14px;
-  font-weight: 550;
-}
-.overview-text {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-}
-</style>

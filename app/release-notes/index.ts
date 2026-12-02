@@ -38,6 +38,13 @@ export function publicReleaseNotes(publications: Record<string, string>) {
     })
 }
 
+export function releaseItemLabel(item: ReleaseItem) {
+  // The original naming announcement predates the current brand.
+  if (item.id === 'iwe-code-name' && item.text.en === 'The application is now named IWE Code.')
+    return 'This release introduced the application’s original product name.'
+  return item.text.en.replace(/\bIWE\b/g, 'QIWE')
+}
+
 export const categories: Category[] = ['added', 'changed', 'fixed', 'maintenance']
 export const releaseNotesPath = (version?: string) =>
   `/docs/release-notes/${version ? `${version}/` : ''}`

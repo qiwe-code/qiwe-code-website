@@ -10,6 +10,7 @@ const {
   public: { releasePublications },
 } = useRuntimeConfig()
 useHead({ htmlAttrs: { lang: 'en' } })
+useSeoMeta({ title: messages.error.metaTitle, description: messages.error.description })
 const currentPath = ref<string>()
 onMounted(() => {
   currentPath.value = window.location.pathname
@@ -55,31 +56,35 @@ onMounted(() => {
 </script>
 
 <template>
-  <main class="error-page shell">
-    <template v-if="legacyTarget">
-      <h1>{{ messages.docs.label }}</h1>
-      <p>{{ messages.error.redirect }}</p>
-      <NuxtLink class="button" :to="legacyTarget">{{ messages.docs.label }}</NuxtLink>
-    </template>
-    <template v-else>
-      <h1>{{ messages.error.title }}</h1>
-      <p>{{ messages.error.description }}</p>
-      <NuxtLink class="button" to="/">{{ messages.error.back }}</NuxtLink>
-    </template>
-  </main>
+  <div class="error-layout">
+    <SiteHeader :messages="messages" section="error" />
+    <main id="main" class="error-page shell">
+      <PageIntro
+        :title="legacyTarget ? messages.docs.label : messages.error.title"
+        :description="legacyTarget ? messages.error.redirect : messages.error.description"
+        illustration="project-folder"
+      >
+        <NuxtLink class="button" :to="legacyTarget ?? '/'"
+          >{{ legacyTarget ? messages.docs.label : messages.error.back }} <SiteIcon name="arrow"
+        /></NuxtLink>
+      </PageIntro>
+    </main>
+    <SiteFooter :messages="messages" />
+  </div>
 </template>
 
 <style scoped>
+.error-layout {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
 .error-page {
-  padding-top: 20vh;
+  flex: 1;
+  padding-block: clamp(35px, 9vh, 96px);
 }
-.error-page h1 {
-  font-size: clamp(32px, 6vw, 64px);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-}
-.error-page p {
-  margin: 24px 0 32px;
-  color: var(--muted);
+.button {
+  border-radius: 14px;
+  margin-top: 23px;
 }
 </style>

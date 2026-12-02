@@ -11,6 +11,9 @@ import {
 defineProps<{ messages: Messages }>()
 const release = useRuntimeConfig().public.downloadRelease
 const downloads = release.downloads as Record<string, string>
+const hasPreviousName = Object.values(downloads).some((url) =>
+  new URL(url).pathname.split('/').pop()?.startsWith('iwe-code-'),
+)
 const versions = release.versions as Partial<Record<DesktopSystem, string>>
 const version = release.version
 const platforms = [
@@ -110,6 +113,7 @@ onMounted(async () => {
         {{ messages.download.title }}
       </h2>
       <p class="section-description">{{ messages.download.description }}</p>
+      <p v-if="hasPreviousName" class="previous-name">{{ messages.download.previousName }}</p>
     </ScrollReveal>
     <div class="platform-list" :aria-label="messages.download.architecture">
       <ScrollReveal
@@ -140,7 +144,7 @@ onMounted(async () => {
             v-for="file in availableFiles(platform)"
             :key="file.slug"
             :href="downloads[file.slug]"
-            :aria-label="`${messages.download.download} IWE Code ${platform.name} ${file.label}`"
+            :aria-label="`${messages.download.download} QIWE Code ${platform.name} ${file.label}`"
             :class="{ 'download-priority': isPriority(platform.id, file.architecture) }"
             >{{ file.label }}<SiteIcon name="download"
           /></a>
@@ -176,6 +180,12 @@ onMounted(async () => {
 .download-heading .section-description {
   max-width: 490px;
   margin-inline: auto;
+}
+.previous-name {
+  margin: 8px auto 0;
+  color: #e5f0ff;
+  font-size: 14px;
+  line-height: 1.5;
 }
 .release-note {
   display: inline-flex;

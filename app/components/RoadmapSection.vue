@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { roadmapPath, type Messages } from '~/i18n'
-import { publicReleaseNotes, releaseNotesPath } from '~/release-notes'
+import { publicReleaseNotes, releaseItemLabel, releaseNotesPath } from '~/release-notes'
 
 const { messages, preview = false } = defineProps<{
   messages: Messages
@@ -41,10 +41,15 @@ const releases = computed(() => {
     :class="{ 'roadmap-preview section-space': preview }"
     aria-labelledby="roadmap-title"
   >
-    <header class="roadmap-heading">
-      <component :is="preview ? 'h2' : 'h1'" id="roadmap-title">
-        {{ preview ? messages.roadmap.title : messages.roadmap.nav }}
-      </component>
+    <PageIntro
+      v-if="!preview"
+      :title="messages.roadmap.nav"
+      :description="messages.roadmap.description"
+      heading-id="roadmap-title"
+      illustration="keycaps"
+    />
+    <header v-else class="roadmap-heading">
+      <h2 id="roadmap-title">{{ messages.roadmap.title }}</h2>
       <p>{{ messages.roadmap.description }}</p>
     </header>
 
@@ -88,7 +93,9 @@ const releases = computed(() => {
               </component>
             </div>
             <ul class="roadmap-highlights">
-              <li v-for="item in release.highlights" :key="item.id">{{ item.text.en }}</li>
+              <li v-for="item in release.highlights" :key="item.id">
+                {{ releaseItemLabel(item) }}
+              </li>
             </ul>
           </li>
         </ol>
@@ -237,6 +244,93 @@ const releases = computed(() => {
     grid-template-columns: 1fr;
     gap: 18px;
     padding: 22px 0;
+  }
+}
+
+.roadmap:not(.roadmap-preview) .roadmap-board {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  margin-top: clamp(28px, 4vw, 56px);
+}
+.roadmap:not(.roadmap-preview) .roadmap-group {
+  display: block;
+  padding: 0 0 clamp(32px, 5vw, 72px);
+  border: 0;
+}
+.roadmap:not(.roadmap-preview) .roadmap-group-label h2 {
+  margin: 0 0 20px;
+  font-size: clamp(29px, 3vw, 44px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  font-weight: 740;
+}
+.roadmap:not(.roadmap-preview) .roadmap-list:not(.roadmap-timeline) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.roadmap:not(.roadmap-preview) .roadmap-list:not(.roadmap-timeline) .roadmap-row {
+  border: 0;
+  margin: 0;
+  padding: clamp(18px, 2.4vw, 32px);
+  background: #edf3ff;
+  border-radius: 22px;
+}
+.roadmap:not(.roadmap-preview) .roadmap-list:not(.roadmap-timeline) .roadmap-row:nth-child(4n + 2) {
+  background: #e7f4ee;
+}
+.roadmap:not(.roadmap-preview) .roadmap-list:not(.roadmap-timeline) .roadmap-row:nth-child(4n + 3) {
+  background: #fff0df;
+}
+.roadmap:not(.roadmap-preview) .roadmap-list:not(.roadmap-timeline) .roadmap-row:nth-child(4n) {
+  background: #f0ebff;
+}
+.roadmap:not(.roadmap-preview) .roadmap-row h3 {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+}
+.roadmap:not(.roadmap-preview) .roadmap-tag {
+  border: 0;
+  border-radius: 25px;
+  background: white;
+  color: #184783;
+  font-size: 13px;
+}
+.roadmap:not(.roadmap-preview) .roadmap-timeline {
+  max-width: 900px;
+  padding-left: 24px;
+  border-left: 2px solid var(--line);
+  margin-left: 8px;
+}
+.roadmap:not(.roadmap-preview) .roadmap-release {
+  position: relative;
+}
+.roadmap:not(.roadmap-preview) .roadmap-release::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--hero-blue);
+  border: 4px solid #e1ecff;
+  border-radius: 100%;
+  position: absolute;
+  left: -34px;
+  top: 6px;
+}
+.roadmap:not(.roadmap-preview) .roadmap-release + .roadmap-release::before {
+  top: 29px;
+}
+.roadmap:not(.roadmap-preview) .roadmap-tag-release {
+  background: #e7f1ff;
+  color: #114ca8;
+}
+.roadmap:not(.roadmap-preview) .roadmap-highlights,
+.roadmap:not(.roadmap-preview) .roadmap-row p {
+  font-size: 16px;
+}
+@media (max-width: 650px) {
+  .roadmap:not(.roadmap-preview) .roadmap-list:not(.roadmap-timeline) {
+    grid-template-columns: 1fr;
   }
 }
 </style>

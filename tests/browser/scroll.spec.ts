@@ -44,7 +44,8 @@ test('gallery tilt, opacity, and progress track the scroll position', async ({ p
   const initialOpacity = Number(
     await stage.evaluate((element) => getComputedStyle(element).opacity),
   )
-  expect(initialOpacity).toBeLessThan(0.65)
+  expect(initialOpacity).toBeGreaterThanOrEqual(0.85)
+  expect(initialOpacity).toBeLessThan(1)
 
   await page.mouse.wheel(0, Math.round((await stage.boundingBox())!.y - 80))
   await expect.poll(tilt).toBeLessThan(0.001)
@@ -96,6 +97,8 @@ test('Workflow anchor reveals the comparison without manual intervention', async
   await openWebsite(page)
   await page.getByRole('link', { name: 'Workflow', exact: true }).click()
   await expect(page).toHaveURL(/#workflow$/)
+  await page.getByRole('button', { name: /Review changes in Git/ }).click()
+  await expect(page.locator('#workflow-preview img')).toHaveAttribute('src', /comparison-en\.webp$/)
   const wipe = page.locator('.reveal-wipe')
   await expect(wipe).toHaveAttribute('data-reveal-state', 'visible')
   await expect.poll(() => imageIsExposed(wipe.locator('img'))).toBe(true)
@@ -147,7 +150,7 @@ test('keyboard navigation exposes a pending download card immediately', async ({
   await openWebsite(page)
   await expect(page.locator('.platform[data-reveal-state="pending"]').first()).toBeAttached()
   await page.locator('.hero-actions a').last().focus()
-  for (let step = 0; step < 12; step += 1) {
+  for (let step = 0; step < 20; step += 1) {
     await page.keyboard.press('Tab')
     if (await page.locator('.platform a:focus').count()) break
   }

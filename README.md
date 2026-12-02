@@ -1,6 +1,6 @@
-# IWE Code website
+# QIWE Code website
 
-This repository builds the public [IWE Code website](https://iwe-code.ru/) with Nuxt. GitHub Pages
+This repository builds the public [QIWE Code website](https://iwe-code.ru/) with Nuxt. GitHub Pages
 serves static HTML, images, and browser assets. The editor and the store have independent release
 workflows. The website credits [vamez.ru](https://vamez.ru) in the footer.
 
@@ -16,7 +16,7 @@ npm run dev
 Installation fetches the editor data and prepares Nuxt. Nuxt prints the preview address.
 Run `npm run sync:editor` to refresh the local data. The initial sync requires GitHub access.
 The optional `GH_TOKEN` authenticates build-time API requests and stays outside the public site.
-To preview local editor changes, set `IWE_EDITOR_DIR` to the absolute path of that checkout
+To preview local editor changes, set `QIWE_EDITOR_DIR` to the absolute path of that checkout
 before syncing. The sync still checks actual published downloads on GitHub.
 
 Use the project scripts to check the website from the repository root.
@@ -46,6 +46,9 @@ tests use that snapshot. Changes in download counts or unrelated editor commits 
 content digest. GitHub API errors stop the sync and leave the previous snapshot available.
 
 The download cards select the newest stable release with complete assets for each platform.
+New downloads use `qiwe-code-`. Older releases use `iwe-code-`. Each link uses the exact URL from GitHub.
+Numbered release pages use the current product name when displaying historical notes.
+The editor snapshot and the original license preserve their source text.
 Each numbered release page requires published notes or a prepared version matching a published
 GitHub release. The site uses the English translation. The unreleased page identifies draft changes.
 The footer, documentation sidebar, and roadmap link to the version pages. The roadmap shows up to

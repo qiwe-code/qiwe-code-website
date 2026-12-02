@@ -74,6 +74,36 @@ function staticTarget(url) {
   return target
 }
 
+test('all public pages show the current brand in navigation and titles', () => {
+  const pages = readdirSync(outputDirectory, { recursive: true }).filter(
+    (file) => file === 'index.html' || file.endsWith(`${sep}index.html`),
+  )
+  assert.ok(pages.length > 0)
+  for (const page of pages) {
+    const html = readFileSync(join(outputDirectory, page), 'utf8')
+    assert.match(html.match(/<title>(.*?)<\/title>/is)?.[1] ?? '', /\bQIWE Code\b/, page)
+    for (const landmark of ['header', 'footer']) {
+      const element = html.match(new RegExp(`<${landmark}\\b[^>]*>([\\s\\S]*?)</${landmark}>`, 'i'))
+      const text = decode((element?.[1] ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ')
+      assert.match(text, /\bQIWE Code\b/, page)
+    }
+    const body = html
+      .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+      .replace(/<pre\b[^>]*class="license-text"[^>]*>[\s\S]*?<\/pre>/gi, '')
+      .replace(/<[^>]+>/g, ' ')
+    let visibleText = decode(body)
+    if (page === 'index.html') {
+      const notice = readCatalog('en').download.previousName
+      const oldInstaller = elements(html, 'a').some((link) =>
+        /\/iwe-code-[^/]+\.(?:dmg|exe|deb|AppImage|tar\.gz)$/.test(link.href ?? ''),
+      )
+      assert.equal(visibleText.includes(notice), oldInstaller, page)
+      visibleText = visibleText.replace(notice, '')
+    }
+    assert.doesNotMatch(visibleText, /\bIWE\b/, page)
+  }
+})
+
 test('the website publishes only English routes and includes recovery text', () => {
   catalogLeaves(readCatalog('en'))
   for (const key of ['title', 'description', 'back']) {
@@ -254,7 +284,12 @@ for (const { language, route } of locales) {
       assert.equal(elements(html, 'h1').length, 1)
       assert.ok(content.includes(catalog.releaseNotes.status[status]))
       for (const item of release.items) {
-        assert.ok(content.includes(item.text[language]), `Missing ${language} note: ${item.id}`)
+        const original = item.text[language]
+        const expected =
+          item.id === 'iwe-code-name' && original === 'The application is now named IWE Code.'
+            ? 'This release introduced the application’s original product name.'
+            : original.replace(/\bIWE\b/g, 'QIWE')
+        assert.ok(content.includes(expected), `Missing ${language} note: ${item.id}`)
       }
       const dates = elements(html, 'time')
       if (publishedFromPrepared) {
@@ -343,7 +378,7 @@ for (const { language, route } of locales) {
     const code = decode(html.match(/<pre\b[^>]*>([\s\S]*?)<\/pre>/gi)?.join(' ') ?? '')
     assert.ok(code.includes('"id": "hello-module"'), 'The guide must show a manifest example')
     assert.ok(code.includes('"type":"initialize"'), 'The guide must show protocol examples')
-    assert.ok(code.includes('.iwe-module') || code.includes('iwe-module'), 'Guide covers packages')
+    assert.ok(code.includes('hello-module.qiwe-module'), 'Guide covers packages')
     const links = elements(html, 'link')
     assert.equal(
       links.find((link) => link.rel === 'canonical')?.href,

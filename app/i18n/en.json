@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "IWE Code — A native code editor",
+    "title": "QIWE Code — A native code editor",
     "description": "Edit code, organize projects, and review Git changes in one native workspace. With a terminal, pipelines, and optional modules."
   },
   "nav": {
@@ -8,15 +8,17 @@
     "workflow": "Workflow",
     "download": "Download",
     "skip": "Skip to content",
-    "home": "IWE Code home",
-    "docs": "Documentation"
+    "home": "QIWE Code home",
+    "docs": "Documentation",
+    "primary": "Main navigation",
+    "menu": "Navigation menu"
   },
   "hero": {
-    "release": "Meet IWE Code",
-    "title": "Your code.\nYour workspace.",
-    "description": "Edit code, organize projects, and review changes in one native application. Keep Git, a terminal, and project tools close.",
-    "download": "Get IWE Code",
-    "source": "Explore on GitHub",
+    "release": "Release notes",
+    "title": "Your code.\nOne workspace.",
+    "description": "A native code editor with Git, a terminal, and project tools right where you work.",
+    "download": "Download QIWE Code",
+    "source": "Explore the editor",
     "platforms": "Made for macOS, Windows, and Linux."
   },
   "preview": {
@@ -26,16 +28,16 @@
     "history": "Git history",
     "comparison": "Changes",
     "settings": "Editor settings",
-    "caption": "IWE Code with sample data.",
-    "altWorkspace": "IWE Code editor with syntax highlighting, line numbers, file tabs, and a project tree.",
-    "altSearch": "Project search in IWE Code with matching lines, file paths, and a preview of the selected result.",
-    "altHistory": "IWE Code Git history with branches and commits.",
-    "altComparison": "IWE Code shows previous and current source files side by side with changed lines highlighted.",
-    "altSettings": "IWE Code settings for font size, line spacing, and line numbers."
+    "caption": "QIWE Code with sample data.",
+    "altWorkspace": "QIWE Code editor with syntax highlighting, line numbers, file tabs, and a project tree.",
+    "altSearch": "Project search in QIWE Code with matching lines, file paths, and a preview of the selected result.",
+    "altHistory": "QIWE Code Git history with branches and commits.",
+    "altComparison": "QIWE Code shows previous and current source files side by side with changed lines highlighted.",
+    "altSettings": "QIWE Code settings for font size, line spacing, and line numbers."
   },
   "features": {
-    "title": "The tools you need.\nIn the same workspace.",
-    "description": "Write code, review changes, and organize your projects with tools that work together.",
+    "title": "Tools for the whole project",
+    "description": "Go from your first edit to deployment in the same workspace.",
     "items": [
       {
         "title": "Edit your code",
@@ -70,43 +72,47 @@
     ]
   },
   "workflow": {
-    "title": "See the change.\nKeep the context.",
-    "description": "Open a project, edit its files, and review changes in Git. Keep the file tree and history within reach.",
+    "title": "From folder to commit",
+    "description": "Follow a change through the editor. Select a step to see it in QIWE Code.",
     "items": [
       {
-        "title": "Start with your project",
-        "description": "Add an existing folder and open files in tabs. Keep your current directory structure."
+        "title": "Find your file",
+        "description": "Open your project folder and search for text. Select a result to jump to the matching file.",
+        "view": "Project search"
       },
       {
         "title": "Edit with autosave",
-        "description": "Write and undo changes in the editor. Autosave keeps local files up to date."
+        "description": "Write and undo changes in the editor. Autosave keeps local files up to date.",
+        "view": "Code editor"
       },
       {
         "title": "Review changes in Git",
-        "description": "Compare file versions side by side or in one column. Fold unchanged lines and browse the commit history."
+        "description": "Compare file versions side by side or in one column. Fold unchanged lines and browse the commit history.",
+        "view": "Side-by-side comparison"
       }
     ],
     "caption": "Side-by-side file comparison."
   },
   "local": {
-    "title": "Your workspace.\nYour choice of tools.",
-    "description": "Add folders already on your computer. Enable the modules you need and collapse panels to give your code more room.",
+    "title": "Make room for\nyour tools",
+    "description": "Open the package store in Settings to add languages, themes, and modules to your workspace.",
     "points": [
-      "Git, pipelines, deployment, and terminal modules are enabled by default",
-      "Disable individual modules in settings",
-      "Choose a light or dark workspace"
+      "Install language support for your project",
+      "Choose a theme for light and dark mode",
+      "Enable the modules you use"
     ],
     "note": "Your existing projects, with tools you can show or hide.",
     "folderLabel": "Your computer",
     "spaceLabel": "Your workspace",
     "projectLabel": "Projects",
     "codeLabel": "Source files",
-    "historyLabel": "Git history"
+    "historyLabel": "Git history",
+    "link": "Explore the package store"
   },
   "roadmap": {
     "nav": "Roadmap",
     "title": "What’s next",
-    "description": "See what’s available and what we’d like to add to IWE Code.",
+    "description": "See what’s available and what we’d like to add to QIWE Code.",
     "shipped": "Released",
     "planned": "Proposed",
     "recent": "Recently released",
@@ -115,12 +121,12 @@
       "certification": {
         "title": "Distribution",
         "next": "Certification for macOS and Windows",
-        "detail": "Prepare signed builds and complete the platform checks for distributing IWE Code."
+        "detail": "Prepare signed builds and complete the platform checks for distributing QIWE Code."
       },
       "docker": {
         "title": "Docker",
         "next": "Manage Docker services",
-        "detail": "Start and stop project services and check their status from IWE Code."
+        "detail": "Start and stop project services and check their status from QIWE Code."
       },
       "pipelines": {
         "title": "Pipelines",
@@ -130,13 +136,13 @@
       "launch": {
         "title": "Run",
         "next": "Run configurations",
-        "detail": "Save run commands and arguments for each project and reuse them from IWE Code."
+        "detail": "Save run commands and arguments for each project and reuse them from QIWE Code."
       }
     }
   },
   "download": {
-    "title": "A clearer workspace\nstarts here.",
-    "description": "Get IWE Code for your computer. Explore the source, follow releases, and help shape what comes next.",
+    "title": "Download QIWE Code",
+    "description": "Choose an installer for your computer.",
     "mac": "Apple Silicon & Intel",
     "windows": "64-bit & 32-bit",
     "linux": "64-bit & 32-bit",
@@ -145,18 +151,19 @@
     "early": "Open source. Active development.",
     "architecture": "Choose your platform",
     "detected": "Your system",
-    "armUnavailable": "These packages support Intel and AMD processors. Check releases for other options."
+    "armUnavailable": "These packages support Intel and AMD processors. Check releases for other options.",
+    "previousName": "Installers named iwe-code display the previous name, IWE Code."
   },
   "faq": {
-    "title": "A few things to know.",
+    "title": "Common questions",
     "items": [
       {
-        "question": "Is IWE Code a code editor?",
-        "answer": "Yes. IWE Code provides text editing, syntax highlighting, undo, and autosave. Git revisions and comparison views remain read-only."
+        "question": "Is QIWE Code a code editor?",
+        "answer": "Yes. QIWE Code provides text editing, syntax highlighting, undo, and autosave. Git revisions and comparison views remain read-only."
       },
       {
         "question": "Do I need to move my projects?",
-        "answer": "No. Add existing local folders to your workspace. IWE Code keeps their folder structure."
+        "answer": "No. Add existing local folders to your workspace. QIWE Code keeps their folder structure."
       },
       {
         "question": "Can I use it without a GitHub account?",
@@ -183,15 +190,16 @@
     "releases": "Releases"
   },
   "error": {
+    "metaTitle": "Page not found — QIWE Code",
     "title": "This page is unavailable.",
-    "description": "Return to the IWE Code website to continue.",
+    "description": "Return to the QIWE Code website to continue.",
     "back": "Go to the homepage",
     "redirect": "This page moved into the documentation."
   },
   "releaseNotes": {
     "label": "Release notes",
     "title": "Every version. Every change.",
-    "metaTitle": "Release notes — IWE Code",
+    "metaTitle": "Release notes — QIWE Code",
     "description": "Follow public releases and earlier development versions. Find new features, improvements, and fixes for each version.",
     "allVersions": "All versions",
     "versions": "Versions",
@@ -214,14 +222,14 @@
   "license": {
     "label": "License",
     "title": "Apache License 2.0",
-    "metaTitle": "License — IWE Code",
-    "description": "IWE Code is licensed under the Apache License, Version 2.0. Read the original license text below.",
+    "metaTitle": "License — QIWE Code",
+    "description": "QIWE Code is licensed under the Apache License, Version 2.0. Read the original license text below.",
     "fullText": "Full license text",
     "source": "View the license on GitHub"
   },
   "docs": {
     "label": "Documentation",
-    "metaTitle": "Documentation — IWE Code",
+    "metaTitle": "Documentation — QIWE Code",
     "overview": {
       "label": "Overview",
       "title": "Application documentation",
@@ -240,9 +248,9 @@
       "getting-started": {
         "label": "Getting started",
         "title": "Getting started",
-        "metaTitle": "Getting started — IWE Code",
-        "description": "Download IWE Code for macOS, Windows, or Linux, create your first space, and add your project folders.",
-        "intro": "IWE Code is a native application for macOS, Windows, and Linux. Install it, create a space, and add your project folders.",
+        "metaTitle": "Getting started — QIWE Code",
+        "description": "Download QIWE Code for macOS, Windows, or Linux, create your first space, and add your project folders.",
+        "intro": "QIWE Code is a native application for macOS, Windows, and Linux. Install it, create a space, and add your project folders.",
         "sections": [
           {
             "heading": "Install the application",
@@ -264,7 +272,7 @@
           {
             "heading": "Keep projects where they are",
             "bullets": [
-              "IWE Code adds existing folders without moving them.",
+              "QIWE Code adds existing folders without moving them.",
               "The file tree keeps your directory structure.",
               "Removing a project detaches it from the space. The folder stays on disk."
             ]
@@ -287,7 +295,7 @@
       "workspaces": {
         "label": "Workspaces",
         "title": "Workspaces",
-        "metaTitle": "Workspaces — IWE Code",
+        "metaTitle": "Workspaces — QIWE Code",
         "description": "Organize projects into spaces, reorder them, clone repositories, and copy file paths.",
         "intro": "A workspace holds named spaces. Each space lists projects, and each project points to a folder on your computer.",
         "sections": [
@@ -316,7 +324,7 @@
               "Cloning accepts HTTPS and SSH repository URLs.",
               "The destination field suggests a parent folder from the projects in the space.",
               "Edit the suggested path or choose another folder before cloning.",
-              "Without suggestions, cloning proposes an IWE Code folder in your home directory."
+              "Without suggestions, cloning proposes an QIWE Code folder in your home directory."
             ]
           },
           {
@@ -349,7 +357,7 @@
       "editing": {
         "label": "Editing",
         "title": "Editing",
-        "metaTitle": "Editing — IWE Code",
+        "metaTitle": "Editing — QIWE Code",
         "description": "Syntax highlighting, autosave, file tabs, large files, and search in one editor.",
         "intro": "The editor opens source files in tabs. It highlights syntax, numbers lines, and saves your changes.",
         "sections": [
@@ -437,7 +445,7 @@
       "git": {
         "label": "Git",
         "title": "Git",
-        "metaTitle": "Git — IWE Code",
+        "metaTitle": "Git — QIWE Code",
         "description": "Browse branches and commits, compare file versions, and manage branches across repositories.",
         "intro": "The Git module shows project history beside your source files.",
         "sections": [
@@ -497,7 +505,7 @@
       "pipelines": {
         "label": "Pipelines",
         "title": "Pipelines",
-        "metaTitle": "Pipelines — IWE Code",
+        "metaTitle": "Pipelines — QIWE Code",
         "description": "Connect GitHub Actions or GitLab and follow runs, stages, and jobs beside your project.",
         "intro": "The Pipelines module shows CI runs beside the project they belong to.",
         "sections": [
@@ -546,7 +554,7 @@
       "terminal": {
         "label": "Terminal",
         "title": "Terminal",
-        "metaTitle": "Terminal — IWE Code",
+        "metaTitle": "Terminal — QIWE Code",
         "description": "Open terminal sessions for the selected project without leaving the workspace.",
         "intro": "The Terminal module opens a panel beside your code.",
         "sections": [
@@ -588,7 +596,7 @@
       "deployment": {
         "label": "Deployment",
         "title": "Deployment",
-        "metaTitle": "Deployment — IWE Code",
+        "metaTitle": "Deployment — QIWE Code",
         "description": "Connect through SFTP, FTP, or FTPS, compare server files, and upload or download changes.",
         "intro": "The Deployment module transfers project files between your computer and a server. Transfers stay manual.",
         "sections": [
@@ -639,7 +647,7 @@
             "heading": "Edit a server file",
             "paragraphs": [
               "Open the file from the Deployment panel. The tab saves to the server that opened it.",
-              "IWE Code checks remote changes before saving. If it finds a conflict, it keeps the draft and pauses autosave."
+              "QIWE Code checks remote changes before saving. If it finds a conflict, it keeps the draft and pauses autosave."
             ]
           },
           {
@@ -669,9 +677,9 @@
       "modules": {
         "label": "Modules",
         "title": "Modules",
-        "metaTitle": "Modules — IWE Code",
+        "metaTitle": "Modules — QIWE Code",
         "description": "Git, Pipelines, Terminal, and Deployment start enabled. Disable any of them in settings.",
-        "intro": "IWE Code ships its tools as modules. Disabling a module never deletes data.",
+        "intro": "QIWE Code ships its tools as modules. Disabling a module never deletes data.",
         "sections": [
           {
             "heading": "Manage modules",
@@ -704,7 +712,7 @@
             "heading": "Extend with external modules",
             "paragraphs": [
               "External modules add capabilities without recompiling the application.",
-              "Install them from .iwe-module package files in Settings → Modules."
+              "Install them from .qiwe-module package files in Settings → Modules."
             ],
             "links": [
               {
@@ -745,16 +753,16 @@
       "module-development": {
         "label": "Module development",
         "title": "Module development",
-        "metaTitle": "Module development — IWE Code",
-        "description": "Extend IWE Code with external modules. Package a program, describe its panel in JSON, and install it from a file.",
-        "intro": "An external module is a separate program that IWE Code runs and talks to over a simple JSON protocol. Write it in any language, ship binaries for your platforms, and install the package without recompiling the application.",
+        "metaTitle": "Module development — QIWE Code",
+        "description": "Extend QIWE Code with external modules. Package a program, describe its panel in JSON, and install it from a file.",
+        "intro": "An external module is a separate program that QIWE Code runs and talks to over a simple JSON protocol. Write it in any language, ship binaries for your platforms, and install the package without recompiling the application.",
         "sections": [
           {
             "heading": "How it works",
             "bullets": [
-              "Your module runs as its own process. IWE Code starts it when you enable the module and stops it when you disable or remove the module.",
+              "Your module runs as its own process. QIWE Code starts it when you enable the module and stops it when you disable or remove the module.",
               "The host and the module exchange one JSON document per line through the standard input and output of the process.",
-              "The module describes its panel with a declarative widget tree. IWE Code renders the panel with its own native components.",
+              "The module describes its panel with a declarative widget tree. QIWE Code renders the panel with its own native components.",
               "The module localizes its own panel text. The host reports the interface language at startup."
             ]
           },
@@ -808,7 +816,9 @@
           },
           {
             "heading": "Package layout",
-            "paragraphs": ["A package is a gzipped tar archive with the .iwe-module extension."],
+            "paragraphs": [
+              "Use the .qiwe-module extension for a gzip-compressed tar archive. For releases through 1.6.8, use .iwe-module."
+            ],
             "codes": [
               {
                 "text": "hello-module/\n├── manifest.json\n├── manifest.sig\n└── binaries/\n    ├── macos-aarch64/hello-module\n    └── linux-x86_64/hello-module"
@@ -827,7 +837,7 @@
             ]
           },
           {
-            "heading": "From IWE Code to the module",
+            "heading": "From QIWE Code to the module",
             "table": {
               "kind": "code",
               "rows": [
@@ -847,7 +857,7 @@
             }
           },
           {
-            "heading": "From the module to IWE Code",
+            "heading": "From the module to QIWE Code",
             "table": {
               "kind": "code",
               "rows": [
@@ -904,7 +914,7 @@
           {
             "heading": "Permissions",
             "paragraphs": [
-              "The manifest declares the access a module needs. IWE Code shows this list before installation and asks for confirmation. Modules run with your user rights; IWE Code does not sandbox them. Install modules you trust."
+              "The manifest declares the access a module needs. QIWE Code shows this list before installation and asks for confirmation. Modules run with your user rights; QIWE Code does not sandbox them. Install modules you trust."
             ],
             "table": {
               "kind": "code",
@@ -935,26 +945,26 @@
             ],
             "codes": [
               {
-                "text": "cargo build --release --example hello-module\nmkdir -p hello-module/binaries/macos-aarch64\ncp target/release/examples/hello-module hello-module/binaries/macos-aarch64/\ncp manifest.json hello-module/\ntar -czf hello-module.iwe-module -C hello-module manifest.json binaries"
+                "text": "cargo build --release --example hello-module\nmkdir -p hello-module/binaries/macos-aarch64\ncp target/release/examples/hello-module hello-module/binaries/macos-aarch64/\ncp manifest.json hello-module/\ntar -czf hello-module.qiwe-module -C hello-module manifest.json binaries"
               }
             ]
           },
           {
             "heading": "Sign the package",
             "paragraphs": [
-              "IWE Code checks signatures and file digests. Installation rejects unsigned or modified packages.",
+              "QIWE Code checks signatures and file digests. Installation rejects unsigned or modified packages.",
               "The signing script requires the maintainer’s Ed25519 key. See the package reference for details."
             ],
             "codes": [
               {
-                "text": "python3 .github/scripts/sign-module.py hello-module.iwe-module"
+                "text": "python3 .github/scripts/sign-module.py hello-module.qiwe-module"
               }
             ]
           },
           {
             "heading": "Install",
             "paragraphs": [
-              "Open Settings → Modules in IWE Code, choose Install from file…, review the requested access, and confirm. Updates install the same way with a higher version number."
+              "Open Settings → Modules in QIWE Code, choose Install from file…, review the requested access, and confirm. Updates install the same way with a higher version number."
             ]
           },
           {
@@ -1000,36 +1010,36 @@
       "cli": {
         "label": "Command line",
         "title": "Command line",
-        "metaTitle": "Command line — IWE Code",
-        "description": "Manage workspace projects and deployments from the IWE Code command line.",
+        "metaTitle": "Command line — QIWE Code",
+        "description": "Manage workspace projects and deployments from the QIWE Code command line.",
         "intro": "Use the application binary to manage projects, configure deployments, and transfer files. Workspace commands run without a window. Transfers connect to the server configured in the deployment profile.",
         "sections": [
           {
             "heading": "Commands",
             "paragraphs": [
-              "These commands run from the application binary. Directories, files, and deep links keep opening the workspace as before."
+              "Run these commands from the application binary. Releases through 1.6.8 use iwe. Newer builds also accept that command."
             ],
             "table": {
               "kind": "command",
               "rows": [
                 {
-                  "term": "iwe open [directory]",
+                  "term": "qiwe open [directory]",
                   "text": "Start the application. With a directory, open that project."
                 },
                 {
-                  "term": "iwe workspace list [--json]",
+                  "term": "qiwe workspace list [--json]",
                   "text": "Print spaces with their projects."
                 },
                 {
-                  "term": "iwe workspace add-project <directory> [--space NAME] [--json]",
+                  "term": "qiwe workspace add-project <directory> [--space NAME] [--json]",
                   "text": "Add a project directory to a space. Without --space, the first space receives it."
                 },
                 {
-                  "term": "iwe workspace remove-project <project> [--json]",
+                  "term": "qiwe workspace remove-project <project> [--json]",
                   "text": "Remove a project by directory or exact name."
                 },
                 {
-                  "term": "iwe --help, iwe --version",
+                  "term": "qiwe --help, qiwe --version",
                   "text": "Print localized help or the version."
                 }
               ]
@@ -1041,55 +1051,55 @@
               "kind": "command",
               "rows": [
                 {
-                  "term": "iwe deployment list",
+                  "term": "qiwe deployment list",
                   "text": "List deployment connections, SSH keys, and profiles."
                 },
                 {
-                  "term": "iwe deployment connection add <name> --host HOST --username NAME [options]",
+                  "term": "qiwe deployment connection add <name> --host HOST --username NAME [options]",
                   "text": "Add a connection."
                 },
                 {
-                  "term": "iwe deployment connection set <name> [options]",
+                  "term": "qiwe deployment connection set <name> [options]",
                   "text": "Update a connection."
                 },
                 {
-                  "term": "iwe deployment connection remove <name>",
+                  "term": "qiwe deployment connection remove <name>",
                   "text": "Remove an unused connection and its stored secret."
                 },
                 {
-                  "term": "iwe deployment key add <name> <path>",
+                  "term": "qiwe deployment key add <name> <path>",
                   "text": "Register an SSH key file."
                 },
                 {
-                  "term": "iwe deployment key remove <name>",
+                  "term": "qiwe deployment key remove <name>",
                   "text": "Remove an unused SSH key and its stored passphrase."
                 },
                 {
-                  "term": "iwe deployment profile add <name> --project DIR --connection NAME --root PATH --mapping LOCAL=REMOTE [options]",
+                  "term": "qiwe deployment profile add <name> --project DIR --connection NAME --root PATH --mapping LOCAL=REMOTE [options]",
                   "text": "Create a deployment profile with at least one folder mapping."
                 },
                 {
-                  "term": "iwe deployment profile set <name> [options]",
+                  "term": "qiwe deployment profile set <name> [options]",
                   "text": "Update a profile."
                 },
                 {
-                  "term": "iwe deployment profile remove <name> [--space NAME]",
+                  "term": "qiwe deployment profile remove <name> [--space NAME]",
                   "text": "Remove a profile."
                 },
                 {
-                  "term": "iwe deployment test <profile>",
+                  "term": "qiwe deployment test <profile>",
                   "text": "Check the connection for a profile."
                 },
                 {
-                  "term": "iwe deployment upload <profile> <path>",
+                  "term": "qiwe deployment upload <profile> <path>",
                   "text": "Upload a local file or folder."
                 },
                 {
-                  "term": "iwe deployment download <profile> <remote> [--overwrite]",
+                  "term": "qiwe deployment download <profile> <remote> [--overwrite]",
                   "text": "Download a remote file or folder. Use --overwrite to replace local files."
                 },
                 {
-                  "term": "iwe deployment list-remote <profile> [directory]",
+                  "term": "qiwe deployment list-remote <profile> [directory]",
                   "text": "List a remote directory."
                 }
               ]
@@ -1141,7 +1151,7 @@
             "heading": "Good to know",
             "bullets": [
               "Close the application before changing the workspace from the command line. Both processes save without locking.",
-              "IWE_LANG or your system language selects the output language, including help text.",
+              "QIWE_LANG or your system language selects the output language, including help text. Releases through 1.6.8 use IWE_LANG.",
               "Unknown commands now stop with an error instead of opening the window."
             ]
           },
@@ -1163,15 +1173,15 @@
       "mcp": {
         "label": "MCP server",
         "title": "MCP server",
-        "metaTitle": "MCP server — IWE Code",
+        "metaTitle": "MCP server — QIWE Code",
         "description": "Connect AI assistants to your projects through the Model Context Protocol. Browse, read, search, and edit with the same conflict checks as the editor.",
-        "intro": "An assistant starts the IWE Code MCP server with --mcp and communicates through standard streams. Deployment read tools can connect to configured servers.",
+        "intro": "An assistant starts the QIWE Code MCP server with --mcp and communicates through standard streams. Deployment read tools can connect to configured servers.",
         "sections": [
           {
             "heading": "How it works",
             "bullets": [
-              "The assistant launches the IWE Code binary with the --mcp flag. The process serves the Model Context Protocol over its standard streams.",
-              "The server reads the same workspace file as the application. Projects you add or select in IWE Code appear to the assistant right away.",
+              "The assistant launches qiwe with the --mcp flag. Releases through 1.6.8 use iwe. The process serves the Model Context Protocol over its standard streams.",
+              "The server reads the same workspace file as the application. Projects you add or select in QIWE Code appear to the assistant right away.",
               "Tools cover browsing, reading, searching, and editing. Git tools report branches, changed files, and recent commits.",
               "Editing requires a revision token from the latest read. The write fails when the file changed after that read, so nothing is overwritten blindly."
             ]
@@ -1184,11 +1194,11 @@
             "codes": [
               {
                 "label": "Claude Code accepts one command:",
-                "text": "claude mcp add iwe -- /path/to/iwe --mcp"
+                "text": "claude mcp add qiwe -- /path/to/qiwe --mcp"
               },
               {
                 "label": "Claude Desktop, Cursor, and other clients read an mcpServers configuration:",
-                "text": "{\n  \"mcpServers\": {\n    \"iwe\": {\n      \"command\": \"/path/to/iwe\",\n      \"args\": [\"--mcp\"]\n    }\n  }\n}"
+                "text": "{\n  \"mcpServers\": {\n    \"qiwe\": {\n      \"command\": \"/path/to/qiwe\",\n      \"args\": [\"--mcp\"]\n    }\n  }\n}"
               }
             ]
           },
@@ -1270,7 +1280,7 @@
             "paragraphs": ["Use the installed application binary, or build from source:"],
             "codes": [
               {
-                "text": "cargo build --release\n# The binary lands in target/release/iwe"
+                "text": "cargo build --release\n# The binary lands in target/release/qiwe"
               }
             ]
           },
@@ -1295,9 +1305,9 @@
       "deep-links": {
         "label": "Deep links",
         "title": "Deep links",
-        "metaTitle": "External opening and deep links — IWE Code",
-        "description": "Open files from the file manager, the terminal, or iwe:// links. A file joins the project that owns it, or opens on its own.",
-        "intro": "IWE Code accepts open requests from outside the application. The running application receives every request, so no second window appears.",
+        "metaTitle": "External opening and deep links — QIWE Code",
+        "description": "Open files from the file manager, the terminal, or qiwe:// links. A file joins the project that owns it, or opens on its own.",
+        "intro": "QIWE Code accepts open requests from outside the application. The running application receives every request, so no second window appears.",
         "sections": [
           {
             "heading": "Where requests come from",
@@ -1306,11 +1316,11 @@
               "rows": [
                 {
                   "term": "File manager",
-                  "text": "Open a file with IWE Code. On macOS the released bundle also receives Finder open events."
+                  "text": "Open a file with QIWE Code. On macOS the released bundle also receives Finder open events."
                 },
                 {
                   "term": "Command line",
-                  "text": "Run iwe with a file path or a deep link as the argument."
+                  "text": "Run qiwe with a file path or a deep link as the argument."
                 },
                 {
                   "term": "Second launch",
@@ -1335,18 +1345,18 @@
           {
             "heading": "Deep links",
             "paragraphs": [
-              "The iwe:// scheme targets files and existing projects from browsers, notes, and scripts:",
+              "Use qiwe:// to open files and existing projects from browsers, notes, and scripts. For releases through 1.6.8, use iwe://.",
               "The path value must be an absolute file-system path. Unknown actions and relative paths are ignored."
             ],
             "table": {
               "kind": "code",
               "rows": [
                 {
-                  "term": "iwe://open?path=/abs/path/file.md",
+                  "term": "qiwe://open?path=/abs/path/file.md",
                   "text": "Open the file."
                 },
                 {
-                  "term": "iwe://project?path=/abs/path/folder",
+                  "term": "qiwe://project?path=/abs/path/folder",
                   "text": "Switch to the existing project."
                 }
               ]
@@ -1363,16 +1373,16 @@
           {
             "heading": "Platform registration",
             "bullets": [
-              "macOS bundles declare the iwe:// scheme and text document types in Info.plist.",
+              "macOS bundles declare the qiwe:// scheme and text document types in Info.plist.",
               "The Windows installer registers the scheme and the application entry for the current user.",
-              "The Linux desktop file declares x-scheme-handler/iwe."
+              "The Linux desktop file declares x-scheme-handler/qiwe."
             ]
           },
           {
             "heading": "Limitations",
             "bullets": [
               "macOS open events need the released bundle. The development binary accepts files and links through the command line.",
-              "Windows file associations stay manual. Pick IWE Code in the Open With dialog once, and Windows remembers the choice.",
+              "Windows file associations stay manual. Pick QIWE Code in the Open With dialog once, and Windows remembers the choice.",
               "Linux users register the desktop file with xdg-mime default or a matching desktop tool."
             ]
           },
@@ -1393,14 +1403,14 @@
       "settings": {
         "label": "Settings",
         "title": "Settings",
-        "metaTitle": "Settings — IWE Code",
+        "metaTitle": "Settings — QIWE Code",
         "description": "Change language, appearance, code display, panels, and shortcuts.",
         "intro": "Open Settings from the sidebar.",
         "sections": [
           {
             "heading": "General",
             "paragraphs": [
-              "Choose the interface language and light or dark appearance. IWE_LANG overrides the language when you select System."
+              "Choose the interface language and light or dark appearance. QIWE_LANG overrides the language when you select System."
             ]
           },
           {
@@ -1437,28 +1447,28 @@
       "accounts": {
         "label": "Provider accounts",
         "title": "Provider accounts",
-        "metaTitle": "Provider accounts — IWE Code",
+        "metaTitle": "Provider accounts — QIWE Code",
         "description": "Connect GitHub and GitLab accounts to use private pipelines and job actions.",
-        "intro": "IWE Code uses the repository remote to choose the provider and host.",
+        "intro": "QIWE Code uses the repository remote to choose the provider and host.",
         "sections": [
           {
             "heading": "Browser sign-in",
             "paragraphs": [
-              "Open the Pipelines panel and start sign-in. GitHub displays a device code. Enter it in the browser to authorize IWE Code.",
-              "GitLab.com opens a browser authorization page. Return to IWE Code after authorizing it."
+              "Open the Pipelines panel and start sign-in. GitHub displays a device code. Enter it in the browser to authorize QIWE Code.",
+              "GitLab.com opens a browser authorization page. Return to QIWE Code after authorizing it."
             ]
           },
           {
             "heading": "Self-hosted servers",
             "paragraphs": [
-              "Choose the provider if IWE Code does not recognize the host. For job actions, use a personal GitLab token with api.",
+              "Choose the provider if QIWE Code does not recognize the host. For job actions, use a personal GitLab token with api.",
               "GitHub Enterprise can use a classic token with repo. Your account also needs permission in the project."
             ]
           },
           {
             "heading": "Credentials",
             "paragraphs": [
-              "IWE Code stores tokens in private local files. Signing out deletes the token for that host. The server must use HTTPS with a valid certificate."
+              "QIWE Code stores tokens in private local files. Signing out deletes the token for that host. The server must use HTTPS with a valid certificate."
             ]
           },
           {
@@ -1484,21 +1494,21 @@
       "updates": {
         "label": "Application updates",
         "title": "Application updates",
-        "metaTitle": "Application updates — IWE Code",
+        "metaTitle": "Application updates — QIWE Code",
         "description": "Find, download, and install a new version.",
-        "intro": "IWE Code checks at startup and about once per hour. Open Settings → About to check manually.",
+        "intro": "QIWE Code checks at startup and about once per hour. Open Settings → About to check manually.",
         "sections": [
           {
             "heading": "Install an update",
             "paragraphs": [
               "Choose Download update near the settings button. Choose Install and restart when the download finishes.",
-              "After restarting, IWE Code shows changes for your operating system. Open the release page for the full notes."
+              "After restarting, QIWE Code shows changes for your operating system. Open the release page for the full notes."
             ]
           },
           {
             "heading": "Installation requirements",
             "paragraphs": [
-              "IWE Code verifies the package and saves the workspace before installation. Your account needs write access to the installation directory."
+              "QIWE Code verifies the package and saves the workspace before installation. Your account needs write access to the installation directory."
             ]
           },
           {
@@ -1524,9 +1534,9 @@
       "package-authors": {
         "label": "Package authors",
         "title": "Publish a package",
-        "metaTitle": "Publish a package — IWE Code",
-        "description": "Distribute a theme, module, or language package through the IWE Code Store.",
-        "intro": "Keep the source and release file in your GitHub repository. The store publishes a catalog record for each package.",
+        "metaTitle": "Publish a package — QIWE Code",
+        "description": "Distribute a theme, module, or language package through the QIWE Code Store.",
+        "intro": "Keep the source and release file in your GitHub repository. The store publishes a catalog record for each package. For compatibility with version 1.6.8, use .iwe-module or .iwe-language.",
         "sections": [
           {
             "heading": "Choose the package type",
@@ -1539,16 +1549,16 @@
                 },
                 {
                   "term": "Module",
-                  "text": "Package a workspace panel and its platform executables in an .iwe-module archive."
+                  "text": "Package a workspace panel and its platform executables in a .qiwe-module archive."
                 },
                 {
                   "term": "Language or framework",
-                  "text": "Package the language profile and any native adapter in an .iwe-language archive. Document required tools and project dependencies."
+                  "text": "Package the language profile and any native adapter in a .qiwe-language archive. Document required tools and project dependencies."
                 }
               ]
             },
             "paragraphs": [
-              "To share a regular project, publish its repository. Readers can clone the project and open its directory in IWE."
+              "To share a regular project, publish its repository. Readers can clone the project and open its directory in QIWE."
             ],
             "links": [
               {
@@ -1569,7 +1579,7 @@
             "heading": "Prepare and sign the release file",
             "paragraphs": [
               "Choose a stable package ID and a release version. Build each supported platform and test the package locally.",
-              "Modules and language packages require a signature from an IWE-trusted signing key. Arrange signing with the maintainers before publishing.",
+              "Modules and language packages require a signature from an QIWE-trusted signing key. Arrange signing with the maintainers before publishing.",
               "Themes use their JSON file directly. You can build the official Tide example from the packages repository."
             ],
             "codes": [
@@ -1591,7 +1601,7 @@
               "Create a versioned GitHub Release in your public repository. Attach the final theme or signed archive.",
               "Download the published file and calculate its SHA-256 digest. Use the final signed bytes for executable packages.",
               "Create entries/<package-id>.json in a fork of the store. Include the exact release URL and digest.",
-              "Add the author, license, translations, compatible IWE version, platforms, and exact dependency versions.",
+              "Add the author, license, translations, compatible QIWE version, platforms, and exact dependency versions.",
               "Open a pull request. The store checks the record, dependencies, download URL, and file digest.",
               "After maintainers merge the pull request, GitHub Pages publishes the updated catalog."
             ],
@@ -1603,12 +1613,12 @@
             ]
           },
           {
-            "heading": "Install and update in IWE",
+            "heading": "Install and update in QIWE",
             "paragraphs": [
-              "Open Settings → Store in a compatible IWE version. Refresh the catalog, find your package, and select Install.",
-              "Check the installed theme, panel, or language feature. Restart IWE and check it again.",
+              "Open Settings → Store in a compatible QIWE version. Refresh the catalog, find your package, and select Install.",
+              "Check the installed theme, panel, or language feature. Restart QIWE and check it again.",
               "For an update, keep the ID and publish a new version with a new asset. Submit the updated record.",
-              "After the catalog updates, choose Update in IWE and verify the new version."
+              "After the catalog updates, choose Update in QIWE and verify the new version."
             ]
           },
           {

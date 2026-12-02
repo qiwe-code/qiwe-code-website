@@ -14,7 +14,7 @@ const generated = JSON.parse(
 )
 
 test('scheduled deployment compares the published website commit, inputs, and deployment base', async (t) => {
-  const directory = await mkdtemp(join(tmpdir(), 'iwe-website-marker-'))
+  const directory = await mkdtemp(join(tmpdir(), 'qiwe-website-marker-'))
   t.after(() => rm(directory, { recursive: true, force: true }))
   let status = 200
   let marker = { ...generated, editorCommit: 'an-unrelated-editor-change' }

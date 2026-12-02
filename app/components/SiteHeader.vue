@@ -1,101 +1,257 @@
 <script setup lang="ts">
 import { docsPath, repository, roadmapPath, type Messages } from '~/i18n'
 
-withDefaults(
-  defineProps<{
-    messages: Messages
-    section?: 'home' | 'docs' | 'license' | 'roadmap'
-  }>(),
-  { section: 'home' },
-)
+const { messages, section = 'home' } = defineProps<{
+  messages: Messages
+  section?: 'home' | 'docs' | 'license' | 'roadmap' | 'error'
+}>()
+
 const base = useRuntimeConfig().app.baseURL
-const homeHref = base
+const marker = useTemplateRef<HTMLElement>('marker')
+const menu = useTemplateRef<HTMLDetailsElement>('menu')
+const menuToggle = useTemplateRef<HTMLElement>('menuToggle')
+const scrolled = shallowRef(false)
+let observer: IntersectionObserver | undefined
+const homeAnchor = (id: string) => (section === 'home' ? `#${id}` : `/#${id}`)
+const links = computed(() => [
+  { href: homeAnchor('features'), text: messages.nav.features },
+  { href: homeAnchor('workflow'), text: messages.nav.workflow },
+  { href: roadmapPath, current: section === 'roadmap', text: messages.roadmap.nav },
+  { href: docsPath(), current: section === 'docs', text: messages.docs.label },
+  { href: repository, text: 'GitHub' },
+])
+
+function closeMenu(returnFocus = false) {
+  if (!menu.value?.open) return
+  menu.value.open = false
+  if (returnFocus) menuToggle.value?.focus()
+}
+
+function closeOnOutsideClick(event: PointerEvent) {
+  if (event.target instanceof Node && !menu.value?.contains(event.target)) closeMenu()
+}
+
+onMounted(() => {
+  if (marker.value && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(([entry]) => {
+      scrolled.value = !entry?.isIntersecting
+    })
+    observer.observe(marker.value)
+  }
+  document.addEventListener('pointerdown', closeOnOutsideClick)
+})
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  document.removeEventListener('pointerdown', closeOnOutsideClick)
+})
 </script>
 
 <template>
   <a class="skip-link" href="#main">{{ messages.nav.skip }}</a>
-  <header class="site-header shell">
-    <NuxtLink class="brand" to="/" :aria-label="messages.nav.home">
-      <img :src="`${base}icon.webp`" width="36" height="36" alt="" />
-      <span>IWE <span class="brand-code">Code</span></span>
-    </NuxtLink>
-    <nav class="main-nav" :aria-label="messages.nav.features">
-      <a :href="section === 'home' ? '#features' : `${homeHref}#features`">{{
-        messages.nav.features
-      }}</a>
-      <a :href="section === 'home' ? '#workflow' : `${homeHref}#workflow`">{{
-        messages.nav.workflow
-      }}</a>
-      <NuxtLink :to="roadmapPath" :aria-current="section === 'roadmap' ? 'page' : undefined">
-        {{ messages.roadmap.nav }}
+  <div ref="marker" class="scroll-marker" aria-hidden="true" />
+  <header class="landing-header" :class="{ scrolled }">
+    <div class="header-inner shell">
+      <NuxtLink class="wordmark" to="/" :aria-label="messages.nav.home">
+        <img :src="`${base}images/brand-mark.webp`" width="38" height="38" alt="" />
+        <span>QIWE Code</span>
       </NuxtLink>
-      <NuxtLink :to="docsPath()" :aria-current="section === 'docs' ? 'page' : undefined">{{
-        messages.docs.label
-      }}</NuxtLink>
-      <a :href="repository">GitHub <SiteIcon name="arrow" /></a>
-    </nav>
-    <div class="header-actions">
-      <a
-        class="button button-small header-download"
-        :href="section === 'home' ? '#download' : `${homeHref}#download`"
-        >{{ messages.nav.download }}</a
-      >
+      <nav class="desktop-links" :aria-label="messages.nav.primary">
+        <NuxtLink
+          v-for="link in links"
+          :key="link.href"
+          :to="link.href"
+          :aria-current="link.current ? 'page' : undefined"
+          >{{ link.text }}</NuxtLink
+        >
+      </nav>
+      <div class="header-actions">
+        <NuxtLink class="header-download" :to="homeAnchor('download')"
+          >{{ messages.nav.download }} <SiteIcon name="download"
+        /></NuxtLink>
+        <details ref="menu" class="mobile-menu" @keydown.esc="closeMenu(true)">
+          <summary ref="menuToggle" :aria-label="messages.nav.menu"><span /><span /></summary>
+          <nav :aria-label="messages.nav.primary">
+            <NuxtLink
+              v-for="link in links"
+              :key="link.href"
+              :to="link.href"
+              :aria-current="link.current ? 'page' : undefined"
+              @click="closeMenu()"
+              >{{ link.text }}</NuxtLink
+            >
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 </template>
 
 <style scoped>
-.site-header {
+.scroll-marker {
+  height: 1px;
+  margin-bottom: -1px;
+}
+.landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--hero-blue);
+  color: white;
+  transition:
+    background 180ms,
+    color 180ms,
+    box-shadow 180ms;
+}
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 78px;
+  gap: 30px;
+}
+.wordmark,
+.desktop-links,
+.header-actions,
+.header-download {
   display: flex;
   align-items: center;
-  min-height: 96px;
-  gap: 32px;
-  border-bottom: 1px solid var(--line);
 }
-.brand {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  white-space: nowrap;
-  font-size: 21px;
+.wordmark {
+  justify-self: start;
+  gap: 9px;
+  letter-spacing: -0.07em;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+.wordmark img {
+  border-radius: 10px;
+}
+.desktop-links {
+  gap: 30px;
+}
+.desktop-links a {
+  font-size: 14px;
   font-weight: 650;
-  letter-spacing: -0.8px;
 }
-.brand-code {
-  color: var(--muted);
-  font-weight: 450;
+.landing-header a:hover {
+  color: inherit;
 }
-.main-nav {
-  display: flex;
-  gap: 20px;
-  font-size: 13px;
-  color: var(--muted);
+.desktop-links a[aria-current='page'],
+.mobile-menu a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
-.main-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.main-nav svg {
-  width: 13px;
-  height: 13px;
+.desktop-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 .header-actions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
+  justify-self: end;
+  gap: 8px;
 }
-@media (max-width: 900px) {
-  .main-nav {
+.header-download {
+  border: 1px solid #ffffff80;
+  border-radius: 100px;
+  min-height: 40px;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 180ms;
+}
+.header-download:hover {
+  background: #ffffff24;
+}
+.header-download svg {
+  width: 16px;
+  height: 16px;
+}
+.landing-header.scrolled {
+  background: white;
+  color: var(--text);
+  box-shadow: 0 1px 0 var(--line);
+}
+.scrolled .header-download {
+  background: var(--hero-blue);
+  color: white;
+  border-color: transparent;
+}
+.scrolled .header-download:hover {
+  background: #0a51cd;
+  color: white;
+}
+.mobile-menu {
+  display: none;
+}
+.landing-header :focus-visible {
+  outline-color: currentColor;
+}
+@media (max-width: 850px) {
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    min-height: 64px;
+    gap: 12px;
+  }
+  .desktop-links {
     display: none;
   }
-  .site-header {
-    min-height: 78px;
+  .wordmark {
+    font-size: 23px;
   }
-}
-@media (max-width: 480px) {
-  .site-header {
-    gap: 16px;
+  .wordmark img {
+    width: 32px;
+    height: 32px;
+  }
+  .mobile-menu {
+    display: block;
+  }
+  .mobile-menu summary {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-menu summary span {
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 160ms;
+  }
+  .mobile-menu[open] summary span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .mobile-menu[open] summary span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+  .mobile-menu nav {
+    position: absolute;
+    top: calc(100% + 4px);
+    inset-inline: 16px;
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding: 8px;
+    border-radius: 20px;
+    box-shadow: 0 14px 40px #0b285b29;
+  }
+  .mobile-menu nav a {
+    display: block;
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-weight: 650;
+  }
+  .mobile-menu nav a:hover {
+    background: var(--surface);
   }
 }
 </style>

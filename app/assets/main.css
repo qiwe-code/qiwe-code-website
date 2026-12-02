@@ -1,19 +1,27 @@
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./fonts/dm-sans-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
-  color-scheme: dark;
-  --background: #121311;
-  --surface: #1a1b18;
-  --raised: #30312d;
-  --text: #f1f2ed;
-  --muted: #a1a49a;
-  --quiet: #8a8e83;
-  --accent: #c0ceb2;
-  --line: #2b2d27;
-  --line-strong: #3c3f35;
+  --hero-blue: #1263eb;
+  --ink: #132237;
+  --background: #fff;
+  --surface: #f1f4f8;
+  --raised: #e3eaf4;
+  --text: var(--ink);
+  --muted: #4a5a6e;
+  --quiet: #55667a;
+  --accent: #1459ce;
+  --line: #dde4ed;
+  --line-strong: #bdcddd;
+  color-scheme: light;
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --duration-reveal: 600ms;
   --distance-reveal: 22px;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   color: var(--text);
   background: var(--background);
   font-synthesis: none;
@@ -48,14 +56,15 @@ figure {
   margin: 0;
 }
 ::selection {
-  background: #c0ceb240;
+  background: #ffd17a;
+  color: var(--ink);
 }
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
 .shell {
-  width: min(1200px, calc(100% - 96px));
+  width: min(1220px, calc(100% - clamp(36px, 9vw, 144px)));
   margin-inline: auto;
 }
 .preserve-lines {
@@ -84,17 +93,17 @@ figure {
   gap: 20px;
   align-items: center;
   justify-content: center;
-  color: #181b15;
-  background: #e7ebdf;
-  border: 1px solid #e7ebdf;
+  color: #281905;
+  background: #ffad48;
+  border: 1px solid transparent;
   border-radius: 6px;
   font-size: 13px;
   font-weight: 550;
   transition: background 160ms;
 }
 .button:hover {
-  color: #181b15;
-  background: #fff;
+  color: #281905;
+  background: #ffbe6d;
 }
 .button svg {
   width: 16px;
@@ -129,12 +138,12 @@ figure {
   top: 16px;
   color: var(--background);
 }
-section[id] {
-  scroll-margin-top: 36px;
+[id] {
+  scroll-margin-top: 92px;
 }
 @media (max-width: 900px) {
   .shell {
-    width: calc(100% - 64px);
+    width: calc(100% - 48px);
   }
   .section-space {
     padding-block: 80px;
@@ -142,12 +151,28 @@ section[id] {
 }
 @media (max-width: 600px) {
   .shell {
-    width: calc(100% - 40px);
+    width: calc(100% - 36px);
   }
   .section-space {
     padding-block: 64px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  :where(.docs-main, .roadmap-page, .license-page, .error-page) {
+    animation: page-entrance 280ms var(--ease-out);
+  }
+  @keyframes page-entrance {
+    from {
+      opacity: 0.75;
+      translate: 0 7px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

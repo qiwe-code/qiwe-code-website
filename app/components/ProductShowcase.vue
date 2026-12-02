@@ -44,7 +44,7 @@ const tabs = computed(() => [
 </script>
 
 <template>
-  <figure class="showcase">
+  <figure id="preview" class="showcase">
     <div class="showcase-toolbar">
       <div class="preview-options" role="group" :aria-label="messages.preview.label">
         <button
@@ -58,7 +58,6 @@ const tabs = computed(() => [
           {{ tab.title }}
         </button>
       </div>
-      <span class="preview-product">IWE Code</span>
     </div>
     <div class="preview-stage">
       <ScrollReveal id="product-preview" class="preview-image">
@@ -81,64 +80,84 @@ const tabs = computed(() => [
 
 <style scoped>
 .showcase {
-  margin: clamp(94px, 10vw, 152px) 0 0;
   position: relative;
+  width: min(100%, 1020px);
+  margin: clamp(28px, 2.75vw, 47px) auto 0;
+  padding-bottom: clamp(25px, 3.5vw, 54px);
 }
 .showcase-toolbar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+  justify-content: center;
+  padding-bottom: 14px;
 }
 .preview-options {
   display: flex;
+  align-items: stretch;
   gap: 4px;
   padding: 4px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  min-width: 0;
+  max-width: 100%;
+  background: #074ab9;
+  border-radius: 100px;
   overflow-x: auto;
+  scrollbar-width: thin;
 }
 .preview-options button {
-  padding: 8px 14px;
   border: 0;
+  border-radius: 100px;
+  padding: 9px 14px;
+  color: #fff;
   background: transparent;
-  color: var(--muted);
-  border-radius: 5px;
-  font-size: 12px;
+  font-weight: 650;
+  font-size: 13px;
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    background 180ms,
+    color 180ms;
+}
+.preview-options button:hover {
+  background: #ffffff24;
 }
 .preview-options button[aria-pressed='true'] {
-  background: var(--raised);
-  color: var(--text);
-  box-shadow: 0 1px 4px #0003;
+  background: white;
+  color: #124189;
 }
-.preview-product {
-  color: var(--muted);
-  font-size: 12px;
+.preview-options button:focus-visible {
+  outline-offset: -3px;
+  outline-color: #ffb650;
+}
+.preview-stage {
+  padding: clamp(5px, 0.8vw, 12px);
+  border-radius: clamp(15px, 2.2vw, 32px);
+  background: #a7caff;
+  box-shadow: 0 18px 60px #07347d3d;
 }
 .preview-image {
   aspect-ratio: 1.44;
   overflow: hidden;
-  border: 1px solid #444540;
-  border-radius: 9px;
+  border-radius: clamp(9px, 1.4vw, 20px);
   background: #212121;
-  box-shadow: 0 25px 90px #0004;
 }
 .preview-image img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
+  animation: change-view 240ms ease-out;
 }
 .showcase figcaption {
+  margin-top: 15px;
   text-align: center;
-  margin-top: 20px;
   font-size: 12px;
-  color: var(--muted);
+  color: #e4edff;
+}
+@keyframes change-view {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .preview-image.reveal-rise {
@@ -176,8 +195,8 @@ const tabs = computed(() => [
 }
 @keyframes preview-settle {
   from {
-    opacity: 0.18;
-    transform: perspective(1400px) translate3d(0, 6%, -240px) rotateX(26deg) scale(0.88);
+    opacity: 0.86;
+    transform: perspective(1400px) translate3d(0, 1%, -40px) rotateX(8deg) scale(0.98);
   }
   to {
     opacity: 1;
@@ -186,23 +205,23 @@ const tabs = computed(() => [
 }
 @media (max-width: 650px) {
   .showcase {
-    margin-top: 68px;
+    margin-top: 29px;
   }
   .preview-options {
-    width: 100%;
-    overflow-x: auto;
+    width: fit-content;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-radius: 17px;
   }
   .preview-options button {
-    flex: 1;
-    padding: 8px 10px;
-  }
-  .preview-product {
-    display: none;
+    flex: none;
+    padding: 7px 9px;
+    font-size: 12px;
   }
 }
 @keyframes preview-fade {
   from {
-    opacity: 0.28;
+    opacity: 0.9;
     transform: translateY(16px) scale(0.96);
   }
   to {

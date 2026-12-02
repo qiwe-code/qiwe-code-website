@@ -1,5 +1,6 @@
 import { releases as records } from './.data/editor.json'
 import { docsSlugs } from './app/docs'
+import { installerFor } from './app/installer'
 import { publicReleaseNotes } from './app/release-notes'
 
 interface GitHubRelease {
@@ -37,9 +38,7 @@ for (const [family, suffixes] of Object.entries(required)) {
     if (channel && channel !== family) continue
     const files = Object.fromEntries(
       [...suffixes, ...optional].flatMap((suffix) => {
-        const asset = record.assets.find(
-          (item) => item.size > 0 && item.name === `iwe-code-${version}-${suffix}`,
-        )
+        const asset = installerFor(record.assets, version, suffix)
         return asset ? [[suffix, asset.browser_download_url]] : []
       }),
     )
@@ -71,8 +70,16 @@ export default defineNuxtConfig({
   css: ['~/assets/main.css'],
   app: {
     head: {
+      link: [
+        {
+          rel: 'icon',
+          type: 'image/webp',
+          sizes: '32x32',
+          href: `${(process.env.NUXT_APP_BASE_URL || '/').replace(/\/?$/, '/')}icon.webp?v=2`,
+        },
+      ],
       meta: [
-        { name: 'theme-color', content: '#121311' },
+        { name: 'theme-color', content: '#1263eb' },
         { name: 'yandex-verification', content: '22fdae63d84ef874' },
       ],
     },
