@@ -724,6 +724,10 @@
               {
                 "text": "Read the package store guide",
                 "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/package-store.md"
+              },
+              {
+                "text": "Publish a package",
+                "page": "package-authors"
               }
             ]
           },
@@ -975,6 +979,10 @@
               {
                 "text": "Read the catalog requirements",
                 "href": "https://github.com/iwe-code/iwe-code-store#publish-a-package"
+              },
+              {
+                "text": "Publish a package",
+                "page": "package-authors"
               }
             ]
           },
@@ -1508,6 +1516,114 @@
               {
                 "text": "Full reference",
                 "href": "https://github.com/iwe-code/iwe-code/blob/main/docs/updates.md"
+              }
+            ]
+          }
+        ]
+      },
+      "package-authors": {
+        "label": "Package authors",
+        "title": "Publish a package",
+        "metaTitle": "Publish a package — IWE Code",
+        "description": "Distribute a theme, module, or language package through the IWE Code Store.",
+        "intro": "Keep the source and release file in your GitHub repository. The store publishes a catalog record for each package.",
+        "sections": [
+          {
+            "heading": "Choose the package type",
+            "table": {
+              "kind": "text",
+              "rows": [
+                {
+                  "term": "Theme",
+                  "text": "Publish a JSON theme with light and dark variants. Import it in Settings and check both appearances."
+                },
+                {
+                  "term": "Module",
+                  "text": "Package a workspace panel and its platform executables in an .iwe-module archive."
+                },
+                {
+                  "term": "Language or framework",
+                  "text": "Package the language profile and any native adapter in an .iwe-language archive. Document required tools and project dependencies."
+                }
+              ]
+            },
+            "paragraphs": [
+              "To share a regular project, publish its repository. Readers can clone the project and open its directory in IWE."
+            ],
+            "links": [
+              {
+                "text": "Tide theme",
+                "href": "https://github.com/iwe-code/iwe-code-packages/tree/main/packages/iwe-tide"
+              },
+              {
+                "text": "Counter module",
+                "href": "https://github.com/iwe-code/iwe-code-packages/tree/main/crates/counter"
+              },
+              {
+                "text": "Vue language profile",
+                "href": "https://github.com/iwe-code/iwe-code-packages/tree/main/packages/vue"
+              }
+            ]
+          },
+          {
+            "heading": "Prepare and sign the release file",
+            "paragraphs": [
+              "Choose a stable package ID and a release version. Build each supported platform and test the package locally.",
+              "Modules and language packages require a signature from an IWE-trusted signing key. Arrange signing with the maintainers before publishing.",
+              "Themes use their JSON file directly. You can build the official Tide example from the packages repository."
+            ],
+            "codes": [
+              {
+                "label": "Build the example theme",
+                "text": "git clone https://github.com/iwe-code/iwe-code-packages.git\ncd iwe-code-packages\npython3 tools/package.py iwe-tide"
+              }
+            ],
+            "links": [
+              {
+                "text": "Module package format and protocol",
+                "page": "module-development"
+              }
+            ]
+          },
+          {
+            "heading": "Publish the release and submit its record",
+            "steps": [
+              "Create a versioned GitHub Release in your public repository. Attach the final theme or signed archive.",
+              "Download the published file and calculate its SHA-256 digest. Use the final signed bytes for executable packages.",
+              "Create entries/<package-id>.json in a fork of the store. Include the exact release URL and digest.",
+              "Add the author, license, translations, compatible IWE version, platforms, and exact dependency versions.",
+              "Open a pull request. The store checks the record, dependencies, download URL, and file digest.",
+              "After maintainers merge the pull request, GitHub Pages publishes the updated catalog."
+            ],
+            "links": [
+              {
+                "text": "Store catalog records",
+                "href": "https://github.com/iwe-code/iwe-code-store/tree/main/entries"
+              }
+            ]
+          },
+          {
+            "heading": "Install and update in IWE",
+            "paragraphs": [
+              "Open Settings → Store in a compatible IWE version. Refresh the catalog, find your package, and select Install.",
+              "Check the installed theme, panel, or language feature. Restart IWE and check it again.",
+              "For an update, keep the ID and publish a new version with a new asset. Submit the updated record.",
+              "After the catalog updates, choose Update in IWE and verify the new version."
+            ]
+          },
+          {
+            "heading": "Author guides",
+            "paragraphs": [
+              "The guides include manifest examples, signing instructions, release commands, and catalog validation commands."
+            ],
+            "links": [
+              {
+                "text": "Read the English author guide",
+                "href": "https://github.com/iwe-code/iwe-code-store/blob/main/docs/author-guide.md"
+              },
+              {
+                "text": "Руководство для авторов на русском",
+                "href": "https://github.com/iwe-code/iwe-code-store/blob/main/docs/author-guide.ru.md"
               }
             ]
           }

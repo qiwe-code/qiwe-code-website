@@ -1,26 +1,9 @@
-import process from 'node:process'
+import { releases as records } from './.data/editor.json'
 import { docsSlugs } from './app/docs'
 import { publicReleaseNotes } from './app/release-notes'
 
-const releasesURL = 'https://api.github.com/repos/iwe-code/iwe-code/releases'
-async function fetchReleases(path: string) {
-  const response = await fetch(`${releasesURL}${path}`, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-      ...(process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {}),
-    },
-    signal: AbortSignal.timeout(30_000),
-  })
-  if (!response.ok) {
-    throw new Error(`Cannot load GitHub releases (${path}): HTTP ${response.status}`)
-  }
-  return response
-}
-
 interface GitHubRelease {
   tag_name: string
-  draft: boolean
-  prerelease: boolean
   published_at: string | null
   html_url: string
   assets: { name: string; browser_download_url: string; size: number }[]
@@ -29,17 +12,12 @@ interface GitHubRelease {
 const stableTag = /^(?:(macos|windows|linux)-)?v([0-9]+\.[0-9]+\.[0-9]+)$/
 const publications: Record<string, string> = {}
 const releases: { record: GitHubRelease; version: string; family?: string }[] = []
-for (let page = 1; ; page++) {
-  const response = await fetchReleases(`?per_page=100&page=${page}`)
-  const records = (await response.json()) as GitHubRelease[]
-  for (const record of records) {
-    const match = stableTag.exec(record.tag_name)
-    if (match && !record.draft && !record.prerelease && record.published_at) {
-      publications[record.tag_name] = record.published_at
-      releases.push({ record, version: match[2]!, family: match[1] })
-    }
+for (const record of records) {
+  const match = stableTag.exec(record.tag_name)
+  if (match && record.published_at) {
+    publications[record.tag_name] = record.published_at
+    releases.push({ record, version: match[2]!, family: match[1] })
   }
-  if (!response.headers.get('link')?.includes('rel="next"')) break
 }
 releases.sort((left, right) => right.version.localeCompare(left.version, 'en', { numeric: true }))
 const latest = releases[0]

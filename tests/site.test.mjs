@@ -199,9 +199,8 @@ for (const { language, route } of locales) {
   })
 }
 
-const releaseNotes = JSON.parse(
-  readFileSync(join(websiteDirectory, 'app', 'release-notes', 'releases.json'), 'utf8'),
-).filter((release) => release.items.length > 0)
+const editor = JSON.parse(readFileSync(join(websiteDirectory, '.data', 'editor.json'), 'utf8'))
+const releaseNotes = editor.notes.filter((release) => release.items.length > 0)
 
 // Unpublished tags and historical development versions have no public pages.
 const unpublishedVersions = [
@@ -296,7 +295,7 @@ for (const { language, route } of locales) {
   test(`${language} license page preserves the project license and localized navigation`, () => {
     const html = readPage(`${route}license/`)
     const catalog = readCatalog(language)
-    const original = readFileSync(join(websiteDirectory, '..', 'LICENSE'), 'utf8')
+    const original = editor.license
     assert.equal(
       decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? ''),
       catalog.license.metaTitle,

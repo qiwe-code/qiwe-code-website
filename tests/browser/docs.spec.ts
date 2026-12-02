@@ -31,6 +31,7 @@ for (const width of [390, 1280]) {
 test('old language URLs recover to their English pages', async ({ page, baseURL }) => {
   for (const [oldPath, newPath] of [
     ['ru/docs/editing/', 'docs/editing/'],
+    ['es/docs/package-authors/', 'docs/package-authors/'],
     ['es/docs/release-notes/1.5.0/', 'docs/release-notes/1.5.0/'],
     ['ru/', ''],
     ['es/cli/', 'docs/cli/'],
@@ -39,5 +40,23 @@ test('old language URLs recover to their English pages', async ({ page, baseURL 
     expect(response?.status()).toBe(404)
     await expect(page).toHaveURL(new URL(newPath, baseURL).href)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  }
+})
+
+test('authors can reach both publication guides from the documentation', async ({ page }) => {
+  await page.goto('./docs/')
+  await page
+    .getByRole('link', { name: 'Package authors', exact: true })
+    .filter({ visible: true })
+    .click()
+  await expect(page.getByRole('heading', { name: 'Publish a package', exact: true })).toBeVisible()
+  for (const [name, file] of [
+    ['Read the English author guide', 'author-guide.md'],
+    ['Руководство для авторов на русском', 'author-guide.ru.md'],
+  ] as const) {
+    await expect(page.getByRole('link', { name })).toHaveAttribute(
+      'href',
+      'https://github.com/iwe-code/iwe-code-store/blob/main/docs/' + file,
+    )
   }
 })

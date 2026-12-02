@@ -11,6 +11,7 @@ export const docsSlugs = [
   'deployment',
   'modules',
   'module-development',
+  'package-authors',
   'cli',
   'mcp',
   'deep-links',
@@ -82,7 +83,7 @@ export const docsGroups: { key: keyof DocsGroups; items: DocsNavItem[] }[] = [
   { key: 'start', items: ['overview', 'getting-started', 'settings', 'accounts', 'updates'] },
   { key: 'workspace', items: ['workspaces', 'editing'] },
   { key: 'tools', items: ['git', 'pipelines', 'terminal', 'deployment'] },
-  { key: 'modules', items: ['modules', 'module-development'] },
+  { key: 'modules', items: ['modules', 'module-development', 'package-authors'] },
   { key: 'automation', items: ['cli', 'mcp', 'deep-links'] },
   { key: 'releases', items: ['release-notes'] },
 ]

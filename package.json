@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "nuxt dev",
-    "postinstall": "nuxt prepare",
+    "postinstall": "node scripts/editor-data.mjs --if-missing && nuxt prepare",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "format": "prettier --write .",
@@ -13,7 +13,9 @@
     "typecheck": "nuxt typecheck",
     "test": "node --test tests/*.test.mjs",
     "check": "npm run format:check && npm run lint && npm run typecheck",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "sync:editor": "node scripts/editor-data.mjs",
+    "pregenerate": "node scripts/build-marker.mjs"
   },
   "dependencies": {
     "nuxt": "4.6.4"

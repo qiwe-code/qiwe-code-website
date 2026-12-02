@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import licenseText from '../../../LICENSE?raw'
+import { license as licenseText } from '../../.data/editor.json'
 import { messages, licensePath, repository } from '~/i18n'
 
 const base = useRuntimeConfig().app.baseURL

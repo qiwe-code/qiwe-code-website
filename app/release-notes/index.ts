@@ -1,4 +1,4 @@
-import data from './releases.json'
+import { notes } from '../../.data/editor.json'
 
 export type Category = 'added' | 'changed' | 'fixed' | 'maintenance'
 export interface ReleaseItem {
@@ -18,7 +18,7 @@ export interface ReleaseNote {
 }
 
 // The release preflight validates these authored records before publication.
-export const authoredNotes = data as ReleaseNote[]
+export const authoredNotes = notes as ReleaseNote[]
 
 export function publicReleaseNotes(publications: Record<string, string>) {
   return authoredNotes

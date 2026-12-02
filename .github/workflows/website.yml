@@ -1,0 +1,103 @@
+name: Website
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      base_path:
+        description: Public base path
+        type: choice
+        default: auto
+        options: [auto, /, /iwe-code-website/]
+      deploy:
+        description: Publish the verified artifact to Pages
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      built: ${{ steps.build.outcome == 'success' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - id: pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - name: Resolve the site base path
+        env:
+          OVERRIDE_BASE: ${{ inputs.base_path }}
+          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          base=${OVERRIDE_BASE:-auto}
+          if [ "$base" = auto ]; then
+            if [ -n "$PAGES_URL" ]; then base="${PAGES_BASE%/}/"; else base=/iwe-code-website/; fi
+          fi
+          echo "NUXT_APP_BASE_URL=$base" >> "$GITHUB_ENV"
+      - name: Read the editor ledger, license, and published releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/editor-data.mjs
+      - id: live
+        if: github.event_name == 'schedule'
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: node scripts/build-marker.mjs "$PAGES_URL"
+      - name: Check and generate the website
+        id: build
+        if: steps.live.outputs.changed != 'false'
+        run: |
+          npm ci
+          npm run check
+          npm audit --audit-level=moderate
+          npm run generate
+          npm test
+          npx playwright install --with-deps chromium
+          npm run test:browser
+      - name: Save verified static files
+        if: steps.build.outcome == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: website-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .output/public
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+      - name: Prepare the Pages artifact
+        if: steps.build.outcome == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.deploy)
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: .output/public
+
+  deploy:
+    needs: check
+    if: needs.check.outputs.built == 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.deploy)
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
