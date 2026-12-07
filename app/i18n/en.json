@@ -124,20 +124,10 @@
         "next": "Certification for macOS and Windows",
         "detail": "Prepare signed builds and complete the platform checks for distributing QIWE Code."
       },
-      "docker": {
-        "title": "Docker",
-        "next": "Manage Docker services",
-        "detail": "Start and stop project services and check their status from QIWE Code."
-      },
       "pipelines": {
         "title": "Pipelines",
         "next": "Refine the pipelines beta",
         "detail": "Make it easier to follow runs and jobs, understand failures, and retry jobs."
-      },
-      "launch": {
-        "title": "Run",
-        "next": "Run configurations",
-        "detail": "Save run commands and arguments for each project and reuse them from QIWE Code."
       }
     }
   },
@@ -726,14 +716,14 @@
         "label": "Modules",
         "title": "Modules",
         "metaTitle": "Modules — QIWE Code",
-        "description": "Git, Pipelines, Terminal, and Deployment start enabled. Disable any of them in settings.",
+        "description": "Manage Git, Pipelines, Terminal, Docker, and Deployment. Find modules, themes, and language support in the package store.",
         "intro": "QIWE Code ships its tools as modules. Disabling a module never deletes data.",
         "sections": [
           {
             "heading": "Manage modules",
             "bullets": [
-              "Settings → Modules lists Git, Pipelines, Terminal, and Deployment.",
-              "Every module starts enabled.",
+              "Settings → Modules lists Git, Pipelines, Terminal, Docker, and Deployment.",
+              "Bundled modules start enabled.",
               "A switch applies the change immediately and keeps it after restarts.",
               "Saved connections, profiles, and shortcuts stay unchanged."
             ]
@@ -751,9 +741,24 @@
             "heading": "Panels",
             "bullets": [
               "Module panels start collapsed in new workspaces.",
-              "The bottom toolbar toggles Terminal, Git, and Pipelines.",
+              "The bottom toolbar toggles Terminal, Docker, Git, and Pipelines.",
               "Only one bottom panel opens at a time.",
               "Deployment opens from the server icon on the right."
+            ]
+          },
+          {
+            "heading": "Docker",
+            "bullets": [
+              "Open Docker from the toolbar. Choose an existing Docker context or add an SSH connection.",
+              "Inspect containers, images, networks, volumes, and Compose services.",
+              "Start or stop Compose projects and view service logs.",
+              "Install the Docker CLI to connect to an engine. Compose actions also require the Docker Compose plugin."
+            ],
+            "links": [
+              {
+                "text": "Read the Docker guide",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/modules.md#docker"
+              }
             ]
           },
           {
@@ -772,8 +777,9 @@
           {
             "heading": "Find packages",
             "paragraphs": [
-              "Development builds include Settings → Package store. Search for a module, theme, or language package.",
-              "Select a package to check compatibility and install it. For executable packages, review the confirmation before installing.",
+              "Open Settings → Package store to browse modules, themes, and language packages.",
+              "The editor suggests compatible language packages when it finds a match for the open project file.",
+              "Select a package to check compatibility and install it. Review the confirmation before installing an executable package.",
               "Use the same settings to update, disable, or remove installed packages."
             ],
             "links": [
@@ -1222,15 +1228,16 @@
         "label": "MCP server",
         "title": "MCP server",
         "metaTitle": "MCP server — QIWE Code",
-        "description": "Connect AI assistants to your projects through the Model Context Protocol. Browse, read, search, and edit with the same conflict checks as the editor.",
-        "intro": "An assistant starts the QIWE Code MCP server with --mcp and communicates through standard streams. Deployment read tools can connect to configured servers.",
+        "description": "Connect AI assistants to your workspace through the Model Context Protocol. Read and edit project files, inspect the open window, and check CI runs.",
+        "intro": "An assistant starts the QIWE Code MCP server with --mcp. The server communicates through standard input and output.",
         "sections": [
           {
             "heading": "How it works",
             "bullets": [
               "The assistant launches qiwe with the --mcp flag. Releases through 1.6.8 use iwe. The process serves the Model Context Protocol over its standard streams.",
               "The server reads the same workspace file as the application. Projects you add or select in QIWE Code appear to the assistant right away.",
-              "Tools cover browsing, reading, searching, and editing. Git tools report branches, changed files, and recent commits.",
+              "File tools browse, read, search, and edit project files. Git tools report branches, changed files, and recent commits.",
+              "Other tools read window state, CI runs and jobs, and files on configured deployment servers.",
               "Editing requires a revision token from the latest read. The write fails when the file changed after that read, so nothing is overwritten blindly."
             ]
           },
@@ -1253,7 +1260,7 @@
           {
             "heading": "Tools",
             "paragraphs": [
-              "MCP provides eleven tools. Only write_file changes an existing local text file. The tools/list request returns the input schemas."
+              "MCP provides 15 tools. Only write_file changes an existing local text file. The tools/list request returns the input schemas."
             ],
             "table": {
               "kind": "code",
@@ -1287,6 +1294,22 @@
                   "text": "Show recent commits with authors, dates, and refs."
                 },
                 {
+                  "term": "get_window_state",
+                  "text": "Read the running window, including its active project and open tabs."
+                },
+                {
+                  "term": "list_ci_repositories",
+                  "text": "List repositories in a project that use GitHub Actions or GitLab CI."
+                },
+                {
+                  "term": "list_ci_runs",
+                  "text": "Read up to 30 recent CI runs for one repository."
+                },
+                {
+                  "term": "get_ci_run_jobs",
+                  "text": "Use the run ID to read its stages, jobs, and statuses."
+                },
+                {
                   "term": "list_deployments",
                   "text": "List deployment connections, registered SSH keys, and profiles. Results omit secrets."
                 },
@@ -1304,6 +1327,15 @@
                 }
               ]
             }
+          },
+          {
+            "heading": "Window and CI data",
+            "bullets": [
+              "Window inspection requires a running QIWE Code window. Set includeText to true to read the active selection or unsaved draft.",
+              "Use list_ci_repositories to choose a repository. Pass its ID as repository when the project has several CI repositories.",
+              "CI tools use a saved provider account when available. Reconnect an expired account in QIWE Code.",
+              "CI tools read run and job status. Open the provider to read job logs or manage jobs."
+            ]
           },
           {
             "heading": "The editing flow",
@@ -1452,19 +1484,30 @@
         "label": "Settings",
         "title": "Settings",
         "metaTitle": "Settings — QIWE Code",
-        "description": "Change language, appearance, code display, panels, and shortcuts.",
-        "intro": "Open Settings from the sidebar.",
+        "description": "Change the interface language, theme, Spaces sidebar position, code display, modules, and shortcuts.",
+        "intro": "Open Settings from the workspace header. Press Command and comma on macOS. Press Ctrl and comma on Windows and Linux.",
         "sections": [
           {
             "heading": "General",
-            "paragraphs": [
-              "Choose the interface language and light or dark appearance. QIWE_LANG overrides the language when you select System."
+            "bullets": [
+              "Choose English, Russian, or Spanish under Language.",
+              "Choose QIWE, Islands, Darcula, or an imported theme. Use Appearance to switch between light and dark.",
+              "Enable Spaces sidebar on the right to move the sidebar to the right edge.",
+              "Turn off Interface animations to skip transitions for panels and dialogs."
             ]
           },
           {
-            "heading": "Code and panels",
-            "paragraphs": [
-              "Set the font size and line numbers in Code. Show or hide Git and Pipelines in Panels."
+            "heading": "Code",
+            "bullets": [
+              "Choose the code font and size. Use Line numbers to show or hide line numbers.",
+              "Enable Restore open files to reopen local tabs when you return to a project."
+            ]
+          },
+          {
+            "heading": "Modules and packages",
+            "bullets": [
+              "Use Modules to turn bundled tools on or off.",
+              "Open Package store to find modules, themes, and language packages."
             ]
           },
           {

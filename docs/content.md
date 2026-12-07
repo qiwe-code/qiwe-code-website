@@ -72,8 +72,8 @@ The full roadmap lives at `/roadmap/`. It lists all planned features and sorts p
 date. Each release links to its full notes. The roadmap shows up to three highlights per release and
 prioritizes new features.
 
-Update the planned features in the English catalog. The roadmap assigns no release dates to planned
-features and excludes unpublished versions from the release history.
+Update the planned features in the English catalog. Remove a plan when a stable release ships it.
+The roadmap uses release notes for shipped features and assigns no dates to planned features.
 
 ## Documentation section
 
