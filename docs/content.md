@@ -15,9 +15,10 @@ promotional section. The gallery starts with the editor and follows with project
 history, file comparison, and editor settings. The workspace section explains optional modules. The
 gallery shows the current interface with fictional sample data.
 
-The language section lists installable support for six languages and packages for frameworks, stylesheets, and code tools.
+The language section puts Rust, Go, TypeScript, and Python first. It also lists packages for
+frameworks, stylesheets, and code tools. The installation card links to the setup guide.
 Keep the list aligned with the [published package catalog](https://qiwe-code.github.io/qiwe-code-store/catalog.json).
-Present TypeScript and JavaScript separately because one package supports both languages.
+The TypeScript package supports both TypeScript and JavaScript.
 
 `app::tests::render_website_screenshots_when_requested` renders the five website views from
 fictional English fixtures. In the editor checkout, set `QIWE_RENDER_DIR` to a new temporary directory and run that rendering

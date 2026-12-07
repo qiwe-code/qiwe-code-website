@@ -143,15 +143,17 @@
   },
   "languages": {
     "title": "Language support",
-    "description": "Add code completion and jump to definitions with language packages from the QIWE Code store. Features vary by package.",
-    "setup": "Install packages in Settings → Package store. Some packages require additional tools on your computer.",
+    "primaryTitle": "Programming languages",
+    "description": "Complete code and jump to definitions in supported projects. Features vary by package.",
+    "setupTitle": "Install a package",
+    "setup": "Open Settings → Package store. Some packages require additional tools on your computer.",
     "guide": "Set up language support",
     "primary": [
-      { "name": "JavaScript", "extension": ".js" },
+      { "name": "Rust", "extension": ".rs" },
+      { "name": "Go", "extension": ".go" },
       { "name": "TypeScript", "extension": ".ts" },
       { "name": "Python", "extension": ".py" },
-      { "name": "Go", "extension": ".go" },
-      { "name": "Rust", "extension": ".rs" },
+      { "name": "JavaScript", "extension": ".js" },
       { "name": "PHP", "extension": ".php" }
     ],
     "groups": [

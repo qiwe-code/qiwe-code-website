@@ -49,11 +49,11 @@ test('the mobile menu leads to the language packages and setup guide', async ({ 
   const section = page.getByRole('region', { name: 'Language support' })
   await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
   await expect(section.getByRole('list').first().getByRole('listitem')).toHaveText([
-    /^\.js\s*JavaScript$/,
+    /^\.rs\s*Rust$/,
+    /^\.go\s*Go$/,
     /^\.ts\s*TypeScript$/,
     /^\.py\s*Python$/,
-    /^\.go\s*Go$/,
-    /^\.rs\s*Rust$/,
+    /^\.js\s*JavaScript$/,
     /^\.php\s*PHP$/,
   ])
   await expect(section.getByText('React Native Unistyles', { exact: true })).toBeVisible()

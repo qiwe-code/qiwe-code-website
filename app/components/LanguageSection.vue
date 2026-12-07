@@ -7,57 +7,80 @@ const guide = `${repository}/blob/main/docs/language-servers.md#project-language
 
 <template>
   <section id="languages" class="languages section-space" aria-labelledby="languages-title">
-    <div class="language-heading">
-      <h2 id="languages-title" class="section-title">{{ languages.title }}</h2>
-      <p class="section-description">{{ languages.description }}</p>
-    </div>
+    <h2 id="languages-title" class="section-title">{{ languages.title }}</h2>
 
-    <div class="language-panel">
-      <ul class="primary-languages" role="list">
-        <li
-          v-for="language in languages.primary"
-          :key="language.name"
-          class="language-tile"
-          :data-extension="language.extension"
-        >
-          <code class="language-extension">{{ language.extension }}</code>
-          <strong>{{ language.name }}</strong>
-        </li>
-      </ul>
+    <div class="language-cards">
+      <div class="language-card">
+        <h3>{{ languages.primaryTitle }}</h3>
+        <p>{{ languages.description }}</p>
 
-      <div class="support-groups">
-        <div v-for="group in languages.groups" :key="group.title" class="support-group">
-          <h3>{{ group.title }}</h3>
-          <ul role="list">
-            <li v-for="item in group.items" :key="item">{{ item }}</li>
-          </ul>
-        </div>
+        <ul class="primary-languages" role="list">
+          <li
+            v-for="language in languages.primary"
+            :key="language.name"
+            class="language-pill"
+            :data-extension="language.extension"
+          >
+            <code class="language-extension">{{ language.extension }}</code>
+            <strong>{{ language.name }}</strong>
+          </li>
+        </ul>
       </div>
 
       <div class="language-setup">
+        <h3>{{ languages.setupTitle }}</h3>
         <p>{{ languages.setup }}</p>
         <a :href="guide">{{ languages.guide }} <SiteIcon name="arrow" /></a>
+      </div>
+    </div>
+
+    <div class="support-groups">
+      <div v-for="group in languages.groups" :key="group.title" class="support-group">
+        <h3>{{ group.title }}</h3>
+        <ul role="list">
+          <li v-for="item in group.items" :key="item">{{ item }}</li>
+        </ul>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.language-heading {
+.language-cards,
+.support-groups {
   display: grid;
-  grid-template-columns: 1fr minmax(0, 34ch);
-  align-items: end;
-  gap: 24px;
-  margin-bottom: clamp(28px, 4vw, 48px);
+  gap: clamp(10px, 1.3vw, 18px);
 }
-.language-heading .section-description {
+.language-cards {
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  margin-top: clamp(22px, 3.1vw, 40px);
+}
+.language-card,
+.language-setup,
+.support-group {
+  border-radius: clamp(20px, 2.1vw, 30px);
+  background: #f2f5f9;
+}
+.language-card,
+.language-setup {
+  padding: clamp(18px, 3vw, 39px);
+}
+.language-cards h3 {
   margin: 0;
+  font-size: clamp(1.75rem, 3.1vw, 2.9rem);
+  font-weight: 790;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-wrap: balance;
 }
-.language-panel {
-  padding: clamp(16px, 3.1vw, 42px);
-  border: 1px solid #dfebfc;
-  border-radius: clamp(24px, 3.2vw, 42px);
-  background: #f1f6ff;
+.language-cards p {
+  max-width: 50ch;
+  margin: 14px 0 0;
+  font-size: clamp(0.975rem, 1.35vw, 1.14rem);
+  line-height: 1.45;
+}
+.language-card p {
+  color: var(--muted);
 }
 .primary-languages,
 .support-group ul {
@@ -67,63 +90,71 @@ const guide = `${repository}/blob/main/docs/language-servers.md#project-language
 }
 .primary-languages {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 14px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 12px);
+  margin-top: clamp(24px, 3.1vw, 40px);
 }
-.language-tile {
-  display: grid;
-  align-content: space-between;
-  justify-items: start;
-  gap: clamp(13px, 2vw, 25px);
-  padding: clamp(12px, 1.6vw, 21px);
-  border: 1px solid #dce7f5;
-  border-radius: clamp(13px, 1.7vw, 22px);
+.language-pill {
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, 0.9vw, 13px);
+  padding: 5px clamp(7px, 1vw, 14px) 5px 5px;
+  border-radius: 999px;
   background: #fff;
+  box-shadow:
+    0 1px 2px #172e4d0d,
+    0 4px 8px #172e4d0a;
 }
 .language-extension {
-  padding: 5px 9px;
-  border-radius: 8px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: clamp(33px, 3.5vw, 48px);
+  aspect-ratio: 1;
+  border-radius: 50%;
   color: var(--extension-ink, #1c518e);
   background: var(--extension-surface, #e1efff);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: clamp(0.64rem, 1vw, 0.86rem);
+  font-weight: 750;
 }
-.language-tile[data-extension='.js'] {
+.language-pill[data-extension='.js'] {
   --extension-ink: #644616;
   --extension-surface: #ffefc7;
 }
-.language-tile[data-extension='.py'] {
+.language-pill[data-extension='.py'] {
   --extension-ink: #285940;
   --extension-surface: #ddf3e6;
 }
-.language-tile[data-extension='.go'] {
+.language-pill[data-extension='.go'] {
   --extension-ink: #12596f;
   --extension-surface: #dff4f8;
 }
-.language-tile[data-extension='.rs'] {
+.language-pill[data-extension='.rs'] {
   --extension-ink: #803b21;
   --extension-surface: #ffeadf;
 }
-.language-tile[data-extension='.php'] {
+.language-pill[data-extension='.php'] {
   --extension-ink: #523987;
   --extension-surface: #eee8ff;
 }
-.language-tile strong {
-  font-size: clamp(1rem, 1.7vw, 1.5rem);
+.language-pill strong {
+  font-size: clamp(0.83rem, 1.4vw, 1.21rem);
   font-weight: 720;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
 }
 .support-groups {
-  display: grid;
-  grid-template-columns: 1.42fr 1.25fr 1fr 0.95fr;
-  gap: clamp(18px, 3.3vw, 46px);
-  margin-top: clamp(25px, 3.2vw, 39px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.28fr) minmax(0, 0.93fr) minmax(0, 0.94fr);
+  margin-top: clamp(10px, 1.3vw, 18px);
+}
+.support-group {
+  padding: clamp(14px, 1.9vw, 26px);
 }
 .support-group h3 {
-  margin: 0 0 9px;
-  font-size: 1rem;
-  font-weight: 730;
-  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+  font-size: clamp(1rem, 1.58vw, 1.39rem);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
 }
 .support-group ul {
   display: flex;
@@ -137,52 +168,79 @@ const guide = `${repository}/blob/main/docs/language-servers.md#project-language
   content: ',';
 }
 .language-setup {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 22px;
-  margin-top: clamp(22px, 3.1vw, 36px);
-  padding-top: clamp(16px, 2.1vw, 24px);
-  border-top: 1px solid #d6e2f3;
-  font-size: 0.94rem;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: clip;
+  color: #fff;
+  background: var(--hero-blue);
 }
-.language-setup p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.45;
+.language-setup::before,
+.language-setup::after {
+  position: absolute;
+  z-index: -1;
+  width: 68%;
+  aspect-ratio: 1.45;
+  border: 2px solid #ffffff24;
+  border-radius: clamp(26px, 4vw, 54px);
+  background: #ffffff10;
+  transform: rotate(-31deg);
+  content: '';
+  pointer-events: none;
+}
+.language-setup::before {
+  right: -24%;
+  bottom: -19%;
+}
+.language-setup::after {
+  right: -17%;
+  bottom: -29%;
 }
 .language-setup a {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  font-weight: 720;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 10px clamp(12px, 1.5vw, 20px);
+  border-radius: 15px;
+  color: #371c0d;
+  background: #ffb15c;
+  font-weight: 750;
+}
+.language-setup p {
+  margin-bottom: 26px;
 }
 .language-setup a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: #ffc077;
+}
+.language-setup a:focus-visible {
+  outline-color: #fff;
 }
 .language-setup svg {
+  flex: none;
   width: 16px;
   height: 16px;
 }
-@media (max-width: 900px) {
-  .primary-languages {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+@media (max-width: 1080px) {
+  .language-cards {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   }
+}
+@media (max-width: 900px) {
   .support-groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 640px) {
-  .language-heading {
+@media (max-width: 760px) {
+  .language-cards {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
-  .language-heading .section-description {
-    max-width: 42ch;
-  }
+}
+@media (max-width: 520px) {
   .primary-languages {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
