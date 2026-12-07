@@ -16,7 +16,7 @@ history, file comparison, and editor settings. The workspace section explains op
 gallery shows the current interface with fictional sample data.
 
 The language section puts Rust, Go, TypeScript, and Python first. It also lists packages for
-frameworks, stylesheets, and code tools. The installation card links to the setup guide.
+frameworks, stylesheets, and code tools. The section explains the editor’s package suggestions.
 Keep the list aligned with the [published package catalog](https://qiwe-code.github.io/qiwe-code-store/catalog.json).
 The TypeScript package supports both TypeScript and JavaScript.
 

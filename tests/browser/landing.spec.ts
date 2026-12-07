@@ -36,7 +36,9 @@ test('each workflow step shows its matching screenshot and caption', async ({ pa
   }
 })
 
-test('the mobile menu leads to the language packages and setup guide', async ({ page }) => {
+test('the mobile menu leads to the language packages and recommendation details', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 780 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('./')
@@ -57,9 +59,7 @@ test('the mobile menu leads to the language packages and setup guide', async ({ 
     /^\.php\s*PHP$/,
   ])
   await expect(section.getByText('React Native Unistyles', { exact: true })).toBeVisible()
-  await expect(section.getByRole('link', { name: 'Set up language support' })).toHaveAttribute(
-    'href',
-    /docs\/language-servers\.md#project-language-packages$/,
-  )
+  await expect(section.getByText(/QIWE Code suggests matching language packages/)).toBeVisible()
+  await expect(section.getByRole('link')).toHaveCount(0)
   expect(await section.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
 })

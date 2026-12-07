@@ -144,10 +144,7 @@
   "languages": {
     "title": "Language support",
     "primaryTitle": "Programming languages",
-    "description": "Complete code and jump to definitions in supported projects. Features vary by package.",
-    "setupTitle": "Install a package",
-    "setup": "Open Settings → Package store. Some packages require additional tools on your computer.",
-    "guide": "Set up language support",
+    "description": "When you open a project file, QIWE Code suggests matching language packages you haven’t installed.",
     "primary": [
       { "name": "Rust", "extension": ".rs" },
       { "name": "Go", "extension": ".go" },
