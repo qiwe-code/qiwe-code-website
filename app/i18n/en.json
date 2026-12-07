@@ -6,6 +6,7 @@
   "nav": {
     "features": "Features",
     "workflow": "Workflow",
+    "languages": "Languages",
     "download": "Download",
     "skip": "Skip to content",
     "home": "QIWE Code home",
@@ -140,6 +141,54 @@
       }
     }
   },
+  "languages": {
+    "title": "Language support",
+    "description": "Add code completion and jump to definitions with language packages from the QIWE Code store. Features vary by package.",
+    "setup": "Install packages in Settings → Package store. Some packages require additional tools on your computer.",
+    "guide": "Set up language support",
+    "primary": [
+      { "name": "JavaScript", "extension": ".js" },
+      { "name": "TypeScript", "extension": ".ts" },
+      { "name": "Python", "extension": ".py" },
+      { "name": "Go", "extension": ".go" },
+      { "name": "Rust", "extension": ".rs" },
+      { "name": "PHP", "extension": ".php" }
+    ],
+    "groups": [
+      {
+        "title": "Web and mobile",
+        "items": [
+          "Angular",
+          "Astro",
+          "Next.js",
+          "Nuxt",
+          "React",
+          "React Native",
+          "React Native Unistyles",
+          "Svelte",
+          "SvelteKit",
+          "Vue"
+        ]
+      },
+      {
+        "title": "Stylesheets",
+        "items": [
+          "CSS",
+          "CSS Modules",
+          "Emotion",
+          "Less",
+          "PostCSS",
+          "Sass",
+          "SCSS",
+          "styled-components",
+          "Stylus",
+          "Tailwind CSS"
+        ]
+      },
+      { "title": "Backend frameworks", "items": ["Django", "Laravel", "Symfony"] },
+      { "title": "Code tools", "items": ["ESLint", "Stylelint", "Phpactor", "PHPantom", "Psalm"] }
+    ]
+  },
   "download": {
     "title": "Download QIWE Code",
     "description": "Choose an installer for your computer.",
@@ -170,7 +219,7 @@
         "answer": "Yes. Browse local projects and Git history without signing in. Private pipelines and job actions require a connected provider account."
       },
       {
-        "question": "Which languages can I use?",
+        "question": "Which interface languages can I use?",
         "answer": "The application supports English, Russian, and Spanish. This website uses English."
       },
       {

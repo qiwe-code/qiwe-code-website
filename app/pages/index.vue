@@ -112,6 +112,7 @@ useSeoMeta({
           </ScrollReveal>
         </section>
 
+        <LanguageSection />
         <RoadmapSection :messages="messages" preview />
         <div class="download-wrap"><DownloadSection :messages="messages" /></div>
 
