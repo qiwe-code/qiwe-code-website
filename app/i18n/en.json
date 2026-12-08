@@ -489,7 +489,8 @@
             "heading": "Work with tabs",
             "bullets": [
               "Files open in tabs above the code area.",
-              "Enable Preview Tab under Project Files → Behavior to preview files with one click. Double-click the tab to keep it open.",
+              "Enable Preview Tab under Project Files → Behavior to preview files with one click.",
+              "Starting in QIWE Code 1.7.4, double-click a preview tab to keep it open.",
               "Long names shorten, and hidden tabs appear in a dropdown list.",
               "Closed tabs free memory. Prepared documents stay within a 16 MiB limit."
             ]
@@ -520,7 +521,7 @@
             "heading": "Search inside files",
             "bullets": [
               "Press Shift+Command+F on macOS or Ctrl+Shift+F on Windows and Linux to open Find in Files.",
-              "Resize the window from its marked corner. Drag the divider to give the results or the code preview more room.",
+              "Resize the window from its marked corner. In QIWE Code 1.7.4, drag the divider to resize the results or preview.",
               "Double-click a result or press Enter to open the file at the match."
             ]
           },
@@ -528,13 +529,14 @@
             "heading": "Navigate and inspect code",
             "bullets": [
               "Press Command+B on macOS or Ctrl+B on Windows and Linux to follow a symbol to its definition.",
-              "Use the shortcut on a declaration to list its usages. File locations appear while code previews load.",
-              "When the search finds no matches, the editor shows a short message beside the caret.",
+              "Use the shortcut on a declaration to list its usages. In QIWE Code 1.7.4, file locations appear while previews load.",
+              "Starting in QIWE Code 1.7.4, an empty search shows a short message beside the caret.",
               "Hover over a diagnostic underline to read the message. Right-click an inline hint to disable its category."
             ]
           },
           {
             "heading": "Work with Vue and NestJS",
+            "paragraphs": ["These setup options are available in QIWE Code 1.7.4 and later."],
             "bullets": [
               "Enable the Vue package to use Vue code assistance. The editor finds or downloads a compatible language server when needed.",
               "Enable the NestJS package and Terminal. In a NestJS project, open New in the file menu to generate code with the project’s Nest CLI."
