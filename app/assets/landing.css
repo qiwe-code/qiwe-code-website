@@ -145,7 +145,8 @@
   margin-top: 21px;
 }
 .hero-actions a,
-.landing .store-link {
+.landing .store-link,
+.landing .contributor-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -160,11 +161,13 @@
     background-color 180ms;
 }
 .hero-actions a:hover,
-.landing .store-link:hover {
+.landing .store-link:hover,
+.landing .contributor-link:hover {
   transform: translateY(-2px);
 }
 .hero-actions a:active,
-.landing .store-link:active {
+.landing .store-link:active,
+.landing .contributor-link:active {
   transform: translateY(1px);
 }
 .hero-download,
@@ -224,11 +227,13 @@
   height: 19px;
   color: #254fa8;
 }
-.landing .store-link {
+.landing .store-link,
+.landing .contributor-link {
   color: white;
   background: #163b91;
 }
-.store-link svg {
+.store-link svg,
+.contributor-link svg {
   width: 17px;
   height: 17px;
 }
@@ -330,6 +335,23 @@
 }
 .landing .roadmap-link {
   font-size: 16px;
+}
+.contributor-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: 28px;
+  background: #eef4ff;
+}
+.landing .contributor-card .section-title {
+  font-size: clamp(28px, 4vw, 46px);
+}
+.contributor-card .section-description {
+  max-width: 48ch;
+  margin-bottom: 0;
 }
 .download-wrap {
   padding: 0 clamp(18px, 4.5vw, 64px);

@@ -35,3 +35,31 @@ test('each workflow step shows its matching screenshot and caption', async ({ pa
     )
   }
 })
+
+test('the mobile menu leads to the language packages and recommendation details', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('./')
+  const menu = page.locator('.mobile-menu')
+  await menu.locator('summary').click()
+  await menu.getByRole('link', { name: 'Languages' }).click()
+  await expect(page).toHaveURL(/#languages$/)
+  await expect(menu.getByRole('navigation')).toBeHidden()
+
+  const section = page.getByRole('region', { name: 'Language support' })
+  await expect(section.getByRole('heading', { level: 2 })).toBeInViewport()
+  await expect(section.getByRole('list').first().getByRole('listitem')).toHaveText([
+    /^\.rs\s*Rust$/,
+    /^\.go\s*Go$/,
+    /^\.ts\s*TypeScript$/,
+    /^\.py\s*Python$/,
+    /^\.js\s*JavaScript$/,
+    /^\.php\s*PHP$/,
+  ])
+  await expect(section.getByText('React Native Unistyles', { exact: true })).toBeVisible()
+  await expect(section.getByText(/QIWE Code suggests matching language packages/)).toBeVisible()
+  await expect(section.getByRole('link')).toHaveCount(0)
+  expect(await section.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
+})

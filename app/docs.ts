@@ -3,6 +3,7 @@ export const docsSlugs = [
   'settings',
   'accounts',
   'updates',
+  'contributing',
   'workspaces',
   'editing',
   'git',
@@ -80,7 +81,10 @@ export interface DocsContent {
 }
 
 export const docsGroups: { key: keyof DocsGroups; items: DocsNavItem[] }[] = [
-  { key: 'start', items: ['overview', 'getting-started', 'settings', 'accounts', 'updates'] },
+  {
+    key: 'start',
+    items: ['overview', 'getting-started', 'settings', 'accounts', 'updates', 'contributing'],
+  },
   { key: 'workspace', items: ['workspaces', 'editing'] },
   { key: 'tools', items: ['git', 'pipelines', 'terminal', 'deployment'] },
   { key: 'modules', items: ['modules', 'module-development', 'package-authors'] },

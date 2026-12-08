@@ -58,7 +58,7 @@ test('roadmap preview, history, and release links work', async ({ page }) => {
   await preview.locator('.roadmap-link').click()
   await expect(page).toHaveURL(/\/roadmap\/$/)
   const roadmap = page.locator('#roadmap')
-  await expect(roadmap.locator('.roadmap-tag-topic')).toHaveCount(4)
+  await expect(roadmap.locator('.roadmap-tag-topic')).toHaveText(['Distribution', 'Pipelines'])
   const releases = roadmap.locator('.roadmap-tag-release')
   await expect.poll(() => releases.count()).toBeGreaterThan(1)
   await expect(roadmap.locator('a[href$="/release-notes/unreleased/"]')).toHaveCount(0)

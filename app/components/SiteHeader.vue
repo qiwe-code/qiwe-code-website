@@ -16,6 +16,7 @@ const homeAnchor = (id: string) => (section === 'home' ? `#${id}` : `/#${id}`)
 const links = computed(() => [
   { href: homeAnchor('features'), text: messages.nav.features },
   { href: homeAnchor('workflow'), text: messages.nav.workflow },
+  { href: homeAnchor('languages'), text: messages.nav.languages },
   { href: roadmapPath, current: section === 'roadmap', text: messages.roadmap.nav },
   { href: docsPath(), current: section === 'docs', text: messages.docs.label },
   { href: repository, text: 'GitHub' },

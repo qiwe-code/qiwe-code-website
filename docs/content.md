@@ -15,6 +15,11 @@ promotional section. The gallery starts with the editor and follows with project
 history, file comparison, and editor settings. The workspace section explains optional modules. The
 gallery shows the current interface with fictional sample data.
 
+The language section puts Rust, Go, TypeScript, and Python first. It also lists packages for
+frameworks, stylesheets, and code tools. The section explains the editor’s package suggestions.
+Keep the list aligned with the [published package catalog](https://qiwe-code.github.io/qiwe-code-store/catalog.json).
+The TypeScript package supports both TypeScript and JavaScript.
+
 `app::tests::render_website_screenshots_when_requested` renders the five website views from
 fictional English fixtures. In the editor checkout, set `QIWE_RENDER_DIR` to a new temporary directory and run that rendering
 target. Convert its PNG outputs to the five `public/images/*-en.webp`
@@ -67,8 +72,8 @@ The full roadmap lives at `/roadmap/`. It lists all planned features and sorts p
 date. Each release links to its full notes. The roadmap shows up to three highlights per release and
 prioritizes new features.
 
-Update the planned features in the English catalog. The roadmap assigns no release dates to planned
-features and excludes unpublished versions from the release history.
+Update the planned features in the English catalog. Remove a plan when a stable release ships it.
+The roadmap uses release notes for shipped features and assigns no dates to planned features.
 
 ## Documentation section
 
@@ -77,9 +82,11 @@ Each page belongs to a sidebar group: Start, Workspace, Tools, Modules, Automati
 The sidebar lists every page and highlights the current one. A collapsible disclosure replaces the
 sidebar on small screens.
 
-The Start group covers installation, settings, provider accounts, and updates. Workspace guides
+The Start group covers installation, settings, provider accounts, updates, and contributing. The
+landing page links to the contributor guide for editor checks and pull requests. Workspace guides
 cover projects and editing. Tools covers Git, pipelines, the terminal, and deployment. The Modules
-group covers installed modules, module development, and the package author guide. Automation covers CLI, MCP, and deep links.
+group covers installed modules, module development, and the package author guide. Automation covers
+CLI, MCP, and deep links.
 Release notes stay in the same sidebar.
 
 See the [editor documentation](https://github.com/qiwe-code/qiwe-code/tree/main/docs) for product references. Add a public page to
