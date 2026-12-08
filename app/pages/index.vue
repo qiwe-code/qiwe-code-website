@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { messages, siteURL } from '~/i18n'
+import { docsPath, messages, siteURL } from '~/i18n'
 import { releaseNotesPath } from '~/release-notes'
 
 const base = useRuntimeConfig().app.baseURL
@@ -115,6 +115,20 @@ useSeoMeta({
         <LanguageSection />
         <RoadmapSection :messages="messages" preview />
         <div class="download-wrap"><DownloadSection :messages="messages" /></div>
+
+        <section class="section-space" aria-labelledby="contributing-title">
+          <div class="contributor-card">
+            <div>
+              <h2 id="contributing-title" class="section-title">
+                {{ messages.contributing.title }}
+              </h2>
+              <p class="section-description">{{ messages.contributing.description }}</p>
+            </div>
+            <NuxtLink class="contributor-link" :to="docsPath('contributing')">
+              {{ messages.contributing.link }} <SiteIcon name="arrow" />
+            </NuxtLink>
+          </div>
+        </section>
 
         <section id="faq" class="faq section-space" aria-labelledby="faq-title">
           <h2 id="faq-title">{{ messages.faq.title }}</h2>

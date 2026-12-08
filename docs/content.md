@@ -82,9 +82,11 @@ Each page belongs to a sidebar group: Start, Workspace, Tools, Modules, Automati
 The sidebar lists every page and highlights the current one. A collapsible disclosure replaces the
 sidebar on small screens.
 
-The Start group covers installation, settings, provider accounts, and updates. Workspace guides
+The Start group covers installation, settings, provider accounts, updates, and contributing. The
+landing page links to the contributor guide for editor checks and pull requests. Workspace guides
 cover projects and editing. Tools covers Git, pipelines, the terminal, and deployment. The Modules
-group covers installed modules, module development, and the package author guide. Automation covers CLI, MCP, and deep links.
+group covers installed modules, module development, and the package author guide. Automation covers
+CLI, MCP, and deep links.
 Release notes stay in the same sidebar.
 
 See the [editor documentation](https://github.com/qiwe-code/qiwe-code/tree/main/docs) for product references. Add a public page to

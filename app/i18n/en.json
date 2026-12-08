@@ -131,6 +131,11 @@
       }
     }
   },
+  "contributing": {
+    "title": "Contribute to QIWE Code",
+    "description": "Report a bug, suggest a feature, or improve the documentation. The guide explains how to prepare a pull request.",
+    "link": "Read the contributor guide"
+  },
   "languages": {
     "title": "Language support",
     "primaryTitle": "Programming languages",
@@ -283,6 +288,71 @@
       "releases": "Releases"
     },
     "pages": {
+      "contributing": {
+        "label": "Contributing",
+        "title": "Contribute to QIWE Code",
+        "metaTitle": "Contributing — QIWE Code",
+        "description": "Learn how to propose a change, verify it, and open a pull request for QIWE Code.",
+        "intro": "Bug fixes, editor features, and clearer documentation are all welcome. Start with one change that reviewers can reproduce.",
+        "sections": [
+          {
+            "heading": "From idea to pull request",
+            "steps": [
+              "Describe the problem or the workflow you want to improve. For a larger proposal, open an issue before implementation.",
+              "Fork the editor repository if needed. Create a branch from main and keep the change focused.",
+              "Push your branch and open a pull request against main. Explain what changed and list the checks you ran."
+            ],
+            "links": [
+              {
+                "text": "Browse editor issues",
+                "href": "https://github.com/qiwe-code/qiwe-code/issues"
+              },
+              {
+                "text": "Read the editor workflow",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/rules/workflow.md"
+              }
+            ]
+          },
+          {
+            "heading": "Required checks",
+            "bullets": [
+              "Run both commands below from the editor repository before committing.",
+              "Add a test for changed behavior or a regression test for a bug fix. Update the affected guide.",
+              "Verify interface changes in a local application run. Tell reviewers which platforms you checked.",
+              "Update all three language catalogs when interface text changes. Follow the release-note rules when preparing the commit."
+            ],
+            "codes": [{ "text": "make check\nmake build" }],
+            "links": [
+              {
+                "text": "Editor requirements",
+                "href": "https://github.com/qiwe-code/qiwe-code#requirements"
+              },
+              {
+                "text": "Release-note rules",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/rules/release-notes.md"
+              }
+            ]
+          },
+          {
+            "heading": "Optional ways to help reviewers",
+            "bullets": [
+              "Link an existing issue when it gives useful context. Small fixes can start with a pull request.",
+              "Use a draft pull request when you want early feedback.",
+              "Attach a screenshot or recording when it makes a visible change easier to review."
+            ]
+          },
+          {
+            "heading": "Contribute to the website or store",
+            "links": [
+              {
+                "text": "Website repository and checks",
+                "href": "https://github.com/qiwe-code/qiwe-code-website#local-development"
+              },
+              { "text": "Package authors", "page": "package-authors" }
+            ]
+          }
+        ]
+      },
       "getting-started": {
         "label": "Getting started",
         "title": "Getting started",
@@ -419,6 +489,7 @@
             "heading": "Work with tabs",
             "bullets": [
               "Files open in tabs above the code area.",
+              "Enable Preview Tab under Project Files → Behavior to preview files with one click. Double-click the tab to keep it open.",
               "Long names shorten, and hidden tabs appear in a dropdown list.",
               "Closed tabs free memory. Prepared documents stay within a 16 MiB limit."
             ]
@@ -443,6 +514,36 @@
               "Press Shift twice to open search everywhere.",
               "Search finds files across the workspace by name.",
               "Use Go to File to jump straight to a file path."
+            ]
+          },
+          {
+            "heading": "Search inside files",
+            "bullets": [
+              "Press Shift+Command+F on macOS or Ctrl+Shift+F on Windows and Linux to open Find in Files.",
+              "Resize the window from its marked corner. Drag the divider to give the results or the code preview more room.",
+              "Double-click a result or press Enter to open the file at the match."
+            ]
+          },
+          {
+            "heading": "Navigate and inspect code",
+            "bullets": [
+              "Press Command+B on macOS or Ctrl+B on Windows and Linux to follow a symbol to its definition.",
+              "Use the shortcut on a declaration to list its usages. File locations appear while code previews load.",
+              "When the search finds no matches, the editor shows a short message beside the caret.",
+              "Hover over a diagnostic underline to read the message. Right-click an inline hint to disable its category."
+            ]
+          },
+          {
+            "heading": "Work with Vue and NestJS",
+            "bullets": [
+              "Enable the Vue package to use Vue code assistance. The editor finds or downloads a compatible language server when needed.",
+              "Enable the NestJS package and Terminal. In a NestJS project, open New in the file menu to generate code with the project’s Nest CLI."
+            ],
+            "links": [
+              {
+                "text": "Language and framework support",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/language-servers.md"
+              }
             ]
           },
           {

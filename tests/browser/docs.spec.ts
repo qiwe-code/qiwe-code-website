@@ -61,6 +61,17 @@ test('authors can reach both publication guides from the documentation', async (
   }
 })
 
+test('the home page links to the contributor checks and pull request guide', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 850 })
+  await page.goto('./')
+  await page.getByRole('link', { name: 'Read the contributor guide' }).click()
+  await expect(page).toHaveURL(/\/docs\/contributing\/$/)
+  await expect(page.getByRole('heading', { name: 'Required checks' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Optional ways to help reviewers' })).toBeVisible()
+  await expect(page.locator('pre').getByText(/make check\s+make build/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})
+
 test('the MCP guide includes all 15 tools at a narrow viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 })
   await page.goto('./docs/mcp/')
