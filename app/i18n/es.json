@@ -2035,5 +2035,14 @@
       "question": "¿Por qué pueden variar las versiones de descarga?",
       "answer": "El sitio verifica los instaladores de cada sistema por separado. Si falta alguno, ofrece la versión compatible anterior para ese sistema."
     }
+  },
+  "sitemap": {
+    "title": "Mapa del sitio",
+    "description": "Encuentra una función, guía o versión de QIWE Code.",
+    "search": "Buscar en el mapa del sitio",
+    "clear": "Borrar búsqueda",
+    "empty": "No hay resultados. Prueba con otro nombre o número de versión.",
+    "home": "Inicio",
+    "product": "Sobre el editor"
   }
 }

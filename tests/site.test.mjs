@@ -139,7 +139,28 @@ test('the sitemap lists generated pages at their canonical URLs', () => {
     [`Sitemap: ${new URL('sitemap.xml', siteURL).href}`],
   )
 
-  const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
+  const urls = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
+  assert.match(sitemap, /<sitemapindex /)
+  assert.deepEqual(
+    urls(sitemap),
+    locales.map(({ language }) => siteURL + 'sitemap-' + language + '.xml'),
+  )
+  const locations = locales.flatMap(({ language, route }) => {
+    const file = readFileSync(join(outputDirectory, 'sitemap-' + language + '.xml'), 'utf8')
+    assert.match(file, /<urlset /)
+    const entries = urls(file)
+    const html = readPage(route + 'sitemap/')
+    const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1]
+    const paths = elements(main, 'a').map((link) => link.href)
+    assert.equal(elements(html, 'html')[0].lang, language)
+    for (const entry of entries) {
+      const path = new URL(entry).pathname.slice(1)
+      assert.equal(elements(readPage(path), 'html')[0].lang, language, entry)
+      if (path !== route + 'sitemap/') assert.ok(paths.includes(baseURL + path), entry)
+    }
+    assert.equal(paths.length, entries.length - 1)
+    return entries
+  })
   assert.ok(locations.includes(siteURL), 'The sitemap must list the home page')
   const generated = readdirSync(outputDirectory, { recursive: true })
     .filter((f) => f.endsWith('index.html'))
@@ -445,7 +466,7 @@ for (const { language, route } of locales) {
         new URL(path, siteURL).href,
       )
     }
-    const sitemap = readFileSync(join(outputDirectory, 'sitemap.xml'), 'utf8')
+    const sitemap = readFileSync(join(outputDirectory, `sitemap-${language}.xml`), 'utf8')
     for (const [slug, guide] of Object.entries(catalog.docs.pages)) {
       const path = `${route}docs/${slug}/`
       const html = readPage(path)
@@ -522,3 +543,24 @@ for (const { language, route } of locales) {
     assert.deepEqual(seen.sort(), Object.keys(catalog.articles).sort())
   })
 }
+
+test('each homepage describes the downloadable editor in JSON-LD', () => {
+  for (const { language, route } of locales) {
+    const html = readPage(route)
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
+    assert.equal(blocks.length, 1)
+    const data = JSON.parse(blocks[0][1])
+    assert.equal(data['@context'], 'https://schema.org')
+    assert.equal(data['@type'], 'SoftwareApplication')
+    assert.equal(data.name, 'QIWE Code')
+    assert.equal(data.description, readCatalog(language).meta.description)
+    assert.equal(data.url, siteURL + route)
+    assert.equal(data.downloadUrl, data.url + '#download')
+    assert.equal(data.license, data.url + 'license/')
+    assert.deepEqual(data.operatingSystem, ['macOS', 'Windows', 'Linux'])
+    assert.equal(data.offers.price, 0)
+    assert.match(data.softwareVersion, /^\d+\.\d+\.\d+$/)
+    assert.ok(html.includes('v' + data.softwareVersion + '<'))
+    assert.ok(elements(html, 'a').some((a) => a.href === baseURL + route + 'sitemap/'))
+  }
+})

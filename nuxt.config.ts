@@ -137,7 +137,11 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/sitemap.xml', ...siteRoutes(releaseNotes.map((note) => note.version))],
+      routes: [
+        '/sitemap.xml',
+        ...locales.map((code) => '/sitemap-' + code + '.xml'),
+        ...siteRoutes(releaseNotes.map((note) => note.version)),
+      ],
       failOnError: true,
     },
   },

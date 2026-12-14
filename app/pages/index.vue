@@ -1,14 +1,36 @@
 <script setup lang="ts">
 import { sections } from '~/discovery'
-import { siteURL } from '~/locales'
+import { locales, siteURL } from '~/locales'
 import { useSite } from '~/i18n'
-const { docsPath, messages, releaseNotesPath, canonical, local } = useSite()
+const { licensePath, docsPath, messages, releaseNotesPath, canonical, local } = useSite()
 
 const base = useRuntimeConfig().app.baseURL
 const release = useRuntimeConfig().public.downloadRelease
 
 useHead(() => ({
   title: messages.meta.title,
+  script: [
+    {
+      type: 'application/ld+json',
+      textContent: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        '@id': siteURL + '#software',
+        name: 'QIWE Code',
+        url: canonical,
+        description: messages.meta.description,
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: ['macOS', 'Windows', 'Linux'],
+        inLanguage: locales,
+        softwareVersion: release.version,
+        license: new URL(licensePath, siteURL).href,
+        screenshot: siteURL + 'images/workspace-en.webp',
+        downloadUrl: canonical + '#download',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: 0, url: canonical + '#download' },
+      }),
+    },
+  ],
 }))
 useSeoMeta({
   description: () => messages.meta.description,

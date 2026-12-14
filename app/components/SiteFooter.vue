@@ -25,6 +25,7 @@ const base = useRuntimeConfig().app.baseURL
       <NuxtLink :to="docsPath()">{{ messages.docs.label }}</NuxtLink>
       <NuxtLink :to="releaseNotesPath()">{{ messages.releaseNotes.label }}</NuxtLink>
       <a :href="releases">{{ messages.footer.releases }}</a>
+      <NuxtLink :to="local('/sitemap/')">{{ messages.sitemap.title }}</NuxtLink>
       <NuxtLink :to="licensePath">{{ messages.license.label }}</NuxtLink>
     </nav>
     <p class="developer">

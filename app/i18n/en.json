@@ -2041,5 +2041,14 @@
       "question": "Why might download versions differ?",
       "answer": "The site checks each platform’s installers separately. If a set is incomplete, it offers the previous compatible release for that platform."
     }
+  },
+  "sitemap": {
+    "title": "Sitemap",
+    "description": "Find a QIWE Code feature, guide or release.",
+    "search": "Search the sitemap",
+    "clear": "Clear search",
+    "empty": "No matches. Try another name or version number.",
+    "home": "Home",
+    "product": "About the editor"
   }
 }

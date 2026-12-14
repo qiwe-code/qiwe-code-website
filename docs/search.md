@@ -37,3 +37,12 @@ Keep canonical links on the production domain even when testing the project base
 After publication, check the sitemap and representative URLs in Google Search Console and Yandex Webmaster.
 Compare impressions, clicks and download link clicks by language and landing page.
 A generated page or a successful HTTP request cannot confirm search engine indexing.
+
+## Sitemaps and application metadata
+
+Submit `https://qiwe-code.ru/sitemap.xml` once. Its index references `sitemap-ru.xml`, `sitemap-en.xml` and `sitemap-es.xml`.
+Each file lists canonical URLs for one language. The footer links to the localized HTML sitemap at `/sitemap/`.
+Visitors can filter all page links by title, path or version number. The initial HTML contains all links.
+
+Each homepage includes a SoftwareApplication JSON-LD block. It uses the synchronized version and the localized download section.
+Only add ratings or reviews when the page displays verified feedback.

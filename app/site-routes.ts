@@ -1,9 +1,10 @@
 import { docsSlugs } from './docs'
 import { discoveryPaths } from './discovery'
-import { locales, localPath } from './locales'
-export function siteRoutes(versions: string[]) {
+import { locales, localPath, type Locale } from './locales'
+export function localizedRoutes(versions: string[], locale: Locale) {
   const paths = [
     '/',
+    '/sitemap/',
     '/roadmap/',
     '/license/',
     '/docs/',
@@ -12,5 +13,8 @@ export function siteRoutes(versions: string[]) {
     ...versions.map((version) => '/docs/release-notes/' + version + '/'),
     ...discoveryPaths,
   ]
-  return locales.flatMap((locale) => paths.map((path) => localPath(path, locale)))
+  return paths.map((path) => localPath(path, locale))
+}
+export function siteRoutes(versions: string[]) {
+  return locales.flatMap((locale) => localizedRoutes(versions, locale))
 }
