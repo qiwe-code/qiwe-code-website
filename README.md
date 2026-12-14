@@ -4,6 +4,13 @@ This repository builds the public [QIWE Code website](https://qiwe-code.ru/) wit
 serves static HTML, images, and browser assets. The editor and the store have independent release
 workflows. The website credits [vamez.ru](https://vamez.ru) in the footer.
 
+## Analytics
+
+Yandex Metrika counter 115090319 records the initial page view on qiwe-code.ru.
+Nuxt sends subsequent path and query changes without counting fragment navigation.
+The counter enables Webvisor, click maps, link tracking, accurate bounce tracking, and dataLayer ecommerce.
+Browsers without JavaScript request the fallback pixel.
+
 ## Local development
 
 Use Node.js 24.15 or newer within the 24.x line. Start the development server from this checkout.
