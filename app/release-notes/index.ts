@@ -38,16 +38,18 @@ export function publicReleaseNotes(publications: Record<string, string>) {
     })
 }
 
-export function releaseItemLabel(item: ReleaseItem) {
+export function releaseItemLabel(item: ReleaseItem, locale: keyof ReleaseItem['text']) {
   // The original naming announcement predates the current brand.
   if (item.id === 'iwe-code-name' && item.text.en === 'The application is now named IWE Code.')
-    return 'This release introduced the application’s original product name.'
-  return item.text.en.replace(/\bIWE\b/g, 'QIWE')
+    return {
+      ru: 'В этой версии приложение получило первое название.',
+      en: 'This release introduced the application’s original product name.',
+      es: 'Esta versión introdujo el primer nombre de la aplicación.',
+    }[locale]
+  return item.text[locale].replace(/\bIWE\b/g, 'QIWE')
 }
 
 export const categories: Category[] = ['added', 'changed', 'fixed', 'maintenance']
-export const releaseNotesPath = (version?: string) =>
-  `/docs/release-notes/${version ? `${version}/` : ''}`
 export const isReleaseVersion = (version: unknown, publications: Record<string, string>) =>
   version === undefined ||
   version === '' ||

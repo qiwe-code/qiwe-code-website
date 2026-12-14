@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { useSite } from '~/i18n'
 import { docsSlugs } from '~/docs'
-import { docsPath, messages } from '~/i18n'
 import { isReleaseVersion } from '~/release-notes'
+const { docsPath, messages, local, locale } = useSite()
 
 const props = defineProps<{ error: { url?: string; statusCode?: number } }>()
 
@@ -9,8 +10,12 @@ const {
   app,
   public: { releasePublications },
 } = useRuntimeConfig()
-useHead({ htmlAttrs: { lang: 'en' } })
-useSeoMeta({ title: messages.error.metaTitle, description: messages.error.description })
+useHead({ htmlAttrs: { lang: locale } })
+useSeoMeta({
+  robots: 'noindex',
+  title: messages.error.metaTitle,
+  description: messages.error.description,
+})
 const currentPath = ref<string>()
 onMounted(() => {
   currentPath.value = window.location.pathname
@@ -21,10 +26,10 @@ const legacyTarget = computed(() => {
   const path = (currentPath.value ?? props.error?.url ?? '').split(/[?#]/, 1)[0] ?? ''
   const base = app.baseURL.replace(/\/$/, '')
   const url = base && path.startsWith(`${base}/`) ? path.slice(base.length) : path
-  const formerLocale = /^\/(?:ru|es)(?=\/|$)/
-  const englishPath = url.replace(formerLocale, '')
-  const normalized = `${englishPath.replace(/\/$/, '')}/`
-  if (formerLocale.test(url)) {
+  const formerLocale = /^\/(?:ru|es|en)(?=\/|$)/
+  const plainPath = url.replace(formerLocale, '')
+  const normalized = `${plainPath.replace(/\/$/, '')}/`
+  if (url.startsWith('/ru/')) {
     const current = [
       '/',
       '/license/',
@@ -36,7 +41,7 @@ const legacyTarget = computed(() => {
     const notes = normalized.match(/^\/docs\/release-notes\/(?:([^/]+)\/)?$/)
     if (notes && isReleaseVersion(notes[1], releasePublications)) return normalized
   }
-  const match = englishPath.match(/^\/(cli|mcp|modules|external|releases)(?:\/([^/]+))?\/?$/)
+  const match = plainPath.match(/^\/(cli|mcp|modules|external|releases)(?:\/([^/]+))?\/?$/)
   if (!match?.[1]) return null
   const slugs: Record<string, string> = {
     cli: 'cli',
@@ -64,7 +69,7 @@ onMounted(() => {
         :description="legacyTarget ? messages.error.redirect : messages.error.description"
         illustration="project-folder"
       >
-        <NuxtLink class="button" :to="legacyTarget ?? '/'"
+        <NuxtLink class="button" :to="legacyTarget ?? local('/')"
           >{{ legacyTarget ? messages.docs.label : messages.error.back }} <SiteIcon name="arrow"
         /></NuxtLink>
       </PageIntro>

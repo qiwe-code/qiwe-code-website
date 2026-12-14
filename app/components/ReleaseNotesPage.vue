@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { messages, repository, siteURL } from '~/i18n'
-import { categories, publicReleaseNotes, releaseItemLabel, releaseNotesPath } from '~/release-notes'
+import { useSite, repository } from '~/i18n'
+import { categories, publicReleaseNotes, releaseItemLabel } from '~/release-notes'
+const { messages, releaseNotesPath, canonical, locale } = useSite()
 
 const route = useRoute()
 const config = useRuntimeConfig()
@@ -22,7 +23,6 @@ const notes = computed(() =>
       .filter((section) => section.items.length > 0),
   })),
 )
-const canonical = computed(() => new URL(releaseNotesPath(version.value).slice(1), siteURL).href)
 const title = computed(() =>
   version.value
     ? `${version.value === 'unreleased' ? messages.releaseNotes.upcoming : version.value} — ${messages.releaseNotes.metaTitle}`
@@ -35,8 +35,16 @@ const heading = computed(() =>
       : `QIWE Code ${version.value}`
     : messages.releaseNotes.title,
 )
+const description = computed(() => {
+  const first = notes.value[0]?.items[0]
+  if (!version.value || !first) return messages.releaseNotes.description
+  const summary = releaseItemLabel(first, locale)
+  const excerpt =
+    summary.length > 145 ? summary.slice(0, 145).replace(/\s+\S*$/, '') + '…' : summary
+  return heading.value + ' — ' + excerpt
+})
 function publishedDate(value: string) {
-  return new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
     new Date(value),
   )
 }
@@ -51,16 +59,14 @@ function tagLabel(tag: string) {
   return system ? `${messages.releaseNotes.github} · ${system}` : messages.releaseNotes.github
 }
 useHead(() => ({
-  htmlAttrs: { lang: 'en' },
   title: title.value,
-  link: [{ rel: 'canonical', href: canonical.value }],
 }))
 useSeoMeta({
-  description: () => messages.releaseNotes.description,
+  description: () => description.value,
   ogTitle: () => title.value,
-  ogDescription: () => messages.releaseNotes.description,
+  ogDescription: () => description.value,
   ogType: 'website',
-  ogUrl: () => canonical.value,
+  ogUrl: canonical,
 })
 </script>
 
@@ -119,7 +125,9 @@ useSeoMeta({
                 messages.releaseNotes.categories[section.category]
               }}</component>
               <ul>
-                <li v-for="item in section.items" :key="item.id">{{ releaseItemLabel(item) }}</li>
+                <li v-for="item in section.items" :key="item.id">
+                  {{ releaseItemLabel(item, locale) }}
+                </li>
               </ul>
             </section>
           </div>

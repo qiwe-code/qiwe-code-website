@@ -1,12 +1,7 @@
 <script setup lang="ts">
-import { messages, roadmapPath, siteURL } from '~/i18n'
+import { useSite } from '~/i18n'
+const { messages } = useSite()
 
-const canonical = new URL(roadmapPath.slice(1), siteURL).href
-
-useHead(() => ({
-  htmlAttrs: { lang: 'en' },
-  link: [{ rel: 'canonical', href: canonical }],
-}))
 useSeoMeta({
   title: () => `${messages.roadmap.nav} · QIWE Code`,
   description: () => messages.roadmap.description,

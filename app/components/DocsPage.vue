@@ -1,22 +1,21 @@
 <script setup lang="ts">
+import { useSite } from '~/i18n'
+import { sections, relatedDocs } from '~/discovery'
 import type { DocsSlug } from '~/docs'
-import { messages, docsPath, siteURL } from '~/i18n'
+const { messages, docsPath, canonical, local } = useSite()
 
 const props = defineProps<{ slug: DocsSlug }>()
 
 const page = computed(() => messages.docs.pages[props.slug])
-const canonical = computed(() => new URL(docsPath(props.slug).slice(1), siteURL).href)
 useHead(() => ({
-  htmlAttrs: { lang: 'en' },
   title: page.value.metaTitle,
-  link: [{ rel: 'canonical', href: canonical.value }],
 }))
 useSeoMeta({
   description: () => page.value.description,
   ogTitle: () => page.value.metaTitle,
   ogDescription: () => page.value.description,
   ogType: 'website',
-  ogUrl: () => canonical.value,
+  ogUrl: canonical,
 })
 </script>
 
@@ -61,11 +60,20 @@ useSeoMeta({
             v-for="(link, lIndex) in section.links"
             :key="lIndex"
             class="text-link"
-            :to="link.page ? docsPath(link.page) : link.href"
+            :to="link.page ? docsPath(link.page) : link.href && local(link.href)"
             >{{ link.text }} <SiteIcon name="arrow"
           /></NuxtLink>
         </div>
       </section>
+      <div class="docs-links">
+        <NuxtLink
+          v-for="key in sections.features.filter((k) => relatedDocs[k] === slug)"
+          :key="key"
+          class="text-link"
+          :to="local('/features/' + key + '/')"
+          >{{ messages.articles[key].title }} <SiteIcon name="arrow"
+        /></NuxtLink>
+      </div>
     </article>
   </DocsLayout>
 </template>

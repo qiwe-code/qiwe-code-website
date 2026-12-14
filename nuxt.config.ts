@@ -1,5 +1,6 @@
 import { releases as records } from './.data/editor.json'
-import { docsSlugs } from './app/docs'
+import { locales } from './app/locales'
+import { siteRoutes } from './app/site-routes'
 import { installerFor } from './app/installer'
 import { publicReleaseNotes } from './app/release-notes'
 
@@ -67,7 +68,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-11-09',
   devtools: { enabled: false },
   modules: ['@nuxt/eslint'],
-  css: ['~/assets/main.css'],
+  css: ['~/assets/main.css', '~/assets/landing.css', '~/assets/docs.css'],
   app: {
     head: {
       script: [
@@ -118,17 +119,25 @@ export default defineNuxtConfig({
       ],
     },
   },
+  hooks: {
+    'pages:extend'(pages) {
+      // Aliases share route identity. Distinct records allow a language-only navigation.
+      const originals = [...pages]
+      for (const language of locales) {
+        if (language === 'ru') continue
+        for (const page of originals) {
+          pages.push({
+            ...page,
+            name: language + '-' + page.name,
+            path: '/' + language + page.path,
+          })
+        }
+      }
+    },
+  },
   nitro: {
     prerender: {
-      routes: [
-        '/',
-        '/docs/',
-        ...docsSlugs.map((slug) => `/docs/${slug}/`),
-        '/docs/release-notes/',
-        ...releaseNotes.map((release) => `/docs/release-notes/${release.version}/`),
-        '/license/',
-        '/roadmap/',
-      ],
+      routes: ['/sitemap.xml', ...siteRoutes(releaseNotes.map((note) => note.version))],
       failOnError: true,
     },
   },

@@ -1,14 +1,15 @@
 <script setup lang="ts">
+import { useSite } from '~/i18n'
 import type { Messages } from '~/i18n'
-import { releaseNotesPath } from '~/release-notes'
 import {
   detectPlatform,
   type DetectedPlatform,
   type DesktopSystem,
   type DesktopArchitecture,
 } from '~/utils/platform'
+const { releaseNotesPath } = useSite()
 
-defineProps<{ messages: Messages }>()
+const props = defineProps<{ messages: Messages; system?: string }>()
 const release = useRuntimeConfig().public.downloadRelease
 const downloads = release.downloads as Record<string, string>
 const hasPreviousName = Object.values(downloads).some((url) =>
@@ -54,7 +55,11 @@ const platforms = [
 
 const detected = shallowRef<DetectedPlatform>({ system: undefined, architecture: undefined })
 const orderedPlatforms = computed(() =>
-  detected.value.system === 'windows' ? [platforms[1], platforms[0], platforms[2]] : platforms,
+  props.system
+    ? platforms.filter((p) => p.id === props.system)
+    : detected.value.system === 'windows'
+      ? [platforms[1], platforms[0], platforms[2]]
+      : platforms,
 )
 function availableFiles(platform: (typeof platforms)[number]) {
   return platform.files.filter((file) => Boolean(downloads[file.slug]))
@@ -115,7 +120,11 @@ onMounted(async () => {
       <p class="section-description">{{ messages.download.description }}</p>
       <p v-if="hasPreviousName" class="previous-name">{{ messages.download.previousName }}</p>
     </ScrollReveal>
-    <div class="platform-list" :aria-label="messages.download.architecture">
+    <div
+      class="platform-list"
+      :class="{ single: system }"
+      :aria-label="messages.download.architecture"
+    >
       <ScrollReveal
         v-for="(platform, index) in orderedPlatforms"
         :key="platform.name"
@@ -183,7 +192,7 @@ onMounted(async () => {
 }
 .previous-name {
   margin: 8px auto 0;
-  color: #e5f0ff;
+  color: inherit;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -218,8 +227,8 @@ onMounted(async () => {
   grid-column: 1 / -1;
 }
 .platform-detected {
-  background: #242a1e;
-  border-color: #7a8969;
+  background: #e6f0ff;
+  border-color: #a4c9ff;
 }
 .platform-top {
   display: flex;
@@ -232,7 +241,7 @@ onMounted(async () => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: #d1dfc2;
+  color: #194f99;
   font-size: 10px;
   white-space: nowrap;
 }
@@ -276,8 +285,8 @@ onMounted(async () => {
 }
 .platform-downloads .download-priority {
   color: #181b15;
-  background: #e7ebdf;
-  border-color: #e7ebdf;
+  background: #ffb559;
+  border-color: #ffb559;
   font-weight: 550;
 }
 .platform-downloads .download-priority:hover {
@@ -322,5 +331,9 @@ onMounted(async () => {
   .platform p {
     margin: 0 0 18px;
   }
+}
+.platform-list.single {
+  grid-template-columns: minmax(0, 460px);
+  justify-content: center;
 }
 </style>

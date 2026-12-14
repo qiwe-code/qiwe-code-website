@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "QIWE Code — A native code editor",
+    "title": "QIWE Code — Native code editor with Git and terminal",
     "description": "Edit code, organize projects, and review Git changes in one native workspace. With a terminal, pipelines, and optional modules."
   },
   "nav": {
@@ -12,7 +12,8 @@
     "home": "QIWE Code home",
     "docs": "Documentation",
     "primary": "Main navigation",
-    "menu": "Navigation menu"
+    "menu": "Navigation menu",
+    "locale": "Site language"
   },
   "hero": {
     "release": "Release notes",
@@ -141,12 +142,30 @@
     "primaryTitle": "Programming languages",
     "description": "When you open a project file, QIWE Code suggests matching language packages you haven’t installed.",
     "primary": [
-      { "name": "Rust", "extension": ".rs" },
-      { "name": "Go", "extension": ".go" },
-      { "name": "TypeScript", "extension": ".ts" },
-      { "name": "Python", "extension": ".py" },
-      { "name": "JavaScript", "extension": ".js" },
-      { "name": "PHP", "extension": ".php" }
+      {
+        "name": "Rust",
+        "extension": ".rs"
+      },
+      {
+        "name": "Go",
+        "extension": ".go"
+      },
+      {
+        "name": "TypeScript",
+        "extension": ".ts"
+      },
+      {
+        "name": "Python",
+        "extension": ".py"
+      },
+      {
+        "name": "JavaScript",
+        "extension": ".js"
+      },
+      {
+        "name": "PHP",
+        "extension": ".php"
+      }
     ],
     "groups": [
       {
@@ -179,8 +198,14 @@
           "Tailwind CSS"
         ]
       },
-      { "title": "Backend frameworks", "items": ["Django", "Laravel", "Symfony"] },
-      { "title": "Code tools", "items": ["ESLint", "Stylelint", "Phpactor", "PHPantom", "Psalm"] }
+      {
+        "title": "Backend frameworks",
+        "items": ["Django", "Laravel", "Symfony"]
+      },
+      {
+        "title": "Code tools",
+        "items": ["ESLint", "Stylelint", "Phpactor", "PHPantom", "Psalm"]
+      }
     ]
   },
   "download": {
@@ -214,7 +239,7 @@
       },
       {
         "question": "Which interface languages can I use?",
-        "answer": "The application supports English, Russian, and Spanish. This website uses English."
+        "answer": "Both the editor and website support Russian, English and Spanish."
       },
       {
         "question": "How are my changes saved?",
@@ -321,7 +346,11 @@
               "Verify interface changes in a local application run. Tell reviewers which platforms you checked.",
               "Update all three language catalogs when interface text changes. Follow the release-note rules when preparing the commit."
             ],
-            "codes": [{ "text": "make check\nmake build" }],
+            "codes": [
+              {
+                "text": "make check\nmake build"
+              }
+            ],
             "links": [
               {
                 "text": "Editor requirements",
@@ -348,7 +377,10 @@
                 "text": "Website repository and checks",
                 "href": "https://github.com/qiwe-code/qiwe-code-website#local-development"
               },
-              { "text": "Package authors", "page": "package-authors" }
+              {
+                "text": "Package authors",
+                "page": "package-authors"
+              }
             ]
           }
         ]
@@ -586,7 +618,7 @@
       "git": {
         "label": "Git",
         "title": "Git",
-        "metaTitle": "Git — QIWE Code",
+        "metaTitle": "Manage Git branches and commits — QIWE Code",
         "description": "Browse branches and commits, compare file versions, and manage branches across repositories.",
         "intro": "The Git module shows project history beside your source files.",
         "sections": [
@@ -646,7 +678,7 @@
       "pipelines": {
         "label": "Pipelines",
         "title": "Pipelines",
-        "metaTitle": "Pipelines — QIWE Code",
+        "metaTitle": "Manage GitHub Actions and GitLab jobs — QIWE Code",
         "description": "Connect GitHub Actions or GitLab and follow runs, stages, and jobs beside your project.",
         "intro": "The Pipelines module shows CI runs beside the project they belong to.",
         "sections": [
@@ -737,7 +769,7 @@
       "deployment": {
         "label": "Deployment",
         "title": "Deployment",
-        "metaTitle": "Deployment — QIWE Code",
+        "metaTitle": "Configure SFTP, FTP and FTPS — QIWE Code",
         "description": "Connect through SFTP, FTP, or FTPS, compare server files, and upload or download changes.",
         "intro": "The Deployment module transfers project files between your computer and a server. Transfers stay manual.",
         "sections": [
@@ -1847,6 +1879,167 @@
           }
         ]
       }
+    }
+  },
+  "stages": ["Build", "Test", "Deploy"],
+  "explore": {
+    "example": "Try it",
+    "source": "Documentation",
+    "more": "Related reading",
+    "all": "All features",
+    "start": "First steps",
+    "compare": "Workflow",
+    "steps": "Steps",
+    "blog": "How it works"
+  },
+  "sections": {
+    "features": {
+      "title": "Editor features",
+      "description": "Bring projects together in one window. Review Git changes, run tests and compare files with a server."
+    },
+    "download": {
+      "title": "Download QIWE Code",
+      "description": "Choose your system and processor. Each platform page includes packages and first launch instructions."
+    },
+    "compare": {
+      "title": "Compare code editors",
+      "description": "Compare editors on a specific task. Explore Git workflows, project organization and server access."
+    },
+    "guides": {
+      "title": "Practical guides",
+      "description": "Work through real tasks step by step. Start with a file, its history or a failed run."
+    },
+    "blog": {
+      "title": "Developer blog",
+      "description": "Explore how QIWE Code works and how editor changes reach public releases."
+    }
+  },
+  "articles": {
+    "git": {
+      "title": "Git history and file comparison",
+      "description": "Trace a function across commits. Open the branch graph next to your code and compare two file versions.",
+      "body": "Select a branch and the commit before a release. Find the file in the changes and fold unchanged lines. Copy the commit hash for a teammate.",
+      "question": "Do I need GitHub access?",
+      "answer": "Local history only needs a repository on disk. Open its folder as a project."
+    },
+    "sftp": {
+      "title": "Code editor with SFTP, FTP and FTPS",
+      "description": "Compare a local file with its server copy before uploading. Keep separate profiles for staging and production.",
+      "body": "In the staging profile, map dist to the site directory. Exclude temporary files. Compare index.html and upload just that file.",
+      "question": "Where does a remote tab save changes?",
+      "answer": "The tab saves to the original server. Start local uploads separately."
+    },
+    "terminal": {
+      "title": "Integrated project terminal",
+      "description": "Open a shell in the project directory. Leave a process in a tab while you return to the editor.",
+      "body": "For a Rust project, run cargo test in one tab. Check git status in another. Collapse the panel with the minus button.",
+      "question": "Does hiding the panel stop a process?",
+      "answer": "No. A hidden session keeps running. Disabling the module ends its sessions."
+    },
+    "gitlab-pipelines": {
+      "title": "GitLab CI/CD pipelines on your desktop",
+      "description": "Inspect GitLab pipeline stages and locate a failed job. Start manual jobs from the project window.",
+      "body": "Connect GitLab and select a run for your branch. Expand the test stage. Once the cause is resolved, retry the specific job.",
+      "question": "Where can I supply variables?",
+      "answer": "Enter variables on the GitLab website. Track the resulting run in the editor."
+    },
+    "github-actions": {
+      "title": "GitHub Actions in your desktop editor",
+      "description": "Check GitHub Actions jobs alongside code. Inspect run status and rerun a job with its dependent jobs.",
+      "body": "Sign in to GitHub with the device code. Find the run after your commit. Check test results before rerunning a build.",
+      "question": "What does stopping the pipeline cancel?",
+      "answer": "Stopping cancels the whole run. Check the other jobs first, especially package publishing."
+    },
+    "workspaces": {
+      "title": "Multiple projects in one workspace",
+      "description": "Group repositories by task or team. Keep existing folders in their original locations.",
+      "body": "Create a website space. Add the frontend, API and documentation folders. Pin the main project and switch repositories in the header.",
+      "question": "What happens if I remove a project?",
+      "answer": "The editor removes the entry from the list. The folder and files stay on disk."
+    },
+    "mcp": {
+      "title": "Code editor with an MCP server",
+      "description": "Connect an AI assistant to the workspace through Model Context Protocol. Ask about project files, Git history or CI runs.",
+      "body": "Configure the client with the path to qiwe and the --mcp argument. Ask for the active project, current branch and changed files.",
+      "question": "Can the assistant edit files?",
+      "answer": "Yes. The write_file tool needs the revision token from read_file. The server rejects the write if the file has changed."
+    },
+    "macos": {
+      "title": "Code editor for macOS",
+      "description": "Download QIWE Code for Mac with Apple Silicon or Intel. Open the DMG for your processor.",
+      "body": "Drag the app to Applications. Open the editor, add a project and press Shift+Command+F to search in files.",
+      "question": "Which image should I use?",
+      "answer": "Open About This Mac. Choose Apple Silicon for an Apple M-series chip. Choose Intel for an Intel processor."
+    },
+    "windows": {
+      "title": "Code editor for Windows",
+      "description": "Download the Windows x64 or x86 installer for QIWE Code. Install the editor for your user account.",
+      "body": "Run the setup.exe for your architecture. Create a space after installation, add a folder and press Ctrl+Shift+F to search.",
+      "question": "How do I check the architecture?",
+      "answer": "Check System → About in Windows Settings. On Intel or AMD choose x64 for 64-bit Windows or x86 for 32-bit Windows."
+    },
+    "linux": {
+      "title": "Code editor for Linux",
+      "description": "Choose a QIWE Code package for Linux on Intel or AMD. Check available formats for your architecture.",
+      "body": "For x86_64 choose x64. Extract the tar.gz into a separate directory and launch the editor. Add a local repository and check Git history.",
+      "question": "Do I need a deb package?",
+      "answer": "No. The tar.gz archive covers x64 and x86. Availability of deb and AppImage depends on the release."
+    },
+    "vscode": {
+      "title": "A VS Code alternative for Git workflows",
+      "description": "Compare change review in VS Code and QIWE Code on the same repository before a commit.",
+      "body": "Open Source Control in VS Code. Built-in Git support lets you review changes and create a commit. In QIWE Code, select the repository in the header. Open a changed file and compare it in one or two columns.",
+      "question": "What should I test before switching?",
+      "answer": "Try a project with two repositories. Compare branch selection, commit lookup and build checks. Verify the language packages you need separately."
+    },
+    "sublime-text": {
+      "title": "Sublime Text vs QIWE Code for multiple projects",
+      "description": "Looking for a Sublime Text alternative for several folders? Compare Sublime Text project files with QIWE Code spaces.",
+      "body": "Sublime Text separates the project definition in .sublime-project from personal state in .sublime-workspace. In QIWE Code, create a named space. Add your app and documentation folders and pin the main one.",
+      "question": "Which workflow fits my team?",
+      "answer": "For a shared project definition in Git, explore .sublime-project. For a personal collection of local repositories, try a QIWE Code space."
+    },
+    "zed": {
+      "title": "Zed vs QIWE Code for remote files",
+      "description": "Considering a Zed alternative? First decide where the terminal and project tools should run.",
+      "body": "Zed connects to a remote Zed server over SSH. Its terminal, tasks and language servers run remotely. In QIWE Code, map a local folder to an SFTP server. Compare a file and upload selected changes.",
+      "question": "Where do commands run?",
+      "answer": "For a remote project terminal, explore SSH in Zed. The QIWE Code local project terminal stays on your computer during SFTP connections."
+    },
+    "remote-files": {
+      "title": "How to edit a remote file over SFTP",
+      "description": "Correct a line on a staging site and check that the right server received the change.",
+      "body": "Open Deployment → Servers. Create an SFTP connection and verify the host fingerprint with your administrator. Test the connection. Select the staging server for your project. Open index.html from the server panel and correct a typo. After saving, reopen the remote file and verify the line.",
+      "question": "What if someone else edited the file?",
+      "answer": "The editor pauses autosave. Keep a copy of your draft, review the current server version and reapply only the lines you need."
+    },
+    "file-history": {
+      "title": "How to find a file change in Git history",
+      "description": "Find the commit that changed a setting and share its identifier without using the command line.",
+      "body": "Select the repository in the project header. Filter the graph to the release branch. Review commits between the last working version and the first failure. Open the settings file in each candidate commit. Fold unchanged lines and locate the value change. Click the hash beside the commit title.",
+      "question": "Why is the comparison read-only?",
+      "answer": "The comparison shows snapshots. Open the current file in the project tree and make your edit there."
+    },
+    "failed-pipeline": {
+      "title": "How to investigate a failed GitLab CI job",
+      "description": "Find the stage where a pipeline stopped and decide whether to retry the job.",
+      "body": "Open Pipelines and connect your GitLab account. Select your repository and branch run. Expand the first failed stage. Note the job name and read its log in GitLab. If a service timed out, check its availability before retrying.",
+      "question": "What if the code caused the failure?",
+      "answer": "Reproduce the test command in the project terminal. Fix the code, verify the test and push a new commit. Find the new run in the list."
+    },
+    "rust-editor": {
+      "title": "Inside a native code editor built with Rust",
+      "description": "Looking for a lightweight code editor? Explore how QIWE Code handles large files and tabs.",
+      "body": "We build the editor in Rust with Iced for the interface. The editor opens large files in parts. Try opening a build log and jumping to the line from an error message. Closing a tab frees memory. The 16 MiB limit applies only to prepared documents. Total memory use depends on your workload.",
+      "question": "How can I compare memory use?",
+      "answer": "Use the same revision and files. Record editor versions and enabled modules. Measure memory after launch, after opening files and after closing tabs. Repeat several times."
+    },
+    "release-notes": {
+      "title": "How we publish release notes",
+      "description": "Follow a change from its description in the repository to a QIWE Code release page.",
+      "body": "We describe each change in three languages in the editor repository. The website build matches entries to GitHub releases. It checks the publication date for prepared versions. It then generates three pages with the same version number. Switch languages on a release page and compare section headings.",
+      "question": "Why might download versions differ?",
+      "answer": "The site checks each platform’s installers separately. If a set is incomplete, it offers the previous compatible release for that platform."
     }
   }
 }

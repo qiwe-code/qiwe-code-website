@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { roadmapPath, type Messages } from '~/i18n'
-import { publicReleaseNotes, releaseItemLabel, releaseNotesPath } from '~/release-notes'
+import { useSite } from '~/i18n'
+import type { Messages } from '~/i18n'
+import { publicReleaseNotes, releaseItemLabel } from '~/release-notes'
+const { roadmapPath, releaseNotesPath, locale } = useSite()
 
 const { messages, preview = false } = defineProps<{
   messages: Messages
@@ -13,7 +15,7 @@ const plans = computed(() => {
   return preview ? tracks.slice(0, 2) : tracks
 })
 const releases = computed(() => {
-  const format = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' })
+  const format = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' })
   return publicReleaseNotes(publications)
     .filter((release) => release.status === 'released' && release.publishedAt)
     .sort((left, right) => right.publishedAt!.localeCompare(left.publishedAt!))
@@ -94,7 +96,7 @@ const releases = computed(() => {
             </div>
             <ul class="roadmap-highlights">
               <li v-for="item in release.highlights" :key="item.id">
-                {{ releaseItemLabel(item) }}
+                {{ releaseItemLabel(item, locale) }}
               </li>
             </ul>
           </li>

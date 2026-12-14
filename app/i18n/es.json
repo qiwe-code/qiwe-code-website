@@ -1,0 +1,2039 @@
+{
+  "meta": {
+    "title": "QIWE Code — editor de código con Git y terminal",
+    "description": "Edita código, compara versiones en Git y sigue las ejecuciones de GitHub Actions y GitLab en macOS, Windows y Linux."
+  },
+  "nav": {
+    "features": "Funciones",
+    "workflow": "Flujo de trabajo",
+    "languages": "Lenguajes",
+    "download": "Descargar",
+    "skip": "Saltar al contenido",
+    "home": "Inicio de QIWE Code",
+    "docs": "Documentación",
+    "primary": "Navegación principal",
+    "menu": "Menú de navegación",
+    "locale": "Idioma del sitio"
+  },
+  "hero": {
+    "release": "Novedades",
+    "title": "Tu código.\nUn solo espacio.",
+    "description": "Un editor de código nativo con Git, terminal y herramientas para tus proyectos.",
+    "download": "Descargar QIWE Code",
+    "source": "Explorar el editor",
+    "platforms": "Para macOS, Windows y Linux."
+  },
+  "preview": {
+    "label": "Explorar el espacio de trabajo",
+    "workspace": "Editor",
+    "search": "Buscar en el proyecto",
+    "history": "Historial de Git",
+    "comparison": "Cambios",
+    "settings": "Ajustes del editor",
+    "caption": "QIWE Code con datos de ejemplo.",
+    "altWorkspace": "Editor de QIWE Code con resaltado de sintaxis, números de línea, pestañas y árbol de archivos.",
+    "altSearch": "Resultados de búsqueda con rutas de archivos y vista previa del código.",
+    "altHistory": "Ramas y commits en el historial de Git.",
+    "altComparison": "Dos versiones del archivo en paralelo con las líneas modificadas resaltadas.",
+    "altSettings": "Ajustes de tamaño de letra, interlineado y números de línea."
+  },
+  "features": {
+    "title": "Herramientas para tu proyecto",
+    "description": "Desde la primera edición hasta el despliegue en un mismo espacio.",
+    "items": [
+      {
+        "title": "Edita tu código",
+        "description": "Usa el resaltado de sintaxis, los números de línea y la opción de deshacer. El editor guarda los cambios automáticamente.",
+        "icon": "code"
+      },
+      {
+        "title": "Organiza tus espacios",
+        "description": "Agrupa proyectos por equipo o tarea. Cambia de espacio y conserva juntos los archivos y las herramientas de cada proyecto.",
+        "icon": "spaces"
+      },
+      {
+        "title": "Revisa cambios en Git",
+        "description": "Explora ramas y commits. Compara versiones en paralelo y gestiona cambios en los repositorios del proyecto.",
+        "icon": "branch"
+      },
+      {
+        "title": "Abre el terminal",
+        "description": "Ejecuta comandos desde el terminal del proyecto y contrae el panel al terminar.",
+        "icon": "terminal"
+      },
+      {
+        "title": "Sigue las ejecuciones",
+        "description": "Conecta GitHub Actions o GitLab. Consulta ejecuciones, etapas y tareas desde el proyecto.",
+        "icon": "pipeline"
+      },
+      {
+        "title": "Publica en el servidor",
+        "description": "Conecta por SFTP, FTP o FTPS. Asocia carpetas, excluye rutas y elige un perfil de despliegue para cada proyecto.",
+        "icon": "server"
+      }
+    ]
+  },
+  "workflow": {
+    "title": "De la carpeta al commit",
+    "description": "Selecciona un paso para verlo en QIWE Code.",
+    "items": [
+      {
+        "title": "Busca un archivo",
+        "description": "Abre la carpeta del proyecto y busca un texto. Selecciona una coincidencia para abrir el archivo.",
+        "view": "Búsqueda en el proyecto"
+      },
+      {
+        "title": "Edita con guardado automático",
+        "description": "Escribe y deshaz cambios. El editor guarda automáticamente los archivos locales.",
+        "view": "Editor de código"
+      },
+      {
+        "title": "Revisa los cambios en Git",
+        "description": "Compara versiones en paralelo o en una columna. Pliega las líneas sin cambios y consulta el historial de commits.",
+        "view": "Comparación en paralelo"
+      }
+    ],
+    "caption": "Dos versiones de un archivo en paralelo."
+  },
+  "local": {
+    "title": "Personaliza tus\nherramientas",
+    "description": "Abre la tienda de paquetes en los ajustes para añadir lenguajes, temas y módulos.",
+    "points": [
+      "Instala los lenguajes del proyecto",
+      "Elige temas para los modos claro y oscuro",
+      "Activa los módulos que utilices"
+    ],
+    "note": "Elige qué herramientas mostrar en tus proyectos.",
+    "folderLabel": "Tu equipo",
+    "spaceLabel": "Tu espacio",
+    "projectLabel": "Proyectos",
+    "codeLabel": "Código fuente",
+    "historyLabel": "Historial de Git",
+    "link": "Explorar la tienda de paquetes"
+  },
+  "roadmap": {
+    "nav": "Planes",
+    "title": "Próximos pasos",
+    "description": "Descubre qué ofrece QIWE Code y qué nos gustaría añadir.",
+    "shipped": "Publicado",
+    "planned": "Propuestas",
+    "recent": "Últimas versiones",
+    "full": "Ver todos los planes",
+    "tracks": {
+      "certification": {
+        "title": "Distribución",
+        "next": "Certificación para macOS y Windows",
+        "detail": "Queremos firmar las compilaciones y completar las comprobaciones de cada plataforma para distribuir QIWE Code."
+      },
+      "pipelines": {
+        "title": "Pipelines",
+        "next": "Mejorar la versión beta de pipelines",
+        "detail": "Queremos facilitar el seguimiento de ejecuciones, el diagnóstico de errores y la repetición de tareas."
+      }
+    }
+  },
+  "contributing": {
+    "title": "Colabora con QIWE Code",
+    "description": "Informa de un error, propone una función o mejora la documentación. La guía explica cómo preparar una solicitud de cambios.",
+    "link": "Guía de colaboración"
+  },
+  "languages": {
+    "title": "Lenguajes compatibles",
+    "primaryTitle": "Lenguajes de programación",
+    "description": "Al abrir un archivo, QIWE Code sugiere los paquetes de lenguaje que aún no tienes.",
+    "primary": [
+      {
+        "name": "Rust",
+        "extension": ".rs"
+      },
+      {
+        "name": "Go",
+        "extension": ".go"
+      },
+      {
+        "name": "TypeScript",
+        "extension": ".ts"
+      },
+      {
+        "name": "Python",
+        "extension": ".py"
+      },
+      {
+        "name": "JavaScript",
+        "extension": ".js"
+      },
+      {
+        "name": "PHP",
+        "extension": ".php"
+      }
+    ],
+    "groups": [
+      {
+        "title": "Web y móviles",
+        "items": [
+          "Angular",
+          "Astro",
+          "Next.js",
+          "Nuxt",
+          "React",
+          "React Native",
+          "React Native Unistyles",
+          "Svelte",
+          "SvelteKit",
+          "Vue"
+        ]
+      },
+      {
+        "title": "Hojas de estilo",
+        "items": [
+          "CSS",
+          "CSS Modules",
+          "Emotion",
+          "Less",
+          "PostCSS",
+          "Sass",
+          "SCSS",
+          "styled-components",
+          "Stylus",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "title": "Frameworks de servidor",
+        "items": ["Django", "Laravel", "Symfony"]
+      },
+      {
+        "title": "Herramientas de código",
+        "items": ["ESLint", "Stylelint", "Phpactor", "PHPantom", "Psalm"]
+      }
+    ]
+  },
+  "download": {
+    "title": "Descargar QIWE Code",
+    "description": "Elige un instalador para tu equipo.",
+    "mac": "Apple Silicon e Intel",
+    "windows": "64 y 32 bits",
+    "linux": "64 y 32 bits",
+    "download": "Descargar",
+    "release": "Novedades",
+    "early": "Código abierto en desarrollo activo.",
+    "architecture": "Elige tu plataforma",
+    "detected": "Tu sistema",
+    "armUnavailable": "Estos paquetes admiten procesadores Intel y AMD. Consulta otras opciones en las versiones publicadas.",
+    "previousName": "Los instaladores iwe-code muestran el nombre anterior, IWE Code."
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "items": [
+      {
+        "question": "¿Puedo editar código?",
+        "answer": "Sí. Puedes editar con resaltado de sintaxis, deshacer y guardado automático. Las revisiones y comparaciones de Git son de solo lectura."
+      },
+      {
+        "question": "¿Debo mover mis proyectos?",
+        "answer": "No. Añade carpetas locales al espacio. QIWE Code conserva su estructura."
+      },
+      {
+        "question": "¿Necesito una cuenta de GitHub?",
+        "answer": "Los proyectos locales y el historial de Git funcionan sin iniciar sesión. Conecta tu cuenta para ejecuciones privadas y acciones."
+      },
+      {
+        "question": "¿Qué idiomas admite la interfaz?",
+        "answer": "El editor y el sitio están disponibles en ruso, inglés y español."
+      },
+      {
+        "question": "¿Cómo se guardan los cambios?",
+        "answer": "El editor guarda el texto tras una pausa breve. Si falla, conserva el borrador y muestra un error."
+      },
+      {
+        "question": "¿Puedo desactivar módulos?",
+        "answer": "Sí. Git, pipelines, despliegue y terminal están activos por defecto. Puedes desactivarlos por separado en los ajustes."
+      }
+    ]
+  },
+  "footer": {
+    "description": "Código, proyectos y herramientas en un solo espacio.",
+    "developer": "Desarrollo",
+    "source": "Código fuente",
+    "releases": "Versiones"
+  },
+  "error": {
+    "metaTitle": "Página no encontrada — QIWE Code",
+    "title": "Página no disponible",
+    "description": "Vuelve al sitio de QIWE Code para continuar.",
+    "back": "Volver al inicio",
+    "redirect": "Trasladamos esta página a la documentación."
+  },
+  "releaseNotes": {
+    "label": "Novedades",
+    "title": "Historial de versiones",
+    "metaTitle": "Historial de versiones — QIWE Code",
+    "description": "Consulta versiones públicas y de desarrollo. Descubre las funciones, mejoras y correcciones de cada versión.",
+    "allVersions": "Todas las versiones",
+    "versions": "Versiones",
+    "upcoming": "Próximamente",
+    "preview": "Aún no publicamos estos cambios. La lista puede cambiar.",
+    "github": "Versión en GitHub",
+    "changes": "Ver cambios",
+    "status": {
+      "released": "Publicada",
+      "development": "En desarrollo",
+      "prepared": "Versión preliminar"
+    },
+    "categories": {
+      "added": "Novedades",
+      "changed": "Mejoras",
+      "fixed": "Correcciones",
+      "maintenance": "Mantenimiento"
+    }
+  },
+  "license": {
+    "label": "Licencia",
+    "title": "Licencia Apache 2.0",
+    "metaTitle": "Licencia — QIWE Code",
+    "description": "Distribuimos QIWE Code bajo la licencia Apache 2.0. A continuación encontrarás el texto original.",
+    "fullText": "Texto completo de la licencia",
+    "source": "Ver la licencia en GitHub"
+  },
+  "docs": {
+    "label": "Documentación",
+    "metaTitle": "Documentación — QIWE Code",
+    "overview": {
+      "label": "Resumen",
+      "title": "Documentación del editor",
+      "description": "Guías de espacios, edición, Git, pipelines, terminal, despliegue, módulos y automatización.",
+      "intro": "Elige un tema en la barra lateral. Cada página enlaza a temas relacionados."
+    },
+    "groups": {
+      "start": "Inicio",
+      "workspace": "Espacio de trabajo",
+      "tools": "Herramientas",
+      "modules": "Módulos",
+      "automation": "Automatización",
+      "releases": "Versiones"
+    },
+    "pages": {
+      "contributing": {
+        "label": "Colaboración",
+        "title": "Colabora con QIWE Code",
+        "metaTitle": "Colaboración — QIWE Code",
+        "description": "Aprende a proponer y verificar cambios y abrir una solicitud de cambios en QIWE Code.",
+        "intro": "Aceptamos correcciones, funciones y mejoras de documentación. Empieza por un cambio fácil de reproducir.",
+        "sections": [
+          {
+            "heading": "De la idea a la solicitud",
+            "steps": [
+              "Describe el problema o la tarea. Abre una incidencia antes de implementar cambios grandes.",
+              "Si hace falta, crea una copia del repositorio. Crea una rama desde main para una sola tarea.",
+              "Publica la rama y abre una solicitud hacia main. Describe los cambios y las comprobaciones."
+            ],
+            "links": [
+              {
+                "text": "Incidencias del editor",
+                "href": "https://github.com/qiwe-code/qiwe-code/issues"
+              },
+              {
+                "text": "Proceso de desarrollo",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/rules/workflow.md"
+              }
+            ]
+          },
+          {
+            "heading": "Comprobaciones obligatorias",
+            "bullets": [
+              "Ejecuta ambos comandos en el repositorio del editor antes del commit.",
+              "Añade una prueba del comportamiento nuevo o del error corregido. Actualiza la guía.",
+              "Verifica la interfaz en la aplicación local. Indica las plataformas probadas.",
+              "Actualiza los tres catálogos de la interfaz. Sigue las reglas de notas de versión al preparar el commit."
+            ],
+            "codes": [
+              {
+                "text": "make check\nmake build"
+              }
+            ],
+            "links": [
+              {
+                "text": "Requisitos del editor",
+                "href": "https://github.com/qiwe-code/qiwe-code#requirements"
+              },
+              {
+                "text": "Reglas de notas de versión",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/rules/release-notes.md"
+              }
+            ]
+          },
+          {
+            "heading": "Cómo facilitar la revisión",
+            "bullets": [
+              "Enlaza la incidencia correspondiente. Para pequeños cambios puedes abrir la solicitud directamente.",
+              "Abre un borrador para recibir comentarios iniciales.",
+              "Adjunta una captura o grabación si facilita la revisión visual."
+            ]
+          },
+          {
+            "heading": "Colabora con el sitio o la tienda",
+            "links": [
+              {
+                "text": "Repositorio y comprobaciones del sitio",
+                "href": "https://github.com/qiwe-code/qiwe-code-website#local-development"
+              },
+              {
+                "text": "Autores de paquetes",
+                "page": "package-authors"
+              }
+            ]
+          }
+        ]
+      },
+      "getting-started": {
+        "label": "Primeros pasos",
+        "title": "Primeros pasos",
+        "metaTitle": "Primeros pasos — QIWE Code",
+        "description": "Descarga QIWE Code para macOS, Windows o Linux, crea un espacio y añade carpetas de proyectos.",
+        "intro": "QIWE Code es una aplicación nativa. Tras instalarla, reúne las carpetas de tus proyectos en tu primer espacio.",
+        "sections": [
+          {
+            "heading": "Instala la aplicación",
+            "paragraphs": [
+              "Descarga el paquete de tu sistema aquí o en las versiones de GitHub.",
+              "Hay paquetes de macOS para Apple Silicon e Intel, y de Windows y Linux para x64 y x86.",
+              "Windows ofrece un instalador por usuario y un ZIP portátil."
+            ]
+          },
+          {
+            "heading": "Crea tu primer espacio",
+            "steps": [
+              "Pulsa el signo más junto a Espacios.",
+              "Escribe el nombre del espacio.",
+              "Selecciona una o varias carpetas de proyectos.",
+              "Pulsa Crear espacio."
+            ]
+          },
+          {
+            "heading": "Ubicación de los proyectos",
+            "bullets": [
+              "QIWE Code añade las carpetas sin moverlas.",
+              "El árbol conserva la estructura de archivos.",
+              "Al quitar un proyecto del espacio, la carpeta permanece en el disco."
+            ]
+          },
+          {
+            "heading": "Guías relacionadas",
+            "links": [
+              {
+                "page": "settings",
+                "text": "Ajustes"
+              },
+              {
+                "page": "updates",
+                "text": "Actualizaciones"
+              }
+            ]
+          }
+        ]
+      },
+      "workspaces": {
+        "label": "Espacios",
+        "title": "Espacios de trabajo",
+        "metaTitle": "Espacios de trabajo — QIWE Code",
+        "description": "Organiza proyectos, cambia su orden, clona repositorios y copia rutas.",
+        "intro": "Cada espacio tiene nombre y una lista de proyectos. Cada proyecto apunta a una carpeta local.",
+        "sections": [
+          {
+            "heading": "Gestiona espacios",
+            "bullets": [
+              "Pulsa el signo más junto a Espacios.",
+              "Pasa el puntero por el nombre para ver los ajustes.",
+              "Arrastra el encabezado para cambiar el orden.",
+              "El editor recuerda el proyecto abierto y los espacios contraídos."
+            ]
+          },
+          {
+            "heading": "Gestiona proyectos",
+            "bullets": [
+              "Pulsa Añadir proyecto para elegir carpetas o clonar un repositorio.",
+              "Fija un proyecto al principio de la lista.",
+              "Arrastra un proyecto a otro espacio.",
+              "Quita el proyecto desde el menú contextual. Solo desaparece la entrada del espacio.",
+              "Al quitar el proyecto activo, el editor selecciona otro o muestra el espacio vacío."
+            ]
+          },
+          {
+            "heading": "Clona un repositorio",
+            "bullets": [
+              "Usa una URL HTTPS o SSH.",
+              "El editor sugiere una carpeta superior según los proyectos del espacio.",
+              "Modifica la ruta o elige otra carpeta antes de clonar.",
+              "Sin sugerencias, el editor propone la carpeta QIWE Code en tu directorio personal."
+            ]
+          },
+          {
+            "heading": "Copia rutas",
+            "bullets": [
+              "Haz clic derecho en un archivo o carpeta y elige Copiar.",
+              "Pasa el puntero por Copiar. Elige una ruta absoluta o relativa a la raíz del repositorio.",
+              "Los repositorios anidados usan su propia raíz."
+            ]
+          },
+          {
+            "heading": "Repositorios en el encabezado",
+            "bullets": [
+              "El encabezado muestra hasta dos repositorios con sus ramas actuales.",
+              "El resto aparece en una lista desplegable.",
+              "Selecciona un repositorio para abrir su historial de Git."
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/workspace.md"
+              }
+            ]
+          }
+        ]
+      },
+      "editing": {
+        "label": "Edición",
+        "title": "Edición de código",
+        "metaTitle": "Edición de código — QIWE Code",
+        "description": "Resaltado de sintaxis, guardado automático, pestañas, archivos grandes y búsqueda.",
+        "intro": "El editor abre archivos en pestañas, resalta la sintaxis, numera líneas y guarda los cambios.",
+        "sections": [
+          {
+            "heading": "Escribe y guarda",
+            "bullets": [
+              "El editor guarda el archivo tras una pausa breve.",
+              "Deshacer revierte los últimos cambios.",
+              "Si el guardado falla, el editor conserva el borrador y muestra un error."
+            ]
+          },
+          {
+            "heading": "Modifica colores",
+            "bullets": [
+              "Pulsa la muestra junto al valor HEX, RGB o HSL para abrir el selector.",
+              "Usa el degradado, los campos o los colores guardados del archivo.",
+              "Pulsa Aplicar para actualizar el valor del archivo."
+            ]
+          },
+          {
+            "heading": "Usa pestañas",
+            "bullets": [
+              "Las pestañas aparecen encima del código.",
+              "Activa la pestaña de vista previa en Archivos del proyecto → Comportamiento para previsualizar con un clic.",
+              "Desde la versión 1.7.4, haz doble clic en la pestaña de vista previa para mantenerla abierta.",
+              "El editor acorta nombres largos y muestra las pestañas ocultas en una lista.",
+              "Cerrar pestañas libera memoria. Los documentos preparados ocupan hasta 16 MiB."
+            ]
+          },
+          {
+            "heading": "Lee Markdown",
+            "bullets": [
+              "Elige Vista previa o En paralelo para ver el documento con formato.",
+              "Arrastra para seleccionar texto en la vista previa y usa el atajo de copiar."
+            ]
+          },
+          {
+            "heading": "Abre archivos grandes",
+            "bullets": [
+              "El editor abre archivos grandes por partes.",
+              "Usa el control del editor para ir a una línea concreta."
+            ]
+          },
+          {
+            "heading": "Busca archivos rápidamente",
+            "bullets": [
+              "Pulsa Mayús dos veces para abrir la búsqueda global.",
+              "Busca archivos por nombre en todo el espacio.",
+              "Usa Ir al archivo para abrir una ruta directamente."
+            ]
+          },
+          {
+            "heading": "Busca dentro de archivos",
+            "bullets": [
+              "Pulsa Mayús+Comando+F en macOS o Ctrl+Mayús+F en Windows y Linux para buscar en archivos.",
+              "Arrastra la esquina marcada para ajustar la ventana. Desde la versión 1.7.4 puedes mover el separador entre resultados y vista previa.",
+              "Haz doble clic en un resultado o pulsa Intro para abrir la coincidencia."
+            ]
+          },
+          {
+            "heading": "Navega por el código",
+            "bullets": [
+              "Para ir a la definición, pulsa Comando+B en macOS o Ctrl+B en Windows y Linux.",
+              "Sobre una declaración, el atajo muestra sus usos. Desde la versión 1.7.4 aparecen las rutas mientras carga la vista previa.",
+              "Desde la versión 1.7.4, el editor indica junto al cursor si no hay resultados.",
+              "Pasa el puntero sobre el subrayado para leer el mensaje. Haz clic derecho en una sugerencia para desactivar su categoría."
+            ]
+          },
+          {
+            "heading": "Vue y NestJS",
+            "paragraphs": ["Estas opciones requieren QIWE Code 1.7.4 o posterior."],
+            "bullets": [
+              "Activa el paquete Vue para recibir asistencia. El editor busca o descarga un servidor de lenguaje compatible cuando lo necesita.",
+              "Activa el paquete NestJS y el terminal. Elige Nuevo en el menú de archivo para generar código con Nest CLI del proyecto."
+            ],
+            "links": [
+              {
+                "text": "Lenguajes y frameworks",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/language-servers.md"
+              }
+            ]
+          },
+          {
+            "heading": "Compara versiones",
+            "bullets": [
+              "Compara la versión anterior y la actual en paralelo o en una columna.",
+              "Pliega las líneas sin cambios para ver las diferencias.",
+              "El editor muestra controles de comparación para cambios sin confirmar."
+            ]
+          },
+          {
+            "heading": "Personaliza los atajos",
+            "bullets": [
+              "Los ajustes incluyen atajos de código, pestañas y despliegue.",
+              "La aplicación rechaza combinaciones en conflicto."
+            ]
+          },
+          {
+            "heading": "Guías relacionadas",
+            "links": [
+              {
+                "page": "settings",
+                "text": "Ajustes"
+              }
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/workspace.md#text-editing"
+              }
+            ]
+          }
+        ]
+      },
+      "git": {
+        "label": "Git",
+        "title": "Ramas y commits de Git",
+        "metaTitle": "Gestión de ramas Git — QIWE Code",
+        "description": "Explora ramas y commits, compara versiones y gestiona ramas de varios repositorios.",
+        "intro": "El módulo Git muestra el historial junto al código.",
+        "sections": [
+          {
+            "heading": "Explora el historial",
+            "bullets": [
+              "El gráfico muestra commits, autores, fechas y referencias.",
+              "Pulsa el hash junto al título del commit para copiar el identificador completo.",
+              "Al volver a abrir el proyecto, el editor muestra el historial guardado mientras carga datos nuevos."
+            ]
+          },
+          {
+            "heading": "Gestiona ramas",
+            "bullets": [
+              "Selecciona una rama para filtrar el historial.",
+              "Mantén Comando o Ctrl para seleccionar varias ramas y carpetas.",
+              "Publica, actualiza o elimina la selección en una operación.",
+              "Al eliminar una rama, el editor avisa si otra copia de trabajo la usa."
+            ]
+          },
+          {
+            "heading": "Compara versiones de un archivo",
+            "bullets": [
+              "Selecciona un commit o un archivo con cambios sin confirmar.",
+              "Muestra los archivos en paralelo o en una columna.",
+              "Pliega las líneas sin cambios para centrarte en las diferencias."
+            ]
+          },
+          {
+            "heading": "Consulta cambios pendientes",
+            "bullets": [
+              "El editor muestra archivos con cambios pendientes por repositorio.",
+              "Un indicador señala cambios pendientes en la lista de proyectos.",
+              "La barra inferior indica el progreso de Git."
+            ]
+          },
+          {
+            "heading": "Guías relacionadas",
+            "links": [
+              {
+                "page": "accounts",
+                "text": "Cuentas de servicios"
+              }
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/git-actions.md"
+              }
+            ]
+          }
+        ]
+      },
+      "pipelines": {
+        "label": "Pipelines",
+        "title": "Pipelines de GitHub y GitLab",
+        "metaTitle": "Gestión de pipelines de CI — QIWE Code",
+        "description": "Conecta GitHub Actions o GitLab y sigue ejecuciones, etapas y tareas desde el proyecto.",
+        "intro": "El módulo de pipelines muestra las ejecuciones de integración continua del proyecto actual.",
+        "sections": [
+          {
+            "heading": "Guías relacionadas",
+            "links": [
+              {
+                "page": "accounts",
+                "text": "Cuentas de servicios"
+              }
+            ]
+          },
+          {
+            "heading": "Sigue ejecuciones",
+            "bullets": [
+              "La lista muestra las etapas de cada ejecución.",
+              "La lista incluye resúmenes de las tareas.",
+              "Examina etapas y tareas desde el espacio de trabajo."
+            ]
+          },
+          {
+            "heading": "Gestiona tareas",
+            "paragraphs": [
+              "GitLab permite iniciar tareas manuales, repetirlas y detenerlas. GitHub repite una tarea junto con las que dependen de ella.",
+              "Detener el pipeline cancela toda la ejecución en ambos servicios. Introduce parámetros o variables en el sitio del servicio."
+            ]
+          },
+          {
+            "heading": "Activa o desactiva",
+            "bullets": [
+              "El módulo está activo por defecto. Desactívalo en Ajustes → Módulos.",
+              "Funciona incluso con Git desactivado."
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/workspace.md#pipelines"
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "label": "Terminal",
+        "title": "Terminal del proyecto",
+        "metaTitle": "Terminal del proyecto — QIWE Code",
+        "description": "Abre sesiones de terminal para el proyecto seleccionado en el editor.",
+        "intro": "El módulo de terminal abre un panel junto al código.",
+        "sections": [
+          {
+            "heading": "Abre sesiones",
+            "bullets": [
+              "Elige Terminal en la barra inferior.",
+              "Cada sesión comienza en la carpeta del proyecto seleccionado.",
+              "Abre varias sesiones en pestañas."
+            ]
+          },
+          {
+            "heading": "Gestiona el panel",
+            "bullets": [
+              "Ajusta el tamaño del panel u ocúltalo con el botón menos.",
+              "Las sesiones ocultas siguen activas.",
+              "Solo puedes abrir un panel inferior a la vez."
+            ]
+          },
+          {
+            "heading": "Límites",
+            "bullets": [
+              "Los comandos usan tus permisos.",
+              "Los comandos pueden modificar archivos y usar la red.",
+              "Las sesiones terminadas conservan su salida final."
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/modules.md#terminal"
+              }
+            ]
+          }
+        ]
+      },
+      "deployment": {
+        "label": "Despliegue",
+        "title": "Transferencia de archivos al servidor",
+        "metaTitle": "Conexiones SFTP, FTP y FTPS — QIWE Code",
+        "description": "Conecta por SFTP, FTP o FTPS, compara archivos y sube o descarga cambios.",
+        "intro": "El módulo de despliegue transfiere archivos entre el equipo y el servidor. Inicia las transferencias manualmente.",
+        "sections": [
+          {
+            "heading": "Servidores y conexiones",
+            "bullets": [
+              "Los perfiles de despliegue se llaman servidores. Cada servidor pertenece a un proyecto.",
+              "Todos los espacios comparten conexiones.",
+              "Un proyecto puede tener varios servidores.",
+              "Abre Despliegue → Servidores para ver los servidores de todos los proyectos."
+            ]
+          },
+          {
+            "heading": "Elige un protocolo",
+            "bullets": [
+              "Los servidores admiten SFTP, FTP y FTPS.",
+              "FTPS admite TLS explícito e implícito y verifica certificados.",
+              "FTP y FTPS usan conexiones pasivas y transferencias binarias."
+            ]
+          },
+          {
+            "heading": "Acceso seguro",
+            "bullets": [
+              "SFTP admite contraseñas, archivos de claves privadas y el agente SSH del sistema.",
+              "Gestiona claves SSH en los ajustes de conexión.",
+              "El editor guarda contraseñas y frases de acceso en archivos locales privados.",
+              "Prueba la conexión antes de guardar. El resultado aparece encima del botón."
+            ]
+          },
+          {
+            "heading": "Verifica el servidor",
+            "bullets": [
+              "Al conectar por primera vez, confirma la huella de la clave del servidor.",
+              "Si la clave cambia, el editor bloquea la conexión hasta que la verifiques."
+            ]
+          },
+          {
+            "heading": "Asocia carpetas y transfiere archivos",
+            "bullets": [
+              "Asocia las carpetas locales con las del servidor.",
+              "Excluye las rutas que no quieras transferir.",
+              "Usa el panel del servidor para explorar, comparar, subir y descargar archivos.",
+              "Usa Comando+Mayús+A para subir y Comando+Mayús+C para comparar. En Windows y Linux sustituye Comando por Ctrl.",
+              "Consulta el progreso en la barra de estado."
+            ]
+          },
+          {
+            "heading": "Edita un archivo del servidor",
+            "paragraphs": [
+              "Abre el archivo desde el panel de despliegue. La pestaña guarda los cambios en el servidor original.",
+              "QIWE Code comprueba los cambios remotos antes de guardar. Si detecta un conflicto, conserva el borrador y pausa el guardado automático."
+            ]
+          },
+          {
+            "heading": "Guías relacionadas",
+            "links": [
+              {
+                "page": "cli",
+                "text": "Línea de comandos"
+              },
+              {
+                "page": "mcp",
+                "text": "Servidor MCP"
+              }
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/deployment.md"
+              }
+            ]
+          }
+        ]
+      },
+      "modules": {
+        "label": "Módulos",
+        "title": "Módulos del editor",
+        "metaTitle": "Módulos y tienda de paquetes — QIWE Code",
+        "description": "Configura Git, pipelines, terminal, Docker y despliegue. Busca módulos, temas y lenguajes en la tienda.",
+        "intro": "QIWE Code distribuye herramientas como módulos. Desactivar un módulo conserva los datos.",
+        "sections": [
+          {
+            "heading": "Gestiona módulos",
+            "bullets": [
+              "Ajustes → Módulos incluye Git, pipelines, terminal, Docker y despliegue.",
+              "Los módulos incluidos están activos por defecto.",
+              "El interruptor aplica el cambio de inmediato y lo conserva al reiniciar.",
+              "El editor conserva conexiones, perfiles y atajos."
+            ]
+          },
+          {
+            "heading": "Qué ocurre al desactivar",
+            "bullets": [
+              "El editor oculta los controles y paneles del módulo.",
+              "El editor cierra las sesiones de terminal y cancela transferencias.",
+              "El servicio puede completar operaciones ya enviadas.",
+              "La reactivación no repite escrituras completadas."
+            ]
+          },
+          {
+            "heading": "Paneles",
+            "bullets": [
+              "En espacios nuevos, el editor contrae los paneles.",
+              "La barra inferior alterna entre terminal, Docker, Git y pipelines.",
+              "Solo puedes abrir un panel inferior a la vez.",
+              "El icono del servidor a la derecha abre Despliegue."
+            ]
+          },
+          {
+            "heading": "Docker",
+            "bullets": [
+              "Abre Docker en la barra de herramientas. Elige un contexto de Docker o añade una conexión SSH.",
+              "Examina contenedores, imágenes, redes, volúmenes y servicios de Compose.",
+              "Inicia o detén proyectos de Compose y consulta registros de servicios.",
+              "Instala Docker CLI para conectar al motor. Compose también requiere el complemento Docker Compose."
+            ],
+            "links": [
+              {
+                "text": "Guía de Docker",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/modules.md#docker"
+              }
+            ]
+          },
+          {
+            "heading": "Módulos externos",
+            "paragraphs": [
+              "Los módulos externos añaden funciones sin recompilar la aplicación.",
+              "Instala archivos .qiwe-module en Ajustes → Módulos."
+            ],
+            "links": [
+              {
+                "text": "Desarrollo de módulos",
+                "page": "module-development"
+              }
+            ]
+          },
+          {
+            "heading": "Busca paquetes",
+            "paragraphs": [
+              "Abre Ajustes → Tienda de paquetes para buscar módulos, temas y lenguajes.",
+              "El editor sugiere paquetes de lenguaje compatibles con el archivo abierto.",
+              "Selecciona un paquete para comprobar la compatibilidad e instalarlo. Revisa la confirmación antes de instalar paquetes ejecutables.",
+              "Usa estos ajustes para actualizar, desactivar o eliminar paquetes."
+            ],
+            "links": [
+              {
+                "text": "Guía de la tienda",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/package-store.md"
+              },
+              {
+                "text": "Publica un paquete",
+                "page": "package-authors"
+              }
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/modules.md"
+              }
+            ]
+          }
+        ]
+      },
+      "module-development": {
+        "label": "Desarrollo de módulos",
+        "title": "Desarrollo de módulos",
+        "metaTitle": "Desarrollo de módulos — QIWE Code",
+        "description": "Amplía QIWE Code con módulos externos. Empaqueta un programa, describe su panel en JSON e instálalo desde un archivo.",
+        "intro": "QIWE Code ejecuta un programa independiente y se comunica mediante JSON. Usa cualquier lenguaje y genera binarios para tus plataformas. Instala el paquete sin recompilar el editor.",
+        "sections": [
+          {
+            "heading": "Cómo funciona",
+            "bullets": [
+              "El editor inicia un proceso al activar el módulo y lo detiene al desactivarlo o eliminarlo.",
+              "El editor y el módulo intercambian un documento JSON por línea mediante la entrada y salida estándar del proceso.",
+              "El módulo describe el panel mediante un árbol de controles. QIWE Code lo representa con sus componentes nativos.",
+              "El módulo traduce los textos del panel. El editor comunica el idioma al inicio."
+            ]
+          },
+          {
+            "heading": "Manifiesto",
+            "paragraphs": ["Cada paquete incluye un archivo manifest.json que describe el módulo."],
+            "codes": [
+              {
+                "text": "{\n  \"id\": \"hello-module\",\n  \"name\": { \"en\": \"Hello module\", \"ru\": \"Модуль приветствия\" },\n  \"description\": { \"en\": \"Shows a friendly panel.\" },\n  \"version\": \"1.0.0\",\n  \"api\": 1,\n  \"minAppVersion\": \"1.0.8\",\n  \"entry\": { \"macos-aarch64\": \"hello-module\", \"linux-x86_64\": \"hello-module\" },\n  \"permissions\": [],\n  \"placement\": \"bottom\"\n}"
+              }
+            ],
+            "table": {
+              "kind": "code",
+              "rows": [
+                {
+                  "term": "id",
+                  "text": "Identificador único en minúsculas con guiones, por ejemplo hello-module."
+                },
+                {
+                  "term": "name, description",
+                  "text": "Textos traducidos. El inglés es obligatorio, el ruso y el español son opcionales."
+                },
+                {
+                  "term": "version",
+                  "text": "Versión semántica del módulo. Auméntala con cada actualización."
+                },
+                {
+                  "term": "api",
+                  "text": "Versión del protocolo. La versión actual es 1."
+                },
+                {
+                  "term": "minAppVersion",
+                  "text": "Versión mínima compatible de la aplicación."
+                },
+                {
+                  "term": "entry",
+                  "text": "Nombre del ejecutable por plataforma, por ejemplo macos-aarch64."
+                },
+                {
+                  "term": "permissions",
+                  "text": "Permisos declarados para filesystem-read, filesystem-write, network y process."
+                },
+                {
+                  "term": "placement",
+                  "text": "Zona del panel entre header, top, left, right o bottom."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Estructura del paquete",
+            "paragraphs": [
+              "Usa la extensión .qiwe-module para archivos tar comprimidos con gzip. Hasta la versión 1.6.8 inclusive usa .iwe-module."
+            ],
+            "codes": [
+              {
+                "text": "hello-module/\n├── manifest.json\n├── manifest.sig\n└── binaries/\n    ├── macos-aarch64/hello-module\n    └── linux-x86_64/hello-module"
+              }
+            ]
+          },
+          {
+            "heading": "Mensajes del protocolo",
+            "paragraphs": [
+              "Cada mensaje ocupa una línea JSON. El editor ignora mensajes desconocidos."
+            ],
+            "codes": [
+              {
+                "text": "{\"type\":\"initialize\",\"api\":1,\"appVersion\":\"1.0.8\",\"language\":\"en\",\"installPath\":\"/…/modules/hello-module/1.0.0\"}\n{\"type\":\"panel\",\"content\":{\"type\":\"column\",\"children\":[{\"type\":\"text\",\"content\":\"Hello!\"}]}}\n{\"type\":\"event\",\"id\":\"click\",\"action\":{\"type\":\"click\"}}\n{\"type\":\"notify\",\"level\":\"info\",\"message\":\"Done\"}\n{\"type\":\"shutdown\"}"
+              }
+            ]
+          },
+          {
+            "heading": "De QIWE Code al módulo",
+            "table": {
+              "kind": "code",
+              "rows": [
+                {
+                  "term": "initialize",
+                  "text": "Al iniciar, comunica las versiones del protocolo y de la aplicación, el idioma y la ruta de instalación."
+                },
+                {
+                  "term": "event",
+                  "text": "Informa de un clic, un cambio de estado o una edición de texto."
+                },
+                {
+                  "term": "shutdown",
+                  "text": "Solicita la salida del módulo."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Del módulo a QIWE Code",
+            "table": {
+              "kind": "code",
+              "rows": [
+                {
+                  "term": "panel",
+                  "text": "Sustituye el contenido del panel por un nuevo árbol de controles."
+                },
+                {
+                  "term": "notify",
+                  "text": "Muestra un mensaje breve de información, advertencia o error."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Controles del panel",
+            "paragraphs": [
+              "El panel contiene un árbol de nodos. Cada nodo tiene un tipo y campos propios."
+            ],
+            "table": {
+              "kind": "code",
+              "rows": [
+                {
+                  "term": "column, row",
+                  "text": "Agrupan nodos vertical u horizontalmente con espaciado opcional."
+                },
+                {
+                  "term": "text",
+                  "text": "Muestra texto con estilo body, heading, caption, muted o danger."
+                },
+                {
+                  "term": "button",
+                  "text": "Botón con etiqueta que comunica clics. Admite estilos primary, secondary y danger."
+                },
+                {
+                  "term": "text-input",
+                  "text": "Campo de una línea que comunica cambios de valor."
+                },
+                {
+                  "term": "checkbox, toggle",
+                  "text": "Controles que comunican su nuevo estado booleano."
+                },
+                {
+                  "term": "progress",
+                  "text": "Barra de progreso de 0 a 1."
+                },
+                {
+                  "term": "separator, scroll, spacer",
+                  "text": "Elementos para dividir, desplazar y llenar espacio."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Permisos",
+            "paragraphs": [
+              "El manifiesto declara los permisos. QIWE Code los muestra antes de instalar y pide confirmación. Los módulos usan tus permisos sin aislamiento. Instala solo módulos de confianza."
+            ],
+            "table": {
+              "kind": "code",
+              "rows": [
+                {
+                  "term": "filesystem-read",
+                  "text": "Leer archivos locales."
+                },
+                {
+                  "term": "filesystem-write",
+                  "text": "Modificar archivos locales."
+                },
+                {
+                  "term": "network",
+                  "text": "Acceder a la red."
+                },
+                {
+                  "term": "process",
+                  "text": "Ejecutar otros programas."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Crea el paquete",
+            "paragraphs": [
+              "Compila el módulo de ejemplo, prepara la carpeta y comprímela. Puedes copiar el ejemplo completo en Rust."
+            ],
+            "codes": [
+              {
+                "text": "cargo build --release --example hello-module\nmkdir -p hello-module/binaries/macos-aarch64\ncp target/release/examples/hello-module hello-module/binaries/macos-aarch64/\ncp manifest.json hello-module/\ntar -czf hello-module.qiwe-module -C hello-module manifest.json binaries"
+              }
+            ]
+          },
+          {
+            "heading": "Firma el paquete",
+            "paragraphs": [
+              "QIWE Code verifica firmas y resúmenes de archivos. Rechaza paquetes modificados o sin firma.",
+              "El script requiere la clave Ed25519 del responsable. Consulta la referencia de paquetes."
+            ],
+            "codes": [
+              {
+                "text": "python3 .github/scripts/sign-module.py hello-module.qiwe-module"
+              }
+            ]
+          },
+          {
+            "heading": "Instalación",
+            "paragraphs": [
+              "Abre Ajustes → Módulos y elige Instalar desde archivo. Revisa los permisos y confirma. Para actualizar, repite el proceso con una versión superior."
+            ]
+          },
+          {
+            "heading": "Módulo de ejemplo",
+            "paragraphs": ["El repositorio incluye un ejemplo funcional en examples/hello-module."],
+            "links": [
+              {
+                "text": "Abrir ejemplo en GitHub",
+                "href": "https://github.com/qiwe-code/qiwe-code/tree/main/examples/hello-module"
+              }
+            ]
+          },
+          {
+            "heading": "Publica en la tienda",
+            "paragraphs": [
+              "Adjunta el paquete firmado a una versión numerada de tu repositorio de GitHub.",
+              "Abre una solicitud en el repositorio del catálogo. Indica versión, compatibilidad, enlace de descarga y suma SHA-256."
+            ],
+            "links": [
+              {
+                "text": "Requisitos del catálogo",
+                "href": "https://github.com/qiwe-code/qiwe-code-store#publish-a-package"
+              },
+              {
+                "text": "Publicar un paquete",
+                "page": "package-authors"
+              }
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/modules.md#external-modules"
+              }
+            ]
+          }
+        ]
+      },
+      "cli": {
+        "label": "Línea de comandos",
+        "title": "Línea de comandos",
+        "metaTitle": "Línea de comandos — QIWE Code",
+        "description": "Gestiona proyectos y despliegues desde la línea de comandos de QIWE Code.",
+        "intro": "Usa el ejecutable para configurar proyectos, despliegues y transferencias. Los comandos del espacio funcionan sin ventana. Las transferencias usan el servidor del perfil de despliegue.",
+        "sections": [
+          {
+            "heading": "Comandos",
+            "paragraphs": [
+              "Ejecuta comandos con el binario de la aplicación. Hasta la versión 1.6.8 inclusive usa iwe. Las versiones posteriores también lo admiten."
+            ],
+            "table": {
+              "kind": "command",
+              "rows": [
+                {
+                  "term": "qiwe open [directory]",
+                  "text": "Inicia la aplicación. Si indicas un directorio, abre el proyecto."
+                },
+                {
+                  "term": "qiwe workspace list [--json]",
+                  "text": "Muestra espacios y proyectos."
+                },
+                {
+                  "term": "qiwe workspace add-project <directory> [--space NAME] [--json]",
+                  "text": "Añade una carpeta de proyecto a un espacio. Sin --space usa el primero."
+                },
+                {
+                  "term": "qiwe workspace remove-project <project> [--json]",
+                  "text": "Quita un proyecto por carpeta o nombre exacto."
+                },
+                {
+                  "term": "qiwe --help, qiwe --version",
+                  "text": "Muestra ayuda traducida o la versión."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Comandos de despliegue",
+            "table": {
+              "kind": "command",
+              "rows": [
+                {
+                  "term": "qiwe deployment list",
+                  "text": "Enumera conexiones, claves SSH y perfiles."
+                },
+                {
+                  "term": "qiwe deployment connection add <name> --host HOST --username NAME [options]",
+                  "text": "Añade una conexión."
+                },
+                {
+                  "term": "qiwe deployment connection set <name> [options]",
+                  "text": "Actualiza una conexión."
+                },
+                {
+                  "term": "qiwe deployment connection remove <name>",
+                  "text": "Elimina una conexión sin uso y su secreto guardado."
+                },
+                {
+                  "term": "qiwe deployment key add <name> <path>",
+                  "text": "Registra un archivo de clave SSH."
+                },
+                {
+                  "term": "qiwe deployment key remove <name>",
+                  "text": "Elimina una clave SSH sin uso y su frase de acceso."
+                },
+                {
+                  "term": "qiwe deployment profile add <name> --project DIR --connection NAME --root PATH --mapping LOCAL=REMOTE [options]",
+                  "text": "Crea un perfil con al menos un par de carpetas asociadas."
+                },
+                {
+                  "term": "qiwe deployment profile set <name> [options]",
+                  "text": "Actualiza un perfil."
+                },
+                {
+                  "term": "qiwe deployment profile remove <name> [--space NAME]",
+                  "text": "Elimina un perfil."
+                },
+                {
+                  "term": "qiwe deployment test <profile>",
+                  "text": "Prueba la conexión del perfil."
+                },
+                {
+                  "term": "qiwe deployment upload <profile> <path>",
+                  "text": "Sube un archivo o carpeta local."
+                },
+                {
+                  "term": "qiwe deployment download <profile> <remote> [--overwrite]",
+                  "text": "Descarga un archivo o carpeta. Usa --overwrite para sustituir archivos locales."
+                },
+                {
+                  "term": "qiwe deployment list-remote <profile> [directory]",
+                  "text": "Enumera el contenido de una carpeta remota."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Opciones de despliegue",
+            "bullets": [
+              "Los comandos de despliegue admiten --json. Añade --help a cualquier comando para ver opciones.",
+              "Selecciona un espacio con --space NAME en comandos de perfil, test, upload, download o list-remote.",
+              "Los comandos connection add y set admiten --protocol, --port, --auth, --key y --password-stdin. Introduce contraseñas por la entrada estándar.",
+              "Repite --mapping LOCAL=REMOTE y --exclude PATH según necesites. Usa --default false para quitar la selección predeterminada. En profile set, --clear-excluded elimina exclusiones.",
+              "En la primera conexión SFTP, verifica la huella del servidor. Repite el comando con --trust-host-key FINGERPRINT. Si la clave sigue sin reconocerse, repite el comando para usar la huella guardada."
+            ]
+          },
+          {
+            "heading": "Salida para programas",
+            "paragraphs": [
+              "La opción --json genera JSON con sangría de dos espacios. Las claves usan snake_case como el archivo del espacio."
+            ],
+            "codes": [
+              {
+                "text": "{\n  \"spaces\": [\n    {\n      \"name\": \"Work\",\n      \"projects\": [\n        {\n          \"name\": \"app\",\n          \"directory\": \"/Users/name/code/app\",\n          \"pinned\": false\n        }\n      ]\n    }\n  ]\n}"
+              }
+            ]
+          },
+          {
+            "heading": "Códigos de salida",
+            "paragraphs": ["Los scripts pueden decidir según el código de salida."],
+            "table": {
+              "kind": "code",
+              "rows": [
+                {
+                  "term": "0",
+                  "text": "El comando terminó correctamente."
+                },
+                {
+                  "term": "1",
+                  "text": "El comando falló. Comprueba el acceso al espacio, la existencia del proyecto o perfil y la transferencia."
+                },
+                {
+                  "term": "2",
+                  "text": "Invocación incorrecta. Comprueba el comando, las opciones, los valores omitidos y la carpeta de open."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Recomendaciones",
+            "bullets": [
+              "Cierra la aplicación antes de modificar el espacio desde la línea de comandos. Ambos procesos guardan sin bloqueo.",
+              "QIWE_LANG o el idioma del sistema determina el idioma de salida y ayuda. Hasta la versión 1.6.8 inclusive usa IWE_LANG.",
+              "Los comandos desconocidos terminan con error sin abrir la ventana."
+            ]
+          },
+          {
+            "heading": "Referencia completa de comandos",
+            "links": [
+              {
+                "text": "Opciones, campos JSON y comportamiento de la interfaz",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/cli.md"
+              },
+              {
+                "text": "Herramientas MCP para archivos, Git y comparación remota",
+                "page": "mcp"
+              }
+            ]
+          }
+        ]
+      },
+      "mcp": {
+        "label": "Servidor MCP",
+        "title": "Servidor MCP",
+        "metaTitle": "Configuración del servidor MCP — QIWE Code",
+        "description": "Conecta asistentes de IA mediante Model Context Protocol. Lee y edita archivos, consulta la ventana y verifica ejecuciones de CI.",
+        "intro": "El asistente inicia el servidor de QIWE Code con --mcp. El servidor usa la entrada y salida estándar.",
+        "sections": [
+          {
+            "heading": "Cómo funciona",
+            "bullets": [
+              "El asistente inicia qiwe con --mcp. Hasta la versión 1.6.8 inclusive usa iwe. El proceso sirve MCP por flujos estándar.",
+              "El servidor lee el archivo del espacio de la aplicación. El asistente ve enseguida los proyectos añadidos o seleccionados.",
+              "Las herramientas de archivos exploran, leen, buscan y editan archivos. Las de Git muestran ramas, cambios y commits recientes.",
+              "Otras herramientas consultan la ventana, ejecuciones y tareas de CI y archivos de servidores configurados.",
+              "La edición exige el identificador de revisión de la última lectura. El servidor rechaza la escritura si el archivo ha cambiado."
+            ]
+          },
+          {
+            "heading": "Conecta un asistente",
+            "paragraphs": [
+              "Configura el cliente con el ejecutable y la opción --mcp. La ruta depende del método de instalación."
+            ],
+            "codes": [
+              {
+                "label": "En Claude Code ejecuta el siguiente comando.",
+                "text": "claude mcp add qiwe -- /path/to/qiwe --mcp"
+              },
+              {
+                "label": "Claude Desktop, Cursor y otros clientes usan la configuración mcpServers.",
+                "text": "{\n  \"mcpServers\": {\n    \"qiwe\": {\n      \"command\": \"/path/to/qiwe\",\n      \"args\": [\"--mcp\"]\n    }\n  }\n}"
+              }
+            ]
+          },
+          {
+            "heading": "Herramientas",
+            "paragraphs": [
+              "MCP ofrece 15 herramientas. Solo write_file modifica un archivo de texto local existente. La petición tools/list devuelve los esquemas de entrada."
+            ],
+            "table": {
+              "kind": "code",
+              "rows": [
+                {
+                  "term": "list_projects",
+                  "text": "Enumera espacios y proyectos y marca el proyecto seleccionado."
+                },
+                {
+                  "term": "list_files",
+                  "text": "Enumera archivos y carpetas de un nivel del proyecto."
+                },
+                {
+                  "term": "read_file",
+                  "text": "Lee un archivo de texto y devuelve el identificador de revisión para editarlo."
+                },
+                {
+                  "term": "write_file",
+                  "text": "Sustituye el contenido de un archivo existente con su identificador de revisión."
+                },
+                {
+                  "term": "search_files",
+                  "text": "Busca archivos por coincidencias aproximadas de nombre y ruta."
+                },
+                {
+                  "term": "git_status",
+                  "text": "Muestra la rama actual y los archivos modificados."
+                },
+                {
+                  "term": "git_log",
+                  "text": "Muestra commits recientes, autores, fechas y referencias."
+                },
+                {
+                  "term": "get_window_state",
+                  "text": "Consulta la ventana activa, el proyecto y las pestañas abiertas."
+                },
+                {
+                  "term": "list_ci_repositories",
+                  "text": "Enumera repositorios del proyecto con GitHub Actions o GitLab CI."
+                },
+                {
+                  "term": "list_ci_runs",
+                  "text": "Consulta hasta 30 ejecuciones recientes de CI por repositorio."
+                },
+                {
+                  "term": "get_ci_run_jobs",
+                  "text": "Consulta etapas, tareas y estados por identificador de ejecución."
+                },
+                {
+                  "term": "list_deployments",
+                  "text": "Enumera conexiones, claves SSH y perfiles sin secretos."
+                },
+                {
+                  "term": "resolve_deployment_path",
+                  "text": "Indica profile y solo uno entre local y remote. Devuelve las rutas asociadas sin conectar."
+                },
+                {
+                  "term": "deployment_read_remote",
+                  "text": "Indica profile y una ruta remota absoluta. Lee un archivo UTF-8 de hasta 512 KiB."
+                },
+                {
+                  "term": "deployment_compare",
+                  "text": "Indica profile y una ruta relativa al proyecto. Devuelve localText, remoteText e identical. Cada archivo admite hasta 512 KiB."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Datos de ventana y CI",
+            "bullets": [
+              "Abre QIWE Code para consultar la ventana. Usa includeText con valor true para leer la selección o el borrador sin guardar.",
+              "Elige un repositorio con list_ci_repositories. Si hay varios, indica su identificador en repository.",
+              "Las herramientas de CI usan la cuenta guardada cuando existe. Si caduca, vuelve a conectarla en QIWE Code.",
+              "Las herramientas de CI leen estados de ejecuciones y tareas. Abre el servicio para consultar registros o gestionar tareas."
+            ]
+          },
+          {
+            "heading": "Proceso de edición",
+            "steps": [
+              "Lee el archivo. La respuesta incluye el contenido y el identificador de revisión.",
+              "Envía el contenido modificado con el mismo identificador.",
+              "Antes de escribir, el servidor comprueba la revisión. Si el archivo cambió tras la lectura, rechaza la escritura.",
+              "Si falla, vuelve a leer el archivo y repite el proceso."
+            ]
+          },
+          {
+            "heading": "Seguridad",
+            "bullets": [
+              "Las herramientas locales usan proyectos del espacio. Las rutas deben permanecer dentro del proyecto.",
+              "MCP usa credenciales guardadas para lecturas remotas. Los resultados omiten las credenciales.",
+              "MCP conserva intactos los metadatos del espacio y los archivos remotos. Gestiona despliegues y transferencias desde la línea de comandos.",
+              "El servidor rechaza líneas JSON-RPC de más de 1 MiB. Cada texto remoto admite hasta 512 KiB."
+            ]
+          },
+          {
+            "heading": "Compila desde el código fuente",
+            "paragraphs": ["Usa el ejecutable instalado o compílalo desde el código fuente."],
+            "codes": [
+              {
+                "text": "cargo build --release\n# The binary lands in target/release/qiwe"
+              }
+            ]
+          },
+          {
+            "heading": "Documentación de desarrollo",
+            "paragraphs": [
+              "La documentación detalla el protocolo, las herramientas y sus límites."
+            ],
+            "links": [
+              {
+                "text": "Documentación de MCP",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/mcp.md"
+              },
+              {
+                "text": "Comandos de despliegue y transferencia",
+                "page": "cli"
+              }
+            ]
+          }
+        ]
+      },
+      "deep-links": {
+        "label": "Enlaces directos",
+        "title": "Enlaces directos",
+        "metaTitle": "Apertura externa y enlaces directos — QIWE Code",
+        "description": "Abre archivos desde el gestor, el terminal o enlaces qiwe://. El editor los abre en su proyecto o por separado.",
+        "intro": "La aplicación activa recibe solicitudes externas sin abrir una segunda ventana.",
+        "sections": [
+          {
+            "heading": "Origen de las solicitudes",
+            "table": {
+              "kind": "text",
+              "rows": [
+                {
+                  "term": "Gestor de archivos",
+                  "text": "Abre el archivo con QIWE Code. En macOS la aplicación publicada también recibe solicitudes de Finder."
+                },
+                {
+                  "term": "Línea de comandos",
+                  "text": "Ejecuta qiwe con una ruta de archivo o un enlace directo."
+                },
+                {
+                  "term": "Segundo inicio",
+                  "text": "El nuevo proceso reenvía solicitudes a la aplicación activa y termina."
+                },
+                {
+                  "term": "Arrastrar y soltar",
+                  "text": "Arrastra archivos a la ventana de la aplicación."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Cómo se abre un archivo",
+            "bullets": [
+              "Para un archivo de proyecto, el editor selecciona ese proyecto.",
+              "En proyectos anidados, el editor elige la raíz más cercana al archivo.",
+              "Un archivo externo se abre en su propia pestaña sin proyecto.",
+              "Si falta el archivo, el editor muestra un aviso."
+            ]
+          },
+          {
+            "heading": "Enlaces directos",
+            "paragraphs": [
+              "Usa qiwe:// para abrir archivos y proyectos existentes desde navegadores, notas y scripts. Hasta la versión 1.6.8 inclusive usa iwe://.",
+              "Indica una ruta absoluta en path. El editor ignora acciones desconocidas y rutas relativas."
+            ],
+            "table": {
+              "kind": "code",
+              "rows": [
+                {
+                  "term": "qiwe://open?path=/abs/path/file.md",
+                  "text": "Abre el archivo."
+                },
+                {
+                  "term": "qiwe://project?path=/abs/path/folder",
+                  "text": "Cambia al proyecto existente."
+                }
+              ]
+            }
+          },
+          {
+            "heading": "Una instancia de la aplicación",
+            "bullets": [
+              "Al iniciar, la aplicación crea un punto de conexión local en la carpeta de ajustes.",
+              "Los procesos posteriores reenvían allí las solicitudes y terminan.",
+              "macOS entrega solicitudes directamente y evita inicios duplicados."
+            ]
+          },
+          {
+            "heading": "Registro en el sistema",
+            "bullets": [
+              "En macOS el paquete declara el esquema qiwe:// y los documentos de texto en Info.plist.",
+              "El instalador de Windows registra el esquema y la aplicación para el usuario actual.",
+              "En Linux el archivo desktop declara x-scheme-handler/qiwe."
+            ]
+          },
+          {
+            "heading": "Limitaciones",
+            "bullets": [
+              "En macOS los eventos de apertura requieren la aplicación publicada. La compilación de desarrollo acepta archivos y enlaces por línea de comandos.",
+              "En Windows selecciona QIWE Code en Abrir con. El sistema recordará la elección.",
+              "En Linux registra el archivo desktop con xdg-mime default o una herramienta equivalente."
+            ]
+          },
+          {
+            "heading": "Documentación de desarrollo",
+            "paragraphs": ["La documentación detalla los orígenes, las reglas y las limitaciones."],
+            "links": [
+              {
+                "text": "Guía de apertura externa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/external-opening.md"
+              }
+            ]
+          }
+        ]
+      },
+      "settings": {
+        "label": "Ajustes",
+        "title": "Ajustes del editor",
+        "metaTitle": "Ajustes del editor — QIWE Code",
+        "description": "Cambia el idioma, tema, posición de la barra de espacios, visualización del código, módulos y atajos.",
+        "intro": "Abre los ajustes desde el encabezado. Pulsa Comando y coma en macOS o Ctrl y coma en Windows y Linux.",
+        "sections": [
+          {
+            "heading": "General",
+            "bullets": [
+              "Elige ruso, inglés o español en Idioma.",
+              "Elige QIWE, Islands, Darcula o un tema importado. Alterna entre modo claro y oscuro en Apariencia.",
+              "Activa la barra de espacios a la derecha para moverla al borde derecho.",
+              "Desactiva las animaciones de interfaz para omitir transiciones de paneles y diálogos."
+            ]
+          },
+          {
+            "heading": "Código",
+            "bullets": [
+              "Elige la fuente y el tamaño. Muestra u oculta los números de línea.",
+              "Activa la restauración de archivos abiertos para recuperar pestañas locales al volver al proyecto."
+            ]
+          },
+          {
+            "heading": "Módulos y paquetes",
+            "bullets": [
+              "Activa o desactiva herramientas incluidas en Módulos.",
+              "Busca módulos, temas y paquetes de lenguaje en la tienda."
+            ]
+          },
+          {
+            "heading": "Atajos de teclado",
+            "paragraphs": [
+              "Selecciona un comando en Atajos de teclado y registra una combinación. Pulsa Mayús dos veces para abrir la búsqueda global."
+            ]
+          },
+          {
+            "heading": "Guías relacionadas",
+            "links": [
+              {
+                "page": "editing",
+                "text": "Edición"
+              },
+              {
+                "page": "modules",
+                "text": "Módulos"
+              },
+              {
+                "page": "updates",
+                "text": "Actualizaciones"
+              }
+            ]
+          }
+        ]
+      },
+      "accounts": {
+        "label": "Cuentas",
+        "title": "Cuentas de servicios",
+        "metaTitle": "Conectar GitHub y GitLab — QIWE Code",
+        "description": "Conecta GitHub y GitLab para consultar pipelines privados y gestionar tareas.",
+        "intro": "QIWE Code identifica el servicio y el servidor por la dirección remota del repositorio.",
+        "sections": [
+          {
+            "heading": "Acceso desde el navegador",
+            "paragraphs": [
+              "Inicia sesión en el panel de pipelines. GitHub muestra un código de dispositivo. Introdúcelo en el navegador para autorizar QIWE Code.",
+              "GitLab.com abre una página de autorización en el navegador. Vuelve a QIWE Code después de autorizarlo."
+            ]
+          },
+          {
+            "heading": "Servidores propios",
+            "paragraphs": [
+              "Elige el servicio si QIWE Code no reconoce el servidor. Para gestionar tareas usa un token personal de GitLab con permiso api.",
+              "GitHub Enterprise admite un token clásico con permiso repo. La cuenta también necesita permisos en el proyecto."
+            ]
+          },
+          {
+            "heading": "Credenciales",
+            "paragraphs": [
+              "QIWE Code guarda tokens en archivos locales privados. Al cerrar sesión elimina el token del servidor. El servidor necesita HTTPS con certificado válido."
+            ]
+          },
+          {
+            "heading": "Guías relacionadas",
+            "links": [
+              {
+                "page": "pipelines",
+                "text": "Pipelines"
+              }
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/authentication.md"
+              }
+            ]
+          }
+        ]
+      },
+      "updates": {
+        "label": "Actualizaciones",
+        "title": "Actualizaciones de la aplicación",
+        "metaTitle": "Actualizar la aplicación — QIWE Code",
+        "description": "Busca, descarga e instala una versión nueva.",
+        "intro": "QIWE Code busca actualizaciones al iniciar y aproximadamente cada hora. Para comprobarlo manualmente, abre Ajustes → Acerca de.",
+        "sections": [
+          {
+            "heading": "Instala una actualización",
+            "paragraphs": [
+              "Pulsa Descargar actualización junto a los ajustes. Al terminar, elige Instalar y reiniciar.",
+              "Tras reiniciar, QIWE Code muestra los cambios de tu sistema. Consulta la página de la versión para verlos todos."
+            ]
+          },
+          {
+            "heading": "Problemas de conexión",
+            "paragraphs": [
+              "Si la comprobación falla por la conexión, vuelve a intentarlo más tarde en Ajustes → Acerca de.",
+              "Para actualizar manualmente, guarda el trabajo y cierra el editor. Abre Descargas e instala el paquete de tu sistema y procesador.",
+              "Abre el editor con la misma cuenta. Los espacios y las carpetas de proyectos seguirán disponibles."
+            ],
+            "links": [
+              {
+                "text": "Descargas",
+                "href": "/#download"
+              }
+            ]
+          },
+          {
+            "heading": "Requisitos de instalación",
+            "paragraphs": [
+              "Antes de instalar, QIWE Code verifica el paquete y guarda el espacio. Necesitas permiso de escritura en la carpeta de instalación."
+            ]
+          },
+          {
+            "heading": "Guías relacionadas",
+            "links": [
+              {
+                "page": "release-notes",
+                "text": "Notas de versión"
+              }
+            ]
+          },
+          {
+            "heading": "Referencia completa",
+            "links": [
+              {
+                "text": "Guía completa",
+                "href": "https://github.com/qiwe-code/qiwe-code/blob/main/docs/updates.md"
+              }
+            ]
+          }
+        ]
+      },
+      "package-authors": {
+        "label": "Autores de paquetes",
+        "title": "Publica un paquete",
+        "metaTitle": "Publicar un paquete — QIWE Code",
+        "description": "Distribuye temas, módulos y paquetes de lenguaje en la tienda de QIWE Code.",
+        "intro": "Guarda el código y el archivo publicado en tu repositorio de GitHub. La tienda publica una ficha del paquete. Para la versión 1.6.8 usa .iwe-module o .iwe-language.",
+        "sections": [
+          {
+            "heading": "Elige el tipo de paquete",
+            "table": {
+              "kind": "text",
+              "rows": [
+                {
+                  "term": "Tema",
+                  "text": "Publica un tema JSON con variantes clara y oscura. Impórtalo en los ajustes y comprueba ambos modos."
+                },
+                {
+                  "term": "Módulo",
+                  "text": "Empaqueta el panel y los ejecutables de cada plataforma en un archivo .qiwe-module."
+                },
+                {
+                  "term": "Lenguaje o framework",
+                  "text": "Empaqueta el perfil de lenguaje y su adaptador nativo en un archivo .qiwe-language. Documenta las herramientas y dependencias necesarias."
+                }
+              ]
+            },
+            "paragraphs": [
+              "Para compartir un proyecto normal, publica su repositorio. Los lectores pueden clonarlo y abrir la carpeta en QIWE."
+            ],
+            "links": [
+              {
+                "text": "Tema Tide",
+                "href": "https://github.com/qiwe-code/qiwe-code-packages/tree/main/packages/iwe-tide"
+              },
+              {
+                "text": "Módulo contador",
+                "href": "https://github.com/qiwe-code/qiwe-code-packages/tree/main/crates/counter"
+              },
+              {
+                "text": "Perfil de Vue",
+                "href": "https://github.com/qiwe-code/qiwe-code-packages/tree/main/packages/vue"
+              }
+            ]
+          },
+          {
+            "heading": "Prepara y firma el archivo",
+            "paragraphs": [
+              "Elige un identificador estable y una versión. Compila para cada plataforma y prueba el paquete localmente.",
+              "Los módulos y paquetes de lenguaje requieren una firma con una clave de confianza de QIWE. Coordínala con los responsables antes de publicar.",
+              "Los temas usan directamente el archivo JSON. Puedes compilar el ejemplo Tide desde el repositorio de paquetes."
+            ],
+            "codes": [
+              {
+                "label": "Compilar el tema de ejemplo",
+                "text": "git clone https://github.com/qiwe-code/qiwe-code-packages.git\ncd qiwe-code-packages\npython3 tools/package.py qiwe-tide"
+              }
+            ],
+            "links": [
+              {
+                "text": "Formato y protocolo del módulo",
+                "page": "module-development"
+              }
+            ]
+          },
+          {
+            "heading": "Publica la versión y envía la ficha",
+            "steps": [
+              "Crea una versión numerada en tu repositorio público de GitHub. Adjunta el tema final o el archivo firmado.",
+              "Descarga el archivo publicado y calcula su SHA-256. Para paquetes ejecutables usa el archivo final firmado.",
+              "Crea entries/<package-id>.json en una copia de la tienda. Incluye la URL exacta y la suma de verificación.",
+              "Añade autor, licencia, traducciones, versión compatible de QIWE, plataformas y versiones exactas de dependencias.",
+              "Abre una solicitud de cambios. La tienda verifica la ficha, dependencias, URL y suma del archivo.",
+              "Cuando los responsables integren los cambios, GitHub Pages publicará el catálogo actualizado."
+            ],
+            "links": [
+              {
+                "text": "Fichas del catálogo",
+                "href": "https://github.com/qiwe-code/qiwe-code-store/tree/main/entries"
+              }
+            ]
+          },
+          {
+            "heading": "Instala y actualiza en QIWE",
+            "paragraphs": [
+              "Abre Ajustes → Tienda en una versión compatible. Actualiza el catálogo, busca el paquete y pulsa Instalar.",
+              "Prueba el tema, panel o función de lenguaje. Reinicia QIWE y repite la prueba.",
+              "Conserva el identificador y publica una versión con un archivo nuevo. Envía la ficha actualizada.",
+              "Tras actualizar el catálogo, pulsa Actualizar en QIWE y prueba la nueva versión."
+            ]
+          },
+          {
+            "heading": "Guías para autores",
+            "paragraphs": [
+              "Las guías incluyen ejemplos de manifiestos, instrucciones de firma y comandos de publicación y validación del catálogo."
+            ],
+            "links": [
+              {
+                "text": "Guía en inglés",
+                "href": "https://github.com/qiwe-code/qiwe-code-store/blob/main/docs/author-guide.md"
+              },
+              {
+                "text": "Guía en ruso",
+                "href": "https://github.com/qiwe-code/qiwe-code-store/blob/main/docs/author-guide.ru.md"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "stages": ["Compilar", "Probar", "Publicar"],
+  "explore": {
+    "example": "Ejemplo práctico",
+    "source": "Documentación",
+    "more": "Más información",
+    "all": "Todas las funciones",
+    "start": "Primeros pasos",
+    "compare": "Flujo de trabajo",
+    "steps": "Pasos",
+    "blog": "Cómo funciona"
+  },
+  "sections": {
+    "features": {
+      "title": "Funciones del editor",
+      "description": "Reúne proyectos en una ventana. Revisa cambios en Git, ejecuta pruebas y compara archivos con el servidor."
+    },
+    "download": {
+      "title": "Descargar QIWE Code",
+      "description": "Elige tu sistema y procesador. Cada página incluye paquetes e instrucciones para el primer inicio."
+    },
+    "compare": {
+      "title": "Comparar editores de código",
+      "description": "Compara editores en una tarea concreta. Examina Git, la organización de proyectos y el acceso al servidor."
+    },
+    "guides": {
+      "title": "Guías prácticas",
+      "description": "Resuelve tareas paso a paso. Empieza por un archivo, su historial o una ejecución fallida."
+    },
+    "blog": {
+      "title": "Blog de desarrollo",
+      "description": "Descubre cómo funciona QIWE Code y cómo llegan los cambios a las versiones públicas."
+    }
+  },
+  "articles": {
+    "git": {
+      "title": "Historial de Git y comparación de archivos",
+      "description": "Sigue una función entre commits. Abre el gráfico de ramas junto al código y compara dos versiones del archivo.",
+      "body": "Selecciona una rama y el commit anterior a una versión. Busca el archivo y pliega las líneas iguales. Copia el hash para un compañero.",
+      "question": "¿Necesito acceso a GitHub?",
+      "answer": "Para el historial local basta un repositorio en disco. Abre su carpeta como proyecto."
+    },
+    "sftp": {
+      "title": "Editor de código con SFTP, FTP y FTPS",
+      "description": "Compara un archivo local con su copia remota antes de subirlo. Guarda perfiles distintos para pruebas y producción.",
+      "body": "En el perfil de pruebas, asocia dist al directorio del sitio. Excluye archivos temporales. Compara index.html y sube solo ese archivo.",
+      "question": "¿Dónde guarda los cambios una pestaña remota?",
+      "answer": "La pestaña guarda en el servidor original. Inicia las subidas locales por separado."
+    },
+    "terminal": {
+      "title": "Terminal integrado del proyecto",
+      "description": "Abre una consola en la carpeta del proyecto. Deja un proceso en una pestaña mientras editas código.",
+      "body": "En un proyecto Rust, ejecuta cargo test en una pestaña. Consulta git status en otra. Contrae el panel con el botón menos.",
+      "question": "¿Ocultar el panel detiene el proceso?",
+      "answer": "No. Una sesión oculta sigue activa. Desactivar el módulo termina las sesiones."
+    },
+    "gitlab-pipelines": {
+      "title": "Pipelines de GitLab CI/CD en el escritorio",
+      "description": "Examina etapas del pipeline de GitLab y localiza una tarea fallida. Inicia tareas manuales desde el proyecto.",
+      "body": "Conecta GitLab y elige una ejecución de tu rama. Abre la etapa de pruebas. Tras resolver la causa, repite la tarea concreta.",
+      "question": "¿Dónde puedo indicar variables?",
+      "answer": "Introduce las variables en el sitio de GitLab. Sigue la nueva ejecución en el editor."
+    },
+    "github-actions": {
+      "title": "GitHub Actions en el editor de escritorio",
+      "description": "Consulta tareas de GitHub Actions junto al código. Revisa el estado y repite una tarea con sus dependientes.",
+      "body": "Accede a GitHub con el código de dispositivo. Busca la ejecución tras tu commit. Revisa las pruebas antes de repetir la compilación.",
+      "question": "¿Qué cancela la opción de detener el pipeline?",
+      "answer": "Detener cancela toda la ejecución. Comprueba primero las demás tareas, especialmente la publicación de paquetes."
+    },
+    "workspaces": {
+      "title": "Varios proyectos en un espacio",
+      "description": "Agrupa repositorios por tarea o equipo. Conserva las carpetas en sus ubicaciones originales.",
+      "body": "Crea un espacio para el sitio. Añade las carpetas de interfaz, API y documentación. Fija el proyecto principal y cambia de repositorio en el encabezado.",
+      "question": "¿Qué pasa si quito un proyecto?",
+      "answer": "El editor quita la entrada de la lista. La carpeta y sus archivos permanecen en disco."
+    },
+    "mcp": {
+      "title": "Editor de código con servidor MCP",
+      "description": "Conecta un asistente de IA al espacio mediante Model Context Protocol. Consulta archivos, historial de Git o ejecuciones de CI.",
+      "body": "Configura el cliente con la ruta a qiwe y el argumento --mcp. Pide el proyecto activo, la rama y los archivos modificados.",
+      "question": "¿Puede el asistente editar archivos?",
+      "answer": "Sí. La herramienta write_file requiere el identificador de revisión de read_file. El servidor rechaza la escritura si el archivo cambió."
+    },
+    "macos": {
+      "title": "Editor de código para macOS",
+      "description": "Descarga QIWE Code para Mac con Apple Silicon o Intel. Abre el DMG de tu procesador.",
+      "body": "Arrastra la aplicación a Aplicaciones. Abre el editor, añade un proyecto y pulsa Mayús+Comando+F para buscar en archivos.",
+      "question": "¿Qué imagen elijo?",
+      "answer": "Abre Acerca de este Mac. Elige Apple Silicon para chips Apple de la serie M o Intel para procesadores Intel."
+    },
+    "windows": {
+      "title": "Editor de código para Windows",
+      "description": "Descarga el instalador de QIWE Code para Windows x64 o x86. Instala el editor para tu usuario.",
+      "body": "Ejecuta el archivo setup.exe de tu arquitectura. Crea un espacio, añade una carpeta y pulsa Ctrl+Mayús+F para buscar.",
+      "question": "¿Cómo compruebo la arquitectura?",
+      "answer": "Consulta Sistema → Acerca de en Configuración. En Intel o AMD elige x64 para Windows de 64 bits o x86 para 32 bits."
+    },
+    "linux": {
+      "title": "Editor de código para Linux",
+      "description": "Elige un paquete de QIWE Code para Linux en Intel o AMD. Consulta los formatos para tu arquitectura.",
+      "body": "Para x86_64 elige x64. Descomprime el tar.gz en una carpeta aparte e inicia el editor. Añade un repositorio local y consulta Git.",
+      "question": "¿Es obligatorio usar deb?",
+      "answer": "No. Hay archivos tar.gz para x64 y x86. Los formatos deb y AppImage dependen de la versión."
+    },
+    "vscode": {
+      "title": "Una alternativa a VS Code para trabajar con Git",
+      "description": "Compara la revisión de cambios en VS Code y QIWE Code con el mismo repositorio antes de un commit.",
+      "body": "Abre Source Control en VS Code. Git integrado permite revisar cambios y crear un commit. En QIWE Code, elige el repositorio en el encabezado. Abre un archivo modificado y compáralo en una o dos columnas.",
+      "question": "¿Qué conviene probar antes de cambiar?",
+      "answer": "Prueba un proyecto con dos repositorios. Compara la selección de ramas, la búsqueda de commits y las compilaciones. Comprueba los paquetes de lenguaje necesarios."
+    },
+    "sublime-text": {
+      "title": "Sublime Text y QIWE Code para varios proyectos",
+      "description": "¿Buscas una alternativa a Sublime Text para varias carpetas? Compara sus archivos de proyecto con los espacios de QIWE Code.",
+      "body": "Sublime Text separa la definición en .sublime-project del estado personal en .sublime-workspace. En QIWE Code, crea un espacio con nombre. Añade las carpetas de aplicación y documentación y fija la principal.",
+      "question": "¿Qué flujo conviene a mi equipo?",
+      "answer": "Para compartir la definición en Git, estudia .sublime-project. Para agrupar repositorios locales de forma personal, prueba un espacio de QIWE Code."
+    },
+    "zed": {
+      "title": "Zed y QIWE Code para archivos remotos",
+      "description": "¿Buscas una alternativa a Zed? Decide primero dónde deben ejecutarse el terminal y las herramientas del proyecto.",
+      "body": "Zed conecta por SSH a un servidor de Zed. El terminal, las tareas y los servidores de lenguaje funcionan en remoto. En QIWE Code, asocia una carpeta local a un servidor SFTP. Compara un archivo y sube los cambios elegidos.",
+      "question": "¿Dónde se ejecutan los comandos?",
+      "answer": "Para un terminal remoto de proyecto, consulta el modo SSH de Zed. El terminal local de QIWE Code sigue en tu equipo durante la conexión SFTP."
+    },
+    "remote-files": {
+      "title": "Cómo editar un archivo remoto por SFTP",
+      "description": "Corrige un texto en el sitio de pruebas y comprueba que el cambio llegó al servidor correcto.",
+      "body": "Abre Despliegue → Servidores. Crea una conexión SFTP y verifica la huella con el administrador. Prueba la conexión. Selecciona el servidor de pruebas. Abre index.html desde el panel y corrige una errata. Tras guardar, vuelve a abrir el archivo remoto y verifica la línea.",
+      "question": "¿Qué hago si hay un conflicto?",
+      "answer": "El editor pausa el guardado automático. Copia tu borrador, revisa la versión actual del servidor y vuelve a aplicar solo las líneas necesarias."
+    },
+    "file-history": {
+      "title": "Cómo encontrar un cambio en el historial de Git",
+      "description": "Encuentra el commit que cambió un ajuste y comparte su identificador sin usar la línea de comandos.",
+      "body": "Selecciona el repositorio en el encabezado. Filtra el gráfico por la rama de publicación. Revisa los commits entre la última versión correcta y el primer fallo. Abre el archivo de ajustes en cada candidato. Pliega las líneas iguales y busca el valor modificado. Pulsa el hash junto al título.",
+      "question": "¿Por qué no puedo editar la comparación?",
+      "answer": "La comparación muestra versiones guardadas. Abre el archivo actual en el árbol del proyecto y edítalo allí."
+    },
+    "failed-pipeline": {
+      "title": "Cómo investigar una tarea fallida de GitLab CI",
+      "description": "Identifica la etapa donde se detuvo el pipeline y decide si conviene repetir la tarea.",
+      "body": "Abre Pipelines y conecta tu cuenta de GitLab. Selecciona el repositorio y la ejecución de tu rama. Abre la primera etapa fallida. Anota la tarea y consulta su registro en GitLab. Si un servicio no respondió, comprueba su disponibilidad antes de repetir.",
+      "question": "¿Y si el código causó el fallo?",
+      "answer": "Reproduce la prueba en el terminal del proyecto. Corrige el código, verifica la prueba y publica un nuevo commit. Busca la nueva ejecución en la lista."
+    },
+    "rust-editor": {
+      "title": "Cómo funciona un editor nativo escrito en Rust",
+      "description": "¿Buscas un editor de código ligero? Veamos cómo gestiona QIWE Code los archivos grandes y las pestañas.",
+      "body": "Usamos Rust para el editor e Iced para la interfaz. El editor abre archivos grandes por partes. Abre un registro de compilación y salta a la línea del error. Cerrar una pestaña libera memoria. El límite de 16 MiB solo afecta a documentos preparados. El consumo total depende de la tarea.",
+      "question": "¿Cómo comparo el uso de memoria?",
+      "answer": "Usa la misma revisión y archivos. Anota las versiones y módulos activos. Mide la memoria al iniciar, abrir archivos y cerrar pestañas. Repite varias veces."
+    },
+    "release-notes": {
+      "title": "Cómo publicamos las notas de versión",
+      "description": "Sigue un cambio desde su descripción en el repositorio hasta la página de versión de QIWE Code.",
+      "body": "Describimos cada cambio en tres idiomas en el repositorio del editor. El sitio coteja las entradas con las versiones de GitHub. Comprueba la fecha de publicación de versiones preparadas. Después genera tres páginas con el mismo número. Cambia el idioma de una versión y compara los encabezados.",
+      "question": "¿Por qué pueden variar las versiones de descarga?",
+      "answer": "El sitio verifica los instaladores de cada sistema por separado. Si falta alguno, ofrece la versión compatible anterior para ese sistema."
+    }
+  }
+}

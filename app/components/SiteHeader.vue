@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { docsPath, repository, roadmapPath, type Messages } from '~/i18n'
+import { useSite } from '~/i18n'
+import { repository, type Messages } from '~/i18n'
+const { docsPath, roadmapPath, local } = useSite()
 
 const { messages, section = 'home' } = defineProps<{
   messages: Messages
-  section?: 'home' | 'docs' | 'license' | 'roadmap' | 'error'
+  section?: 'home' | 'docs' | 'license' | 'roadmap' | 'error' | 'discovery'
 }>()
 
 const base = useRuntimeConfig().app.baseURL
@@ -12,7 +14,7 @@ const menu = useTemplateRef<HTMLDetailsElement>('menu')
 const menuToggle = useTemplateRef<HTMLElement>('menuToggle')
 const scrolled = shallowRef(false)
 let observer: IntersectionObserver | undefined
-const homeAnchor = (id: string) => (section === 'home' ? `#${id}` : `/#${id}`)
+const homeAnchor = (id: string) => (section === 'home' ? `#${id}` : local(`/#${id}`))
 const links = computed(() => [
   { href: homeAnchor('features'), text: messages.nav.features },
   { href: homeAnchor('workflow'), text: messages.nav.workflow },
@@ -52,7 +54,7 @@ onBeforeUnmount(() => {
   <div ref="marker" class="scroll-marker" aria-hidden="true" />
   <header class="landing-header" :class="{ scrolled }">
     <div class="header-inner shell">
-      <NuxtLink class="wordmark" to="/" :aria-label="messages.nav.home">
+      <NuxtLink class="wordmark" :to="local('/')" :aria-label="messages.nav.home">
         <img :src="`${base}images/brand-mark.webp`" width="38" height="38" alt="" />
         <span>QIWE Code</span>
       </NuxtLink>
@@ -66,6 +68,7 @@ onBeforeUnmount(() => {
         >
       </nav>
       <div class="header-actions">
+        <LocaleMenu />
         <NuxtLink class="header-download" :to="homeAnchor('download')"
           >{{ messages.nav.download }} <SiteIcon name="download"
         /></NuxtLink>
@@ -80,6 +83,9 @@ onBeforeUnmount(() => {
               @click="closeMenu()"
               >{{ link.text }}</NuxtLink
             >
+            <NuxtLink :to="homeAnchor('download')" @click="closeMenu()">{{
+              messages.nav.download
+            }}</NuxtLink>
           </nav>
         </details>
       </div>
@@ -105,7 +111,7 @@ onBeforeUnmount(() => {
 }
 .header-inner {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   min-height: 78px;
   gap: 30px;
@@ -129,7 +135,8 @@ onBeforeUnmount(() => {
   border-radius: 10px;
 }
 .desktop-links {
-  gap: 30px;
+  justify-content: center;
+  gap: clamp(14px, calc(6vw - 54px), 30px);
 }
 .desktop-links a {
   font-size: 14px;
@@ -188,7 +195,7 @@ onBeforeUnmount(() => {
 .landing-header :focus-visible {
   outline-color: currentColor;
 }
-@media (max-width: 850px) {
+@media (max-width: 1150px) {
   .header-inner {
     display: flex;
     justify-content: space-between;
@@ -253,6 +260,18 @@ onBeforeUnmount(() => {
   }
   .mobile-menu nav a:hover {
     background: var(--surface);
+  }
+}
+@media (max-width: 480px) {
+  .header-download {
+    display: none;
+  }
+  .wordmark {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .header-inner {
+    gap: 4px;
   }
 }
 </style>

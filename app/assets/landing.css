@@ -577,6 +577,10 @@
     font-size: clamp(51px, 10.5vw, 72px);
     margin: 24px auto 15px;
   }
+  .hero h1:lang(ru),
+  .hero h1:lang(es) {
+    font-size: clamp(38px, 13vw, 64px);
+  }
   .hero-description {
     max-width: 460px;
   }

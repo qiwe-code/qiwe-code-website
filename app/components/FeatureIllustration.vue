@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import { useSite } from '~/i18n'
+const { messages } = useSite()
 defineProps<{ kind: string }>()
 
 const base = useRuntimeConfig().app.baseURL
 const stages = [
-  { icon: 'code', label: 'Build' },
-  { icon: 'check', label: 'Test' },
-  { icon: 'server', label: 'Deploy' },
+  { icon: 'code', label: messages.stages[0] },
+  { icon: 'check', label: messages.stages[1] },
+  { icon: 'server', label: messages.stages[2] },
 ]
 </script>
 

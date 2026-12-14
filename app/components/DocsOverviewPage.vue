@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { useSite } from '~/i18n'
 import { docsGroups, type DocsGroups } from '~/docs'
-import { messages, docsPath, siteURL } from '~/i18n'
+const { messages, docsPath, canonical } = useSite()
 
 const groupIcons = {
   start: 'folder',
@@ -11,18 +12,15 @@ const groupIcons = {
   releases: 'branch',
 } satisfies Record<keyof DocsGroups, string>
 
-const canonical = computed(() => new URL(docsPath().slice(1), siteURL).href)
 useHead(() => ({
-  htmlAttrs: { lang: 'en' },
   title: messages.docs.metaTitle,
-  link: [{ rel: 'canonical', href: canonical.value }],
 }))
 useSeoMeta({
   description: () => messages.docs.overview.description,
   ogTitle: () => messages.docs.metaTitle,
   ogDescription: () => messages.docs.overview.description,
   ogType: 'website',
-  ogUrl: () => canonical.value,
+  ogUrl: canonical,
 })
 
 const groups = computed(() =>

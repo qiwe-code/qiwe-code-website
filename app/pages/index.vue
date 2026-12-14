@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { docsPath, messages, siteURL } from '~/i18n'
-import { releaseNotesPath } from '~/release-notes'
+import { sections } from '~/discovery'
+import { siteURL } from '~/locales'
+import { useSite } from '~/i18n'
+const { docsPath, messages, releaseNotesPath, canonical, local } = useSite()
 
 const base = useRuntimeConfig().app.baseURL
 const release = useRuntimeConfig().public.downloadRelease
 
 useHead(() => ({
-  htmlAttrs: { lang: 'en' },
   title: messages.meta.title,
-  link: [{ rel: 'canonical', href: siteURL }],
 }))
 useSeoMeta({
   description: () => messages.meta.description,
   ogTitle: () => messages.meta.title,
   ogDescription: () => messages.meta.description,
   ogType: 'website',
-  ogUrl: siteURL,
+  ogUrl: canonical,
   ogImage: `${siteURL}images/workspace-en.webp`,
   twitterCard: 'summary_large_image',
 })
@@ -68,6 +68,14 @@ useSeoMeta({
       </section>
       <div class="shell main-sections">
         <FeatureSection :messages="messages" />
+        <nav class="feature-links" :aria-label="messages.explore.all">
+          <NuxtLink
+            v-for="name in sections.features"
+            :key="name"
+            :to="local('/features/' + name + '/')"
+            >{{ messages.articles[name].title }}</NuxtLink
+          >
+        </nav>
         <LandingWorkflow />
         <section class="local-section section-space" aria-labelledby="local-title">
           <ScrollReveal class="local-copy">
@@ -145,4 +153,21 @@ useSeoMeta({
   </div>
 </template>
 
-<style src="~/assets/landing.css"></style>
+<style scoped>
+.feature-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+.feature-links a {
+  background: var(--surface);
+  color: var(--accent);
+  padding: 12px 18px;
+  font-weight: 650;
+  border-radius: 24px;
+}
+.feature-links a:hover {
+  background: var(--raised);
+}
+</style>

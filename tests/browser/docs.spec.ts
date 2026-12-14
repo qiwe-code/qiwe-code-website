@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 for (const width of [390, 1280]) {
   test(`CLI explanations appear below their commands at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 })
-    await page.goto('./docs/cli/')
+    await page.goto('./en/docs/cli/')
     for (const heading of ['Commands', 'Deployment commands']) {
       const section = page.locator('.docs-section').filter({
         has: page.getByRole('heading', { name: heading, exact: true }),
@@ -28,23 +28,24 @@ for (const width of [390, 1280]) {
   })
 }
 
-test('old language URLs recover to their English pages', async ({ page, baseURL }) => {
+test('old URLs recover in the requested language', async ({ page, baseURL }) => {
   for (const [oldPath, newPath] of [
     ['ru/docs/editing/', 'docs/editing/'],
-    ['es/docs/package-authors/', 'docs/package-authors/'],
-    ['es/docs/release-notes/1.5.0/', 'docs/release-notes/1.5.0/'],
     ['ru/', ''],
-    ['es/cli/', 'docs/cli/'],
+    ['es/cli/', 'es/docs/cli/'],
   ]) {
     const response = await page.goto(`./${oldPath}`)
     expect(response?.status()).toBe(404)
     await expect(page).toHaveURL(new URL(newPath, baseURL).href)
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('html')).toHaveAttribute(
+      'lang',
+      newPath.startsWith('es/') ? 'es' : 'ru',
+    )
   }
 })
 
 test('authors can reach both publication guides from the documentation', async ({ page }) => {
-  await page.goto('./docs/')
+  await page.goto('./en/docs/')
   await page
     .getByRole('link', { name: 'Package authors', exact: true })
     .filter({ visible: true })
@@ -63,7 +64,7 @@ test('authors can reach both publication guides from the documentation', async (
 
 test('the home page links to the contributor checks and pull request guide', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 })
-  await page.goto('./')
+  await page.goto('./en/')
   await page.getByRole('link', { name: 'Read the contributor guide' }).click()
   await expect(page).toHaveURL(/\/docs\/contributing\/$/)
   await expect(page.getByRole('heading', { name: 'Required checks' })).toBeVisible()
@@ -74,7 +75,7 @@ test('the home page links to the contributor checks and pull request guide', asy
 
 test('the MCP guide includes all 15 tools at a narrow viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 850 })
-  await page.goto('./docs/mcp/')
+  await page.goto('./en/docs/mcp/')
   const terms = page.locator('.docs-table dt')
   await expect(terms).toHaveCount(15)
   for (const name of [
@@ -89,12 +90,12 @@ test('the MCP guide includes all 15 tools at a narrow viewport', async ({ page }
 })
 
 test('manual update instructions open the download section', async ({ page, baseURL }) => {
-  await page.goto('./docs/updates/')
+  await page.goto('./en/docs/updates/')
   const section = page.locator('.docs-section').filter({
     has: page.getByRole('heading', { name: 'If the update check cannot connect' }),
   })
   await section.getByRole('link', { name: 'Downloads', exact: true }).click()
-  await expect(page).toHaveURL(new URL('#download', baseURL).href)
+  await expect(page).toHaveURL(new URL('en/#download', baseURL).href)
   await expect(page.locator('#download')).toBeInViewport()
   await expect(page.locator('#download a[href*="/releases/download/"]').first()).toBeVisible()
 })

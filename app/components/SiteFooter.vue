@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { docsPath, licensePath, releases, repository, type Messages } from '~/i18n'
-import { releaseNotesPath } from '~/release-notes'
+import { sectionKeys } from '~/discovery'
+import { useSite } from '~/i18n'
+import { releases, repository, type Messages } from '~/i18n'
+const { docsPath, licensePath, releaseNotesPath, local } = useSite()
 
 defineProps<{ messages: Messages }>()
 const base = useRuntimeConfig().app.baseURL
@@ -9,13 +11,16 @@ const base = useRuntimeConfig().app.baseURL
 <template>
   <footer class="site-footer shell">
     <div class="footer-product">
-      <NuxtLink to="/" class="footer-brand" :aria-label="messages.nav.home"
+      <NuxtLink :to="local('/')" class="footer-brand" :aria-label="messages.nav.home"
         ><img :src="`${base}images/brand-mark.webp`" width="36" height="36" alt="" />QIWE
         Code</NuxtLink
       >
       <p>{{ messages.footer.description }}</p>
     </div>
     <nav class="footer-nav" :aria-label="messages.footer.source">
+      <NuxtLink v-for="section in sectionKeys" :key="section" :to="local('/' + section + '/')">{{
+        messages.sections[section].title
+      }}</NuxtLink>
       <a :href="repository">{{ messages.footer.source }}</a>
       <NuxtLink :to="docsPath()">{{ messages.docs.label }}</NuxtLink>
       <NuxtLink :to="releaseNotesPath()">{{ messages.releaseNotes.label }}</NuxtLink>

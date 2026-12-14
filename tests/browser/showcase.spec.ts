@@ -7,7 +7,7 @@ test('download cards align on desktop and fit their content on mobile', async ({
       value: { platform: 'Linux', mobile: false },
     })
   })
-  await page.goto('./')
+  await page.goto('./en/')
 
   const cards = page.locator('#download .platform')
   await expect(cards).toHaveCount(3)
@@ -51,7 +51,7 @@ test('download cards align on desktop and fit their content on mobile', async ({
 
 test('roadmap preview, history, and release links work', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./')
+  await page.goto('./en/')
   const preview = page.locator('#roadmap')
   await expect(preview.locator('.roadmap-tag-topic')).toHaveCount(2)
   await expect(preview.locator('.roadmap-tag-release')).toHaveCount(1)
@@ -75,7 +75,7 @@ for (const width of [390, 1280]) {
   test(`screenshot gallery stays complete and usable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('./')
+    await page.goto('./en/')
     const buttons = page.locator('.preview-options button')
     const screenshots = ['workspace', 'search', 'history', 'comparison', 'settings']
     await expect(buttons).toHaveCount(screenshots.length)

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { messages } from '~/i18n'
+import { useSite } from '~/i18n'
+const { messages } = useSite()
 
 const languages = messages.languages
 </script>

@@ -9,7 +9,11 @@ const outputDirectory = join(websiteDirectory, '.output', 'public')
 const baseURL = `${(process.env.NUXT_APP_BASE_URL || '/').replace(/\/$/, '')}/`
 const siteURL = 'https://qiwe-code.ru/'
 const localOrigin = 'https://website.invalid'
-const locales = [{ language: 'en', route: '' }]
+const locales = [
+  { language: 'ru', route: '' },
+  { language: 'en', route: 'en/' },
+  { language: 'es', route: 'es/' },
+]
 
 function decode(value) {
   return value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt);/gi, (_, entity) => {
@@ -92,8 +96,8 @@ test('all public pages show the current brand in navigation and titles', () => {
       .replace(/<pre\b[^>]*class="license-text"[^>]*>[\s\S]*?<\/pre>/gi, '')
       .replace(/<[^>]+>/g, ' ')
     let visibleText = decode(body)
-    if (page === 'index.html') {
-      const notice = readCatalog('en').download.previousName
+    if (page.endsWith('index.html')) {
+      const notice = readCatalog(elements(html, 'html')[0].lang).download.previousName
       const oldInstaller = elements(html, 'a').some((link) =>
         /\/iwe-code-[^/]+\.(?:dmg|exe|deb|AppImage|tar\.gz)$/.test(link.href ?? ''),
       )
@@ -104,19 +108,28 @@ test('all public pages show the current brand in navigation and titles', () => {
   }
 })
 
-test('the website publishes only English routes and includes recovery text', () => {
-  catalogLeaves(readCatalog('en'))
-  for (const key of ['title', 'description', 'back']) {
-    assert.ok(readCatalog('en').error[key].trim())
+test('catalogs cover the same fields and Russian uses unprefixed paths', () => {
+  const keys = catalogLeaves(readCatalog('en')).sort()
+  for (const { language, route } of locales) {
+    assert.deepEqual(catalogLeaves(readCatalog(language)).sort(), keys)
+    assert.equal(elements(readPage(route), 'html')[0].lang, language)
   }
-  for (const locale of ['ru', 'es']) {
-    assert.ok(!existsSync(join(outputDirectory, locale)), `Unexpected ${locale} routes`)
-    assert.doesNotMatch(
-      readFileSync(join(outputDirectory, 'sitemap.xml'), 'utf8'),
-      new RegExp(`/${locale}/`),
+  assert.ok(!existsSync(join(outputDirectory, 'ru')))
+})
+
+function checkAlternates(links) {
+  const path = new URL(links.find((link) => link.rel === 'canonical').href).pathname
+    .replace(/^\/(en|es)\//, '/')
+    .slice(1)
+  const alternatives = links.filter((link) => link.rel === 'alternate')
+  assert.equal(alternatives.length, 4)
+  for (const { language, route } of [...locales, { language: 'x-default', route: '' }]) {
+    assert.equal(
+      alternatives.find((link) => link.hreflang === language)?.href,
+      new URL(route + path, siteURL).href,
     )
   }
-})
+}
 
 test('the sitemap lists generated pages at their canonical URLs', () => {
   const sitemap = readFileSync(join(outputDirectory, 'sitemap.xml'), 'utf8')
@@ -128,12 +141,24 @@ test('the sitemap lists generated pages at their canonical URLs', () => {
 
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
   assert.ok(locations.includes(siteURL), 'The sitemap must list the home page')
+  const generated = readdirSync(outputDirectory, { recursive: true })
+    .filter((f) => f.endsWith('index.html'))
+    .map((f) => new URL(f.split(sep).join('/').slice(0, -10), siteURL).href)
+  assert.deepEqual(locations.sort(), generated.sort())
   for (const location of locations) {
     const url = new URL(location)
     assert.equal(url.origin, new URL(siteURL).origin)
     const html = readPage(url.pathname.slice(1))
     const canonical = elements(html, 'link').find((link) => link.rel === 'canonical')
     assert.equal(canonical?.href, location)
+    checkAlternates(elements(html, 'link'))
+    assert.equal(elements(html, 'h1').length, 1, location)
+    assert.ok(elements(html, 'meta').find((m) => m.name === 'description')?.content, location)
+    const here = new URL(baseURL + url.pathname.slice(1), localOrigin)
+    for (const link of elements(html, 'a')) {
+      const target = new URL(link.href, here)
+      if (target.origin === localOrigin) staticTarget(target)
+    }
   }
 })
 
@@ -192,7 +217,7 @@ for (const { language, route } of locales) {
     const canonical = links.filter((entry) => entry.rel === 'canonical')
     assert.equal(canonical.length, 1, 'Each page needs one canonical URL')
     assert.equal(canonical[0].href, new URL(route, siteURL).href)
-    assert.ok(links.every((link) => !link.hreflang))
+    checkAlternates(links)
     const developer = elements(html, 'a').find((entry) =>
       /^https:\/\/vamez\.ru\/?$/.test(entry.href ?? ''),
     )
@@ -290,8 +315,12 @@ for (const { language, route } of locales) {
       for (const item of release.items) {
         const original = item.text[language]
         const expected =
-          item.id === 'iwe-code-name' && original === 'The application is now named IWE Code.'
-            ? 'This release introduced the application’s original product name.'
+          item.id === 'iwe-code-name' && item.text.en === 'The application is now named IWE Code.'
+            ? {
+                ru: 'В этой версии приложение получило первое название.',
+                en: 'This release introduced the application’s original product name.',
+                es: 'Esta versión introdujo el primer nombre de la aplicación.',
+              }[language]
             : original.replace(/\bIWE\b/g, 'QIWE')
         assert.ok(content.includes(expected), `Missing ${language} note: ${item.id}`)
       }
@@ -311,7 +340,7 @@ for (const { language, route } of locales) {
         new URL(path, siteURL).href,
       )
       const links = elements(html, 'a')
-      assert.ok(metadata.every((link) => !link.hreflang))
+      checkAlternates(metadata)
       const tags = links.filter((link) => link.href?.includes('/releases/tag/'))
       const publishedTags = tags.map((link) =>
         decodeURIComponent(link.href.split('/releases/tag/')[1]),
@@ -349,7 +378,7 @@ for (const { language, route } of locales) {
       links.find((link) => link.rel === 'canonical')?.href,
       new URL(`${route}license/`, siteURL).href,
     )
-    assert.ok(links.every((link) => !link.hreflang))
+    checkAlternates(links)
     assert.ok(
       elements(readPage(route), 'a').some((link) => link.href === `${baseURL}${route}license/`),
     )
@@ -388,7 +417,7 @@ for (const { language, route } of locales) {
       links.find((link) => link.rel === 'canonical')?.href,
       new URL(`${route}docs/module-development/`, siteURL).href,
     )
-    assert.ok(links.every((link) => !link.hreflang))
+    checkAlternates(links)
     for (const anchor of elements(html, 'a')) {
       const url = new URL(
         anchor.href,
@@ -443,5 +472,53 @@ for (const { language, route } of locales) {
         staticTarget(new URL(link.href, new URL(`${baseURL}${path}`, localOrigin)))
       }
     }
+  })
+}
+
+for (const { language, route } of locales) {
+  test(language + ' discovery pages include examples, references and correct installers', () => {
+    const catalog = readCatalog(language)
+    const seen = []
+    for (const section of Object.keys(catalog.sections)) {
+      const index = readPage(route + section)
+      const prefix = baseURL + route + section + '/'
+      const paths = new Set(
+        elements(index, 'a')
+          .map((a) => a.href)
+          .filter((href) => href.startsWith(prefix) && href !== prefix),
+      )
+      for (const path of paths) {
+        const key = path.split('/').filter(Boolean).at(-1)
+        const entry = catalog.articles[key]
+        assert.ok(entry, path)
+        seen.push(key)
+        const html = readPage(path.slice(baseURL.length))
+        const main = decode(html.match(/<main[^>]*>([\s\S]+?)<\/main>/)[1])
+        for (const field of Object.values(entry))
+          assert.ok(main.includes(field), path + ' ' + field)
+        const hrefs = elements(main, 'a').map((a) => a.href)
+        assert.ok(
+          hrefs.some((href) => href.startsWith(baseURL + route + 'docs/')),
+          path,
+        )
+        if (section === 'download') {
+          const platforms = elements(main, 'article')
+            .map((a) => a['data-platform'])
+            .filter(Boolean)
+          assert.deepEqual(platforms, [key])
+          const packages = hrefs.filter((href) => href.includes('releases/download/'))
+          assert.ok(
+            packages.length >= 2 && packages.every((href) => href.includes('-' + key + '-')),
+            path,
+          )
+        }
+        if (section === 'compare')
+          assert.ok(
+            hrefs.some((href) => href.startsWith('https://')),
+            path,
+          )
+      }
+    }
+    assert.deepEqual(seen.sort(), Object.keys(catalog.articles).sort())
   })
 }

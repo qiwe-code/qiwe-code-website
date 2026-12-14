@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useSite } from '~/i18n'
 import { docsGroups, type DocsNavItem } from '~/docs'
-import { docsPath, type Messages } from '~/i18n'
+import type { Messages } from '~/i18n'
+const { docsPath } = useSite()
 
 const props = withDefaults(
   defineProps<{
@@ -78,5 +80,3 @@ const nav = computed(() =>
     <SiteFooter :messages="messages" />
   </div>
 </template>
-
-<style src="~/assets/docs.css"></style>

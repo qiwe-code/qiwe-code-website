@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('mobile navigation opens, responds to Escape and closes on selection', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./')
+  await page.goto('./en/')
   const toggle = page.locator('.mobile-menu summary')
   await toggle.focus()
   await page.keyboard.press('Enter')
@@ -20,7 +20,7 @@ test('mobile navigation opens, responds to Escape and closes on selection', asyn
 
 test('each workflow step shows its matching screenshot and caption', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./#workflow')
+  await page.goto('./en/#workflow')
   const buttons = page.locator('#workflow .step')
   for (const [index, file] of ['search', 'workspace', 'comparison'].entries()) {
     await buttons.nth(index).click()
@@ -41,7 +41,7 @@ test('the mobile menu leads to the language packages and recommendation details'
 }) => {
   await page.setViewportSize({ width: 320, height: 780 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('./')
+  await page.goto('./en/')
   const menu = page.locator('.mobile-menu')
   await menu.locator('summary').click()
   await menu.getByRole('link', { name: 'Languages' }).click()

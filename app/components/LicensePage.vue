@@ -1,19 +1,17 @@
 <script setup lang="ts">
+import { useSite, repository } from '~/i18n'
 import { license as licenseText } from '../../.data/editor.json'
-import { messages, licensePath, repository, siteURL } from '~/i18n'
+const { messages, canonical } = useSite()
 
-const canonical = computed(() => new URL(licensePath.slice(1), siteURL).href)
 useHead(() => ({
-  htmlAttrs: { lang: 'en' },
   title: messages.license.metaTitle,
-  link: [{ rel: 'canonical', href: canonical.value }],
 }))
 useSeoMeta({
   description: () => messages.license.description,
   ogTitle: () => messages.license.metaTitle,
   ogDescription: () => messages.license.description,
   ogType: 'website',
-  ogUrl: () => canonical.value,
+  ogUrl: canonical,
 })
 </script>
 

@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function openWebsite(page: Page) {
-  await page.goto('./')
+  await page.goto('./en/')
   await page.waitForLoadState('networkidle')
 }
 

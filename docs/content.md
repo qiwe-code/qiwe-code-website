@@ -1,8 +1,12 @@
 # Website content and assets
 
-Keep English website text in `app/i18n/en.json`. Each public page has an English URL and
-canonical metadata. The error page redirects recognized former localized addresses to their English
-pages. Use current application screenshots without credentials or private project content.
+Keep Russian, English and Spanish text together in `app/i18n/{ru,en,es}.json`.
+Russian owns the existing paths. English and Spanish use `/en/` and `/es/`.
+Each page declares its own canonical URL. The alternate links include all translations and Russian as the default.
+Use the language menu to keep the current page, query and fragment.
+The license preserves its original English text. Keep code, file names and commands intact.
+
+Use current application screenshots without credentials or private project content.
 
 The screenshots come from existing Iced rendering tests with fictional fixture projects. They show
 the actual application interface in English. Regenerate the screenshots when the illustrated
@@ -10,8 +14,7 @@ interface changes.
 
 The landing page presents QIWE Code as a native code editor and project workspace. The introduction
 and workflow cover local editing, autosave, project organization, and Git review. Six feature cards
-cover editing, spaces, Git, the terminal, pipelines, and deployment. Deployment has no separate
-promotional section. The gallery starts with the editor and follows with project search, Git
+cover editing, spaces, Git, the terminal, pipelines, and deployment. Links below these cards lead to detailed feature pages. The gallery starts with the editor and follows with project search, Git
 history, file comparison, and editor settings. The workspace section explains optional modules. The
 gallery shows the current interface with fictional sample data.
 
@@ -72,7 +75,7 @@ The full roadmap lives at `/roadmap/`. It lists all planned features and sorts p
 date. Each release links to its full notes. The roadmap shows up to three highlights per release and
 prioritizes new features.
 
-Update the planned features in the English catalog. Remove a plan when a stable release ships it.
+Update the planned features in all three catalogs. Remove a plan when a stable release ships it.
 The roadmap uses release notes for shipped features and assigns no dates to planned features.
 
 ## Documentation section
@@ -90,7 +93,7 @@ CLI, MCP, and deep links.
 Release notes stay in the same sidebar.
 
 See the [editor documentation](https://github.com/qiwe-code/qiwe-code/tree/main/docs) for product references. Add a public page to
-`app/docs.ts`, the English catalog, and the sitemap. Nuxt prerenders the listed routes.
+`app/docs.ts`, all three catalogs and the corresponding page component. Nuxt generates the sitemap from the same route list.
 
 The page structure and the sidebar live in `app/docs.ts`. All page texts live in the `docs` catalog
 block in `app/i18n/`. `DocsLayout.vue` renders the shell with the sidebar. `DocsPage.vue` renders a

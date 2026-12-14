@@ -11,6 +11,10 @@ Nuxt sends subsequent path and query changes without counting fragment navigatio
 The counter enables Webvisor, click maps, link tracking, accurate bounce tracking, and dataLayer ecommerce.
 Browsers without JavaScript request the fallback pixel.
 
+Russian uses the root paths. English uses `/en/` and Spanish uses `/es/`.
+The header links each page to its translations. See the [content guide](docs/content.md)
+and [search topics](docs/search.md) before adding pages.
+
 ## Local development
 
 Use Node.js 24.15 or newer within the 24.x line. Start the development server from this checkout.
@@ -58,7 +62,7 @@ New downloads use `qiwe-code-`. Older releases use `iwe-code-`. Each link uses t
 Numbered release pages use the current product name when displaying historical notes.
 The editor snapshot and the original license preserve their source text.
 Each numbered release page requires published notes or a prepared version matching a published
-GitHub release. The site uses the English translation. The unreleased page identifies draft changes.
+GitHub release. The site uses the translation for each page language. The unreleased page identifies draft changes.
 The footer, documentation sidebar, and roadmap link to the version pages. The roadmap shows up to
 three highlights per published release and gives planned features no release dates.
 
