@@ -149,7 +149,11 @@ test('published bitmap images use WebP throughout the website', () => {
     [],
   )
   for (const { route } of locales) {
-    for (const image of elements(readPage(route), 'img')) {
+    const html = readPage(route)
+    const pixel =
+      '<noscript><div><img src="https://mc.yandex.ru/watch/115090319" style="position:absolute; left:-9999px;" alt=""></div></noscript>'
+    assert.ok(html.includes(pixel), 'The fallback counter must be inside noscript')
+    for (const image of elements(html.replace(pixel, ''), 'img')) {
       assert.match(new URL(image.src, localOrigin).pathname, /\.webp$/i)
     }
   }
